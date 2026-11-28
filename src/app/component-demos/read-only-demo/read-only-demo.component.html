@@ -1,16 +1,26 @@
 <p>
-  Import the <app-text-code>ReadOnlyFormFieldModule</app-text-code> in your app.module.ts and use it via
-  <app-text-code>&lt;mad-readonly-form-field&gt;</app-text-code>
-  You can either make a readonly form field unchangeable or changeable by using the readonly flag.
+  Use <app-text-code class="inline-code">mad-readonly-form-field</app-text-code> to display a value. Use
+  <app-text-code class="inline-code">mad-readonly-form-field-wrapper</app-text-code> to switch an existing Material field between editable
+  and read-only modes while keeping the form control in place.
 </p>
+
 <p>
-  Undefined or null values are automatically handled from the readonly form field. Fields where not data is inputted are shown with an "-".
+  Import the standalone <app-text-code class="inline-code">ReadOnlyFormFieldComponent</app-text-code> or
+  <app-text-code class="inline-code">ReadOnlyFormFieldWrapperComponent</app-text-code>. Both are also available through
+  <app-text-code class="inline-code">ReadOnlyFormFieldModule</app-text-code>.
 </p>
 
+<h2>Display a value</h2>
+<p>Empty values display a dash. Numbers can be formatted using the active locale.</p>
 <example-viewer [example]="readOnlyFormFieldComponent"></example-viewer>
-
-<p>There is als an option to set error messages for the readonly field</p>
 <example-viewer [example]="readOnlyFormFieldErrorComponent"></example-viewer>
 
-<p>The changeable version needs a wrapper around the form field, therefore, it is a different component.</p>
+<h2>Switch between edit and read-only</h2>
+<p>
+  In a reactive form, the wrapper can read the named control. In a template-driven form, pass the <code>ngModel</code> value to the wrapper.
+</p>
+<example-viewer [example]="reactiveFormExample"></example-viewer>
 <example-viewer [example]="readOnlyFormFieldWrapperComponent"></example-viewer>
+
+<h2>API Specification</h2>
+<app-read-only-demo-api-spec />

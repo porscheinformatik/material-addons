@@ -5,19 +5,22 @@ import { ReadOnlyFieldWrapperComponent } from '../../example-components/read-onl
 import { ReadOnlyFieldErrorComponent } from '../../example-components/read-only-field-error/read-only-field-error.component';
 import { ExampleViewerComponent } from '../../components/example-viewer/example-viewer.component';
 import { TextCodeComponent } from '../../components/text-code/text-code.component';
+import { ReadOnlyReactiveFormComponent } from '../../example-components/read-only-reactive-form/read-only-reactive-form.component';
+import { ReadOnlyDemoApiSpecComponent } from './read-only-demo-api-spec/read-only-demo-api-spec.component';
 
 @Component({
   selector: 'app-read-only-demo',
   templateUrl: './read-only-demo.component.html',
   styleUrls: ['./read-only-demo.component.scss'],
-  imports: [TextCodeComponent, ExampleViewerComponent],
+  imports: [ExampleViewerComponent, ReadOnlyDemoApiSpecComponent, TextCodeComponent],
 })
 export class ReadOnlyDemoComponent {
-  readOnlyFormFieldComponent = new Example(ReadOnlyFieldComponent, 'read-only-field', 'Read only form field - unchangeable');
-  readOnlyFormFieldErrorComponent = new Example(ReadOnlyFieldErrorComponent, 'read-only-field-error', 'Read only form field - error');
-  readOnlyFormFieldWrapperComponent = new Example(
+  protected readonly readOnlyFormFieldComponent = new Example(ReadOnlyFieldComponent, 'read-only-field', 'Read-only values');
+  protected readonly readOnlyFormFieldErrorComponent = new Example(ReadOnlyFieldErrorComponent, 'read-only-field-error', 'Error message');
+  protected readonly reactiveFormExample = new Example(ReadOnlyReactiveFormComponent, 'read-only-reactive-form', 'Reactive form');
+  protected readonly readOnlyFormFieldWrapperComponent = new Example(
     ReadOnlyFieldWrapperComponent,
     'read-only-field-wrapper',
-    'Read only form field wrapper - changeable',
+    'Template-driven form',
   );
 }
