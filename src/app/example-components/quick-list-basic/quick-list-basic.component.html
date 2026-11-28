@@ -9,7 +9,7 @@
     <mad-quick-list
       addLabel="Add Item"
       [allItems]="items"
-      [addPossible]="addPossible && form.valid"
+      [addPossible]="addPossible && (form.valid ?? false)"
       [removePossible]="removePossible"
       [readonly]="!textIsEditable"
       (added)="onItemAdded($event)"

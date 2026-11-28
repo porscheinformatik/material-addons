@@ -16,7 +16,7 @@
       <label>Enter some names</label>
       <ng-template let-item>
         <!-- Custom content below -->
-        <form [formGroup]="item">
+        <div [formGroup]="item">
           <span class="fx fx-row">
             <mad-readonly-form-field-wrapper [value]="item.get('id').getRawValue()" [readonly]="!textIsEditable">
               <mat-form-field class="form-group">
@@ -33,7 +33,7 @@
               </mat-form-field>
             </mad-readonly-form-field-wrapper>
           </span>
-        </form>
+        </div>
       </ng-template>
     </mad-reactive-form-quick-list>
   </form>

@@ -1,27 +1,33 @@
-<p>Use to input an extensible list of input allItems</p>
+<p>Use Quick List to add and remove repeated form rows. You provide the row fields through a projected template.</p>
 <h2>Use When</h2>
 <ul>
-  <li>Extensible list of input types (select boxes, inputs, ...) is needed</li>
+  <li>Users need to edit a variable number of related values.</li>
+  <li>Each row needs custom inputs, selects, or other consumer-provided content.</li>
 </ul>
 <h2>Behavior</h2>
 <ul>
-  <li>initially one select box is displayed</li>
-  <li>click on "Add option", adds another empty input-row</li>
-  <li>click on "trashbin-icon", removes input-row</li>
-  <ul>
-    <li>last item, input mandatory: "trashbin-icon" is hidden</li>
-    <li>minItems defined, the "trashbin-icon" is hidden, when only minimum items available in quick list</li>
-    <li>last item, input optional: input-row is removed, only "ADD OPTION" remains.</li>
-  </ul>
+  <li>Array variants render and mutate the supplied array. New items are shallow copies of blankItem with a generated string ID.</li>
+  <li>Reactive variants render a supplied FormArray. Handle the added event to create and insert the next control.</li>
+  <li>
+    minItems and maxItems limit available actions. Array minimum-row initialization happens once; reactive controls remain consumer-owned.
+  </li>
+  <li>Compact variants place the add icon in the last row and show a labeled add link when empty.</li>
+  <li>readonly hides list actions. Set readonly or disabled on projected fields separately when required.</li>
+  <li>Add and remove actions do not submit their containing form. Provide an explicit submit button to save the form.</li>
+  <li>
+    Initial rendering does not autofocus. Later row-count growth focuses the first usable matching descendant of the last new row, skipping
+    disabled, hidden, and inert controls. Focus stays unchanged when that row has no usable target.
+  </li>
 </ul>
 <p>
-  Import the
+  Import a standalone Quick List component or the
   <app-text-code>QuickListModule</app-text-code>
-  in your app.module.ts and use it via
+  from <app-text-code>&#64;porscheinformatik/material-addons</app-text-code> and use it via
   <app-text-code>&lt;mad-quick-list&gt;</app-text-code>
   .
 </p>
 
+<h2>Examples</h2>
 <p>Basic usage with optional values and no limits</p>
 <example-viewer [example]="basicQuickListComponent"></example-viewer>
 <br />
@@ -47,3 +53,6 @@
   last row
 </p>
 <example-viewer [example]="compactReactiveFromQuickListListComponent"></example-viewer>
+
+<h2>API Specification</h2>
+<app-quick-list-demo-api-spec></app-quick-list-demo-api-spec>
