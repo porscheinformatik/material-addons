@@ -17,16 +17,16 @@ interface QuickListDemoItem extends QuickListItem {
   imports: [MatCheckboxModule, FormsModule, QuickListModule, ReadOnlyFormFieldModule, MatFormFieldModule, MatInputModule],
 })
 export class QuickListCompactBasicComponent {
-  items = [{ id: '1', firstName: '', lastName: '' } as QuickListDemoItem];
+  items: QuickListDemoItem[] = [{ id: '1', firstName: '', lastName: '' }];
   textIsEditable = true;
 
   // eslint-disable-next-line
-  onItemAdded(item: QuickListDemoItem): void {
+  onItemAdded(item: QuickListItem | null): void {
     // updated items will be available in this.items
   }
 
   // eslint-disable-next-line
-  onItemRemoved(item: QuickListDemoItem): void {
+  onItemRemoved(item: QuickListItem | null): void {
     // updated items will be available in this.items
   }
 }

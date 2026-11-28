@@ -308,6 +308,11 @@ mat-form-field .mat-mdc-form-field-subscript-wrapper {
   flex-direction: row;
 
   mad-icon-button {
-    margin-top: 8px;
+    margin-top: var(--mad-quick-list-action-offset, 8px);
+  }
+
+  // Standard outlined fields include an 8px top margin and are taller than the action buttons.
+  &:has(.mat-form-field-appearance-outline) > mad-icon-button {
+    margin-top: var(--mad-quick-list-action-offset, 16px);
   }
 }

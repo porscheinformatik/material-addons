@@ -118,7 +118,7 @@ class QuickListWrapperComponent {
       (removed)="onItemRemoved()"
     >
       <ng-template let-item>
-        <form data-cy="reactive-form-quick-list-item" [formGroup]="item">
+        <div data-cy="reactive-form-quick-list-item" [formGroup]="item">
           <span class="fx fx-row">
             <mad-readonly-form-field-wrapper [value]="item.get('id').getRawValue()" [readonly]="!textIsEditable">
               <mat-form-field class="form-group">
@@ -134,7 +134,7 @@ class QuickListWrapperComponent {
               </mat-form-field>
             </mad-readonly-form-field-wrapper>
           </span>
-        </form>
+        </div>
       </ng-template>
     </mad-reactive-form-quick-list>
   </form>`,
@@ -267,7 +267,7 @@ class QuickListCompactWrapperComponent {
       (removed)="onItemRemoved()"
     >
       <ng-template let-item>
-        <form data-cy="reactive-form-quick-list-compact-item" [formGroup]="item">
+        <div data-cy="reactive-form-quick-list-compact-item" [formGroup]="item">
           <span class="fx fx-row">
             <mad-readonly-form-field-wrapper [value]="item.get('id').getRawValue()" [readonly]="!textIsEditable">
               <mat-form-field class="form-group">
@@ -283,7 +283,7 @@ class QuickListCompactWrapperComponent {
               </mat-form-field>
             </mad-readonly-form-field-wrapper>
           </span>
-        </form>
+        </div>
       </ng-template>
     </mad-reactive-form-quick-list-compact>
   </form>`,
