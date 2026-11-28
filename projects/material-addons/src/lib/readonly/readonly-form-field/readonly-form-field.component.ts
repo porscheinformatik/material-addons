@@ -5,7 +5,6 @@ import { TextFieldModule } from '@angular/cdk/text-field';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
-import { NgClass, NgStyle } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { SizeChangeDirective } from '../../size-change/size-change.directive';
 
@@ -55,17 +54,7 @@ const THIN_SPACE = ' ';
   selector: 'mad-readonly-form-field',
   templateUrl: './readonly-form-field.component.html',
   styleUrls: ['./readonly-form-field.component.css'],
-  imports: [
-    MatFormFieldModule,
-    MatInputModule,
-    FormsModule,
-    NgStyle,
-    NgClass,
-    MatTooltipModule,
-    TextFieldModule,
-    MatIconModule,
-    SizeChangeDirective,
-  ],
+  imports: [MatFormFieldModule, MatInputModule, FormsModule, MatTooltipModule, TextFieldModule, MatIconModule, SizeChangeDirective],
 })
 export class ReadOnlyFormFieldComponent {
   private readonly defaultConfig = inject(MAD_READONLY_FORM_FIELD_DEFAULT_CONFIGURATION, { optional: true });

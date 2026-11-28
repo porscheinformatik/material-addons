@@ -35,7 +35,7 @@
               >
                 <mat-icon>content_copy</mat-icon>
               </mad-icon-button>
-              <pre><code [highlight]="example.getFile(tabName)"></code></pre>
+              <pre><code [highlight]="example.getFile(tabName)" [languages]="sourceLanguages[tabName]"></code></pre>
             </div>
           </mat-tab>
         }

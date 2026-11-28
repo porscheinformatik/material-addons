@@ -1,4 +1,6 @@
 import {
+  AfterRenderRef,
+  afterNextRender,
   AfterViewChecked,
   AfterViewInit,
   ChangeDetectorRef,
@@ -6,6 +8,7 @@ import {
   ElementRef,
   EventEmitter,
   Input,
+  Injector,
   OnChanges,
   OnInit,
   Output,
@@ -14,8 +17,6 @@ import {
 } from '@angular/core';
 import { ControlContainer, FormGroupDirective } from '@angular/forms';
 import { ReadOnlyFormFieldComponent } from '../readonly-form-field/readonly-form-field.component';
-
-import { ObserversModule } from '@angular/cdk/observers';
 
 /**
  * Wraps a mat-form-field to replace it by a readOnly representation if necessary
@@ -27,7 +28,7 @@ import { ObserversModule } from '@angular/cdk/observers';
   templateUrl: './readonly-form-field-wrapper.component.html',
   styleUrls: ['./readonly-form-field-wrapper.component.css'],
   viewProviders: [{ provide: ControlContainer, useExisting: FormGroupDirective }],
-  imports: [ReadOnlyFormFieldComponent, ObserversModule],
+  imports: [ReadOnlyFormFieldComponent],
 })
 export class ReadOnlyFormFieldWrapperComponent implements OnInit, AfterViewInit, OnChanges, AfterViewChecked {
   @ViewChild('contentWrapper', { static: false })
@@ -95,10 +96,19 @@ export class ReadOnlyFormFieldWrapperComponent implements OnInit, AfterViewInit,
    */
   label: string;
 
+  private inferredValue: unknown;
+  private refreshRender?: AfterRenderRef;
+
+  constructor(changeDetector: ChangeDetectorRef, rootFormGroup: FormGroupDirective);
   constructor(
     private changeDetector: ChangeDetectorRef,
     private rootFormGroup: FormGroupDirective,
+    private injector?: Injector,
   ) {}
+
+  private get projectedContent(): HTMLElement | undefined {
+    return this.originalContent?.nativeElement as HTMLElement | undefined;
+  }
 
   ngOnInit(): void {
     this.doRendering();
@@ -109,9 +119,14 @@ export class ReadOnlyFormFieldWrapperComponent implements OnInit, AfterViewInit,
     this.extractValue();
   }
 
-  ngAfterViewChecked(): void {}
+  ngAfterViewChecked(): void {
+    // Kept for compatibility with subclasses.
+  }
 
-  ngOnChanges(_: SimpleChanges): void {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes.value) {
+      this.inferredValue = undefined;
+    }
     this.doRendering();
   }
 
@@ -134,55 +149,48 @@ export class ReadOnlyFormFieldWrapperComponent implements OnInit, AfterViewInit,
     if (!this.originalContent) {
       return;
     }
+    this.refreshRender?.destroy();
     if (!this.readonly) {
       this.correctWidth();
       return;
     }
 
-    setTimeout(() => {
-      this.extractLabel();
-      this.extractValue();
-      // OnPush components are not refreshed automatically after a setTimeout callback,
-      // so trigger change detection explicitly for the label/value extracted above.
-      this.changeDetector.detectChanges();
-    });
+    if (this.injector) {
+      this.refreshRender = afterNextRender({ mixedReadWrite: () => this.refreshReadonlyContent() }, { injector: this.injector });
+    } else {
+      this.refreshReadonlyContent();
+    }
+  }
 
+  private refreshReadonlyContent(): void {
+    this.extractLabel();
+    this.extractValue();
     this.changeDetector.detectChanges();
   }
 
   private extractLabel(): void {
-    if (!this.originalContent || !this.originalContent.nativeElement) {
-      return null;
+    const content = this.projectedContent;
+    if (!content) {
+      return;
     }
-    const labelElement = this.originalContent.nativeElement.querySelector('mat-label');
+    const labelElement = content.querySelector('mat-label');
     this.label = labelElement ? labelElement.innerHTML : 'mat-label is missing!';
   }
 
   private extractValue(): void {
-    if (this.value) {
+    if (this.value && this.value !== this.inferredValue) {
       return;
     }
-    const form = this.rootFormGroup.form;
-    if (!this.originalContent || !this.originalContent.nativeElement) {
-      return;
-    }
-    const input = this.originalContent?.nativeElement?.querySelector('input');
-    if (!input) {
-      return;
-    }
-    const formControlName = input.getAttribute('formControlName');
-    if (!formControlName) {
-      return;
-    }
-    if (form && form.get(formControlName)) {
-      this.value = form.get(formControlName).getRawValue();
+    const input = this.projectedContent?.querySelector('input');
+    const formControlName = input?.getAttribute('formControlName');
+    const control = formControlName && this.rootFormGroup.form?.get(formControlName);
+    if (control) {
+      this.inferredValue = control.getRawValue();
+      this.value = this.inferredValue;
     }
   }
 
   private correctWidth(): void {
-    const formField = this.originalContent.nativeElement.querySelector('mat-form-field');
-    if (formField) {
-      formField.setAttribute('style', 'width:100%');
-    }
+    this.projectedContent?.querySelector('mat-form-field')?.setAttribute('style', 'width:100%');
   }
 }
