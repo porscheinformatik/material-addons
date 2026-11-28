@@ -14,6 +14,7 @@
       [class.text-left]="textAlign() === 'left'"
       [class.text-right]="textAlign() === 'right'"
       [ngModel]="displayValueWithUnit()"
+      [ngModelOptions]="{ standalone: true }"
       [style.display]="useProjectedContent() ? 'none' : 'block'"
       matInput
       matTooltipClass="custom-tooltip"
@@ -25,6 +26,7 @@
       [style.display]="useProjectedContent() ? 'none' : 'block'"
       [rows]="actualAmountOfRows()"
       [ngModel]="displayValueWithUnit()"
+      [ngModelOptions]="{ standalone: true }"
       class="multiline content"
       [errorStateMatcher]="errorMatcher()"
       [id]="id()"
