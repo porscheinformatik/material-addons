@@ -39,7 +39,7 @@
     "@angular/material": ">= 22.0.0",
     "@angular/common": ">= 22.0.0",
     "@angular/core": ">= 22.0.0",
-    "@ngx-translate/core": ">= 15.0.0",
+    "@ngx-translate/core": ">= 16.0.0",
     "roboto-fontface": "0.10.0",
     "luxon": "^3.5.0",
     "material-icons": "^1.13.13",

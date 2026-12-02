@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ToolbarService } from './toolbar.service';
-import { TranslateTestingModule } from 'ngx-translate-testing';
+import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { ToolbarComponent } from './toolbar.component';
 import { ToolbarModule } from './toolbar.module';
 import { of } from 'rxjs';
@@ -12,14 +12,14 @@ const DEUTSCH_TRANSLATIONS = { 'Data download': 'Datendownload', 'Function Callb
 
 function mountWrapperComponent(componentProperties = {}) {
   return cy.mount(TestWrapperComponent, {
-    imports: [
-      ToolbarComponent,
-      TranslateTestingModule.withTranslations(DEUTSCH_LANGUAGE, DEUTSCH_TRANSLATIONS),
-      ToolbarModule,
-      RouterTestingModule,
-      NoopAnimationsModule,
+    imports: [ToolbarComponent, ToolbarModule, RouterTestingModule, NoopAnimationsModule],
+    providers: [
+      ToolbarService,
+      provideTranslateService({
+        lang: DEUTSCH_LANGUAGE,
+        loader: provideTranslateLoader(() => ({ getTranslation: () => of(DEUTSCH_TRANSLATIONS) })),
+      }),
     ],
-    providers: [ToolbarService],
     componentProperties,
   });
 }

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { DataTableColumn } from '../configuration/data-table-column';
 import { DataTableDialogData } from '../configuration/data-table-column-definition';
 import { DataTableColumnsModalComponent } from './data-table-columns-modal.component';
@@ -44,8 +44,9 @@ describe('DataTableColumnsModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DataTableColumnsModalComponent, NoopAnimationsModule, TranslateModule.forRoot()],
+      imports: [DataTableColumnsModalComponent, NoopAnimationsModule],
       providers: [
+        provideTranslateService(),
         {
           provide: MatDialogRef,
           useValue: {

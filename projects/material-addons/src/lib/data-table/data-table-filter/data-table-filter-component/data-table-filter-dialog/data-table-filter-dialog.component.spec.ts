@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { DataTableFilterDialogComponent } from './data-table-filter-dialog.component';
@@ -10,7 +10,8 @@ describe('DataTableFilterDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DataTableFilterDialogComponent, NoopAnimationsModule, TranslateModule.forRoot()],
+      imports: [DataTableFilterDialogComponent, NoopAnimationsModule],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DataTableFilterDialogComponent);

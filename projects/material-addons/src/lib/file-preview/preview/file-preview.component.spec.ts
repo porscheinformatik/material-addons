@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialog } from '@angular/material/dialog';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { FilePreviewAction, ResolvedFilePreviewItem } from '../models/file-preview.models';
@@ -43,8 +43,8 @@ describe('FilePreviewComponent', () => {
     matDialogStub = { open: jest.fn().mockReturnValue({ afterClosed: () => of(null) }) };
 
     await TestBed.configureTestingModule({
-      imports: [FilePreviewComponent, BrowserAnimationsModule, TranslateModule.forRoot()],
-      providers: [{ provide: MatDialog, useValue: matDialogStub }, TranslateService],
+      imports: [FilePreviewComponent, BrowserAnimationsModule],
+      providers: [{ provide: MatDialog, useValue: matDialogStub }, provideTranslateService()],
     })
       .overrideComponent(FilePreviewComponent, {
         set: {

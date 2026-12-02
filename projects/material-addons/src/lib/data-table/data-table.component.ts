@@ -61,7 +61,7 @@ import { FormsModule } from '@angular/forms';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonModule } from '../button/button.module';
 import { DataTableFilterHeader } from './data-table-filter/data-table-filter-header.directive';
 import { DataTableTemplateColumnDefinition } from './data-table-template/data-table-template-column-definition.directive';
@@ -93,7 +93,7 @@ import {
     MatTableModule,
     MatProgressSpinnerModule,
     ButtonModule,
-    TranslateModule,
+    TranslatePipe,
     MatCheckboxModule,
     MatRadioModule,
     MatBadgeModule,
