@@ -1,13 +1,25 @@
-<p>Adds a throttle to a button to prevent multiple clicks.</p>
-<p>
-  Import the
-  <app-text-code>ThrottleClickModule</app-text-code> in your app.module.ts
-</p>
+<p>Limit how often a button can trigger an action.</p>
 
-Properties:
+<h2>Use When</h2>
 <ul>
-  <li><strong>throttleTime (optional, default: 300ms)</strong> click event will not be fired until that time is reached</li>
-  <li><strong>throttleClick</strong> defines the action for the button</li>
+  <li>Preventing accidental double-clicks on actions such as Save.</li>
+  <li>Allowing a repeat action only after a fixed interval.</li>
 </ul>
 
+<h2>Behavior</h2>
+<ul>
+  <li>The first click emits immediately. Further clicks during the throttle window are discarded.</li>
+  <li>The directive prevents the default action and stops bubbling for every click, including discarded clicks.</li>
+</ul>
+
+<p>
+  Import <app-text-code class="inline-code">ThrottleClickDirective</app-text-code> in a standalone component or use
+  <app-text-code class="inline-code">ThrottleClickModule</app-text-code>. Apply
+  <app-text-code class="inline-code">madThrottleClick</app-text-code> to the button.
+</p>
+
+<p>Try rapid clicks on buttons with 300 ms and 1000 ms throttle windows.</p>
 <example-viewer [example]="throttleClickComponent"></example-viewer>
+
+<h2>API Specification</h2>
+<app-throttle-click-demo-api-spec />
