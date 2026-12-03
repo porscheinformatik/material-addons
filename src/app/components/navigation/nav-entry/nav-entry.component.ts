@@ -2,7 +2,7 @@ import { AfterViewChecked, ChangeDetectorRef, Component, Input } from '@angular/
 import { NavigationEntry } from '../navigation-entry';
 import { Observable, of } from 'rxjs';
 import { NavEntryService } from './nav-entry.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { SidebarModule } from '@porscheinformatik/material-addons';
@@ -13,7 +13,7 @@ import { AsyncPipe, NgStyle } from '@angular/common';
   selector: 'nav-entry',
   templateUrl: './nav-entry.component.html',
   styleUrls: ['./nav-entry.component.scss'],
-  imports: [NavChildComponent, SidebarModule, RouterLinkActive, RouterLink, MatIconModule, NgStyle, AsyncPipe, TranslateModule],
+  imports: [NavChildComponent, SidebarModule, RouterLinkActive, RouterLink, MatIconModule, NgStyle, AsyncPipe, TranslatePipe],
 })
 export class NavEntryComponent implements AfterViewChecked {
   @Input()

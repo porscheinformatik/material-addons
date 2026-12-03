@@ -1,5 +1,4 @@
-import { importProvidersFrom } from '@angular/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
-export const dataTableStoryProviders = [importProvidersFrom(TranslateModule.forRoot()), provideAnimationsAsync()];
+export const dataTableStoryProviders = [provideTranslateService(), provideAnimationsAsync()];

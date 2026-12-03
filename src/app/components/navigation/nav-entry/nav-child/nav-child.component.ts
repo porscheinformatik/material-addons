@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { NavigationEntry } from '../../navigation-entry';
 import { NavEntryService } from '../nav-entry.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -12,7 +12,7 @@ import { NgStyle } from '@angular/common';
   selector: 'nav-child',
   templateUrl: './nav-child.component.html',
   styleUrls: ['./nav-child.component.scss'],
-  imports: [SidebarModule, RouterLinkActive, RouterLink, MatIconModule, NgStyle, MatListModule, TranslateModule],
+  imports: [SidebarModule, RouterLinkActive, RouterLink, MatIconModule, NgStyle, MatListModule, TranslatePipe],
 })
 export class NavChildComponent {
   @Input()

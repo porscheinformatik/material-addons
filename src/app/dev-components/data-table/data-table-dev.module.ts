@@ -9,7 +9,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { DataTableDevComponent } from './data-table-dev.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -31,7 +31,7 @@ import { ButtonModule } from '@porscheinformatik/material-addons';
     MatTableModule,
     MatProgressSpinnerModule,
     ButtonModule,
-    TranslateModule,
+    TranslatePipe,
     MatCheckboxModule,
     MatBadgeModule,
     DragDropModule,

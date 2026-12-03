@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { FilePreviewComponent, FileUploadComponent } from '@porscheinformatik/material-addons';
 import { FilePreviewItem, FilePreviewConfig } from '@porscheinformatik/material-addons';
 import { signal } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { moduleMetadata } from '@storybook/angular';
 
 interface FilePreviewStoryArgs extends FilePreviewConfig {
@@ -173,7 +173,7 @@ export const Playground: Story = {
         </div>
       `,
       standalone: true,
-      imports: [FilePreviewComponent, TranslateModule],
+      imports: [FilePreviewComponent, TranslatePipe],
     };
   },
 };
@@ -198,7 +198,7 @@ export const Default: Story = {
       </div>
     `,
     standalone: true,
-    imports: [FilePreviewComponent, TranslateModule],
+    imports: [FilePreviewComponent, TranslatePipe],
   }),
 };
 
@@ -225,7 +225,7 @@ export const SmallThumbnails: Story = {
       </div>
     `,
     standalone: true,
-    imports: [FilePreviewComponent, TranslateModule],
+    imports: [FilePreviewComponent, TranslatePipe],
   }),
 };
 
@@ -252,7 +252,7 @@ export const LargeThumbnails: Story = {
       </div>
     `,
     standalone: true,
-    imports: [FilePreviewComponent, TranslateModule],
+    imports: [FilePreviewComponent, TranslatePipe],
   }),
 };
 
@@ -276,7 +276,7 @@ export const PreviewOnly: Story = {
       </div>
     `,
     standalone: true,
-    imports: [FilePreviewComponent, TranslateModule],
+    imports: [FilePreviewComponent, TranslatePipe],
   }),
 };
 
@@ -300,7 +300,7 @@ export const ActionsDisabled: Story = {
       </div>
     `,
     standalone: true,
-    imports: [FilePreviewComponent, TranslateModule],
+    imports: [FilePreviewComponent, TranslatePipe],
   }),
 };
 
@@ -324,21 +324,21 @@ export const WithPdfThumbnails: Story = {
       </div>
     `,
     standalone: true,
-    imports: [FilePreviewComponent, TranslateModule],
+    imports: [FilePreviewComponent, TranslatePipe],
   }),
 };
 
 export const WithUpload: Story = {
   decorators: [
     moduleMetadata({
-      imports: [FileUploadWithPreviewComponent, TranslateModule],
+      imports: [FileUploadWithPreviewComponent, TranslatePipe],
     }),
   ],
   render: () => ({
     props: {},
     template: `<app-file-preview-upload-demo></app-file-preview-upload-demo>`,
     standalone: true,
-    imports: [FileUploadWithPreviewComponent, TranslateModule],
+    imports: [FileUploadWithPreviewComponent, TranslatePipe],
   }),
 };
 
@@ -365,7 +365,7 @@ export const ImagesOnly: Story = {
       </div>
     `,
     standalone: true,
-    imports: [FilePreviewComponent, TranslateModule],
+    imports: [FilePreviewComponent, TranslatePipe],
   }),
 };
 
@@ -392,7 +392,7 @@ export const DocumentsOnly: Story = {
       </div>
     `,
     standalone: true,
-    imports: [FilePreviewComponent, TranslateModule],
+    imports: [FilePreviewComponent, TranslatePipe],
   }),
 };
 
@@ -419,6 +419,6 @@ export const Empty: Story = {
       </div>
     `,
     standalone: true,
-    imports: [FilePreviewComponent, TranslateModule],
+    imports: [FilePreviewComponent, TranslatePipe],
   }),
 };

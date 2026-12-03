@@ -29,10 +29,10 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { ReadOnlyDemoComponent } from './component-demos/read-only-demo/read-only-demo.component';
 import { ExampleViewerComponent } from './components/example-viewer/example-viewer.component';
 import { CommonModule, registerLocaleData } from '@angular/common';
@@ -129,10 +129,6 @@ import { ClipboardModule } from '@angular/cdk/clipboard';
 
 registerLocaleData(localeDe, 'de-DE');
 
-export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
-  return new TranslateHttpLoader(http, './assets/i18n/');
-}
-
 @NgModule({
   declarations: [AppComponent],
   bootstrap: [AppComponent],
@@ -148,14 +144,6 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
     ToolbarModule,
     MatAutocompleteModule,
     MatNativeDateModule,
-    TranslateModule.forRoot({
-      defaultLanguage: 'en',
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient],
-      },
-    }),
     BrowserAnimationsModule,
     FormsModule,
     ReactiveFormsModule,
@@ -284,6 +272,11 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
       },
     },
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
+    provideTranslateService({
+      lang: 'en',
+      fallbackLang: 'en',
+      loader: provideTranslateHttpLoader({ prefix: './assets/i18n/', suffix: '.json' }),
+    }),
   ],
 })
 export class AppModule {}
