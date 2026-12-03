@@ -45,6 +45,7 @@ For migration from M2 (v21.x) to M3 (v22.x), see [MIGRATION_M2_TO_M3.md](MIGRATI
 _Hint: Changes marked as **visible change** directly affect your application during version upgrade. **Breaking**
 requires your attention during upgrade._
 
+- **22.6.0**: **POTENTIALLY BREAKING:** Upgrade ngx-translate to version 18
 - **22.5.0**: Refactored numeric field component and service. Updated demo page, tests and stories
 - **22.4.1**: Fix package lock file
 - **22.4.0**: Add file preview omponent
