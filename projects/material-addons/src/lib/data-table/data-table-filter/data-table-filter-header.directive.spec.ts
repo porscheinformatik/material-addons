@@ -4,7 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { DataTableFilter } from './data-table-filter.directive';
 import { DataTableFilterHeader } from './data-table-filter-header.directive';
 
@@ -49,7 +49,8 @@ describe('DataTableFilterHeader', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DataTableFilterHeaderTestHostComponent, NoopAnimationsModule, TranslateModule.forRoot()],
+      imports: [DataTableFilterHeaderTestHostComponent, NoopAnimationsModule],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     overlayContainer = TestBed.inject(OverlayContainer);

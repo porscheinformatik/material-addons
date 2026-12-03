@@ -2,7 +2,6 @@ import { Component, computed, input, output, signal } from '@angular/core';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from '../button/button.module';
 import { DragAndDropDirective } from './drag-and-drop.directive';
 import { MatChipsModule } from '@angular/material/chips';
@@ -11,7 +10,7 @@ export type UploadError = 'ONLY_SINGLE_FILE' | 'FILETYPE_NOT_SUPPORTED';
 
 @Component({
   selector: 'mad-file-upload',
-  imports: [MatCardModule, MatIconModule, ButtonModule, TranslateModule, DragAndDropDirective, MatChipsModule],
+  imports: [MatCardModule, MatIconModule, ButtonModule, DragAndDropDirective, MatChipsModule],
   templateUrl: './file-upload.component.html',
   styleUrl: './file-upload.component.scss',
 })

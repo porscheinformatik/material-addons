@@ -10,7 +10,7 @@ import { v4 as uuidV4 } from 'uuid';
 import { MatDialog } from '@angular/material/dialog';
 import { DataTableColumnsModalComponent } from './data-table-columns-modal/data-table-columns-modal.component';
 import { DataTableColumnDefinition, DataTableColumnDefinitionChange, DataTableDialogData } from './data-table-column-definition';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -36,7 +36,7 @@ import { NgClass } from '@angular/common';
     MatCheckboxModule,
     MatIconModule,
     MatPaginatorModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class DataTableDevComponent implements OnInit, AfterViewInit {

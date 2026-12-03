@@ -14,7 +14,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { ButtonModule } from '../../button/button.module';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'mad-data-table-columns-modal',
@@ -28,7 +28,7 @@ import { TranslateModule } from '@ngx-translate/core';
     MatIconModule,
     FormsModule,
     ButtonModule,
-    TranslateModule,
+    TranslatePipe,
     MatDialogTitle,
     MatDialogContent,
     MatDialogActions,

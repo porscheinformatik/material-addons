@@ -7,18 +7,18 @@ import { MatTableModule } from '@angular/material/table';
 import { MatInputModule } from '@angular/material/input';
 import { ButtonModule } from '../button/button.module';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatFormFieldModule } from '@angular/material/form-field';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { Component, Type } from '@angular/core';
 import { exampleColumns } from '../../../../../src/app/example-components/data-table-example-data/data-table-example-columns';
 import { exampleData } from '../../../../../src/app/example-components/data-table-example-data/data-table-example-data';
-import { TranslateTestingModule } from 'ngx-translate-testing';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatBadgeModule } from '@angular/material/badge';
+import { of } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { MountResponse } from 'cypress/angular';
 import { CHILD_ROWS_EXAMPLE_DATA } from '../../../../../src/app/example-components/data-table-child-rows/child-rows-example-data';
@@ -40,12 +40,10 @@ const commonImports = [
   MatTableModule,
   MatProgressSpinnerModule,
   ButtonModule,
-  TranslateModule,
   MatCheckboxModule,
   MatBadgeModule,
   DragDropModule,
   FormsModule,
-  TranslateTestingModule.withTranslations(DEUTSCH_LANGUAGE, DEUTSCH_TRANSLATIONS),
   DataTableComponent,
   DataTableColumnsModalComponent,
 ];
@@ -65,6 +63,10 @@ function mountWrapperComponent(
     declarations: [],
     imports: commonImports,
     providers: [
+      provideTranslateService({
+        lang: DEUTSCH_LANGUAGE,
+        loader: provideTranslateLoader(() => ({ getTranslation: () => of(DEUTSCH_TRANSLATIONS) })),
+      }),
       {
         provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
         useValue: { appearance: 'outline', subscriptSizing: 'dynamic' },

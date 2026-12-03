@@ -7,7 +7,7 @@ import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
 import { exampleData } from '../../../../../src/app/example-components/data-table-example-data/data-table-example-data';
 import { exampleColumns } from '../../../../../src/app/example-components/data-table-example-data/data-table-example-columns';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { MatInputModule } from '@angular/material/input';
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
@@ -182,13 +182,13 @@ describe('DataTableComponent', () => {
         MatInputModule,
         ButtonModule,
         MatFormFieldModule,
-        TranslateModule.forRoot(),
         DragDropModule,
         DataTableComponent,
         DataTableExpandableTestHostComponent,
         DataTableColumnsModalComponent,
       ],
       providers: [
+        provideTranslateService(),
         MatPaginator,
         MatPaginatorIntl,
         MatSort,

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
 import { ExampleHeaderComponent } from '../components/example-header/example-header.component';
@@ -10,7 +10,7 @@ import { ButtonModule, ContentPanelModule } from '@porscheinformatik/material-ad
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
-  imports: [ContentPanelModule, ExampleHeaderComponent, ButtonModule, TranslateModule],
+  imports: [ContentPanelModule, ExampleHeaderComponent, ButtonModule, TranslatePipe],
 })
 export class HomeComponent implements OnInit {
   constructor(
