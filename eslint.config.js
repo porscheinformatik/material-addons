@@ -92,5 +92,14 @@ export default [
       'valid-typeof': 'off',
     },
   },
+  {
+    files: [
+      'src/app/example-components/quick-list-reactive-form-basic/quick-list-reactive-form-basic.component.ts',
+      'src/app/example-components/quick-list-reactive-form-compact/quick-list-reactive-form-compact.component.ts',
+    ],
+    rules: {
+      '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }],
+    },
+  },
   ...storybook.configs['flat/recommended'],
 ];
