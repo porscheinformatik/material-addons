@@ -13,7 +13,10 @@ const config: StorybookConfig = {
         oneOf: [
           {
             test: /\.ts$/,
-            include: resolve(process.cwd(), 'src/stories/numeric-field-examples'),
+            include: [
+              resolve(process.cwd(), 'src/stories/numeric-field-examples'),
+              resolve(process.cwd(), 'src/stories/readonly-examples'),
+            ],
             resourceQuery: /^\?example-source$/,
             type: 'asset/source',
           },

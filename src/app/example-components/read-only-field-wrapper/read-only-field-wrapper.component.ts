@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { TextFieldModule } from '@angular/cdk/text-field';
+import { afterNextRender, Component, inject, Injector, viewChild } from '@angular/core';
+import { CdkTextareaAutosize, TextFieldModule } from '@angular/cdk/text-field';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -38,6 +38,17 @@ export class ReadOnlyFieldWrapperComponent {
     '2.)\tdelete the text and it will shrink to one row\n' +
     '3.)\tit would also shrink,\n' +
     '4.)\tif value was undefined or null';
+
+  private readonly injector = inject(Injector);
+  private readonly autosize = viewChild(CdkTextareaAutosize);
+
+  protected setEditable(editable: boolean): void {
+    this.textIsEditable = editable;
+    if (editable) {
+      // Measure the projected textarea after the wrapper has made it visible.
+      afterNextRender({ mixedReadWrite: () => this.autosize()?.resizeToFitContent(true) }, { injector: this.injector });
+    }
+  }
 
   suffixClicked() {
     alert('suffix clicked');

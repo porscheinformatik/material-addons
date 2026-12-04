@@ -10,9 +10,12 @@
       [id]="id()"
       [matTooltipDisabled]="!toolTipForInputEnabled()"
       [matTooltip]="toolTipText()"
-      [ngClass]="'text-' + textAlign() + ' content'"
+      class="content"
+      [class.text-left]="textAlign() === 'left'"
+      [class.text-right]="textAlign() === 'right'"
       [ngModel]="displayValueWithUnit()"
-      [ngStyle]="{ display: useProjectedContent() ? 'none' : 'block' }"
+      [ngModelOptions]="{ standalone: true }"
+      [style.display]="useProjectedContent() ? 'none' : 'block'"
       matInput
       matTooltipClass="custom-tooltip"
       matTooltipPosition="right"
@@ -20,9 +23,10 @@
     />
   } @else {
     <textarea
-      [ngStyle]="{ display: useProjectedContent() ? 'none' : 'block' }"
+      [style.display]="useProjectedContent() ? 'none' : 'block'"
       [rows]="actualAmountOfRows()"
       [ngModel]="displayValueWithUnit()"
+      [ngModelOptions]="{ standalone: true }"
       class="multiline content"
       [errorStateMatcher]="errorMatcher()"
       [id]="id()"
