@@ -1,0 +1,13 @@
+<p>The field starts touched to demonstrate validation. Enter a valid email address to continue.</p>
+<mad-stepper nextButtonLabel="Next" doneButtonLabel="Done">
+  <mad-step label="Email" [stepControl]="email" errorMessage="Enter a valid email address before continuing">
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" [formControl]="email" autocomplete="email" />
+      <mat-error>Enter a valid email address</mat-error>
+    </mat-form-field>
+  </mad-step>
+  <mad-step label="Confirmation" [stepControl]="confirmation">
+    <p>Your email address is {{ email.value }}.</p>
+  </mad-step>
+</mad-stepper>

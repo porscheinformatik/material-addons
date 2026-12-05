@@ -1,8 +1,10 @@
-import { CdkStepHeader } from '@angular/cdk/stepper';
+import { CdkStepHeader, CdkStepLabel } from '@angular/cdk/stepper';
 import { AfterViewInit, Component, Input, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { FocusMonitor, FocusOrigin } from '@angular/cdk/a11y';
 import { MatIconModule } from '@angular/material/icon';
-import { NgClass } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
+
+let nextErrorId = 0;
 
 @Component({
   selector: 'mad-step-header',
@@ -12,19 +14,20 @@ import { NgClass } from '@angular/common';
   host: {
     class: 'mad-step-header',
     role: 'tab',
+    '[attr.aria-describedby]': 'hasError && errorMessage ? errorId : null',
   },
   encapsulation: ViewEncapsulation.None,
-  imports: [NgClass, MatIconModule],
+  imports: [NgTemplateOutlet, MatIconModule],
 })
 export class StepHeaderComponent extends CdkStepHeader implements AfterViewInit, OnDestroy {
   @Input()
   index: number;
 
   @Input()
-  label: string;
+  label: string | CdkStepLabel;
 
   @Input()
-  stepControl: any;
+  stepControl: unknown;
 
   @Input() errorMessage: string;
 
@@ -60,6 +63,12 @@ export class StepHeaderComponent extends CdkStepHeader implements AfterViewInit,
       this._elementRef.nativeElement.focus(options);
     }
   }
+
+  protected get labelTemplate() {
+    return this.label instanceof CdkStepLabel ? this.label.template : null;
+  }
+
+  protected readonly errorId = `mad-step-error-${nextErrorId++}`;
 
   getCssForState(): string {
     if (this.completed) {

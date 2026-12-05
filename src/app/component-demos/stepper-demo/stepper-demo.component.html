@@ -1,48 +1,75 @@
-<p>A stepper allows to create workflows that divides content into logical steps</p>
-<p>
-  This stepper component is based on the CdkStepper implementation.<br />
-  Please find the documentation here: <a href="https://material.angular.io/cdk/stepper/overview" title="CdkStepper">CdkStepper</a><br />
-</p>
-<br />
+<p>Use a vertical stepper to divide a workflow into logical steps with reactive-form validation.</p>
+
 <h2>Use When</h2>
 <ul>
-  <li>work processes may not fit in one viewport</li>
-  <li>creation of workflows and separation of content into logical steps is needed</li>
-  <li>there is a linear workflow</li>
+  <li>A workflow contains several related sections that should be completed in order</li>
+  <li>Users need clear progress and validation feedback for each section</li>
+  <li>A consumer needs to coordinate navigation with an application action</li>
 </ul>
-<br />
+
 <h2>Behavior</h2>
 <ul>
-  <li>initially the first step is open</li>
-  <li>steps can be accessed either through the navigation button inside the step or by clicking on the step header</li>
-  <li>moving to the next step is only possible when the current step is completed/valid</li>
-  <li>steps are highlighted if they are valid/completed or invalid</li>
-</ul>
-<br />
-<h2>Linear stepper</h2>
-<p>
-  The stepper only allows a linear processing of the steps. The user has to complete the previous steps before proceeding. For each step,
-  the stepControl attribute has to be set which is used to check the validity of the step.
-</p>
-<br />
-<h2>Navigation</h2>
-<p>
-  The stepper implementation already takes care of the navigation of the stepper. A step can either be accessed by the button inside the
-  step or by clicking on the header. Alternatively, there is the possibility to define the navigation by using onNext/onDone/onHeaderClick.
-  Then the navigation has to be triggered manually. You can use the &#64;ViewChild() annotation to get a reference of your StepperComponent,
-  which allows you to call the following method:
-</p>
-<ul>
-  <li>next() - navigate to the next step</li>
+  <li>The first step is open initially; previous required steps must be valid before advancing</li>
+  <li>Next and Done mark the current form touched; required invalid or pending forms cannot advance automatically</li>
+  <li>Next can skip an optional step; Done requires a valid or disabled final control</li>
+  <li>Headers support mouse and keyboard interaction, including Enter and Space</li>
+  <li>Successful Done closes the final panel; its header can reopen it</li>
+  <li>Collapsing a panel preserves its content and form state; hidden content is inert</li>
+  <li>Native CSS transitions respect the reduced-motion preference</li>
 </ul>
 
-<br />
 <p>
-  Import the
-  <app-text-code>StepperModule</app-text-code>
-  in your app.module.ts and use it via
-  <app-text-code>&lt;mad-stepper&gt;</app-text-code>
-  .
+  Import <app-text-code class="inline-code">StepperComponent</app-text-code> and
+  <app-text-code class="inline-code">StepComponent</app-text-code> from
+  <app-text-code class="inline-code">&#64;porscheinformatik/material-addons</app-text-code>, then use
+  <app-text-code class="inline-code">&lt;mad-stepper&gt;</app-text-code> with
+  <app-text-code class="inline-code">&lt;mad-step&gt;</app-text-code> children.
+  <app-text-code class="inline-code">StepperModule</app-text-code> remains available for NgModule consumers.
+</p>
+<p>
+  Supply an <app-text-code class="inline-code">AbstractControl</app-text-code> through
+  <app-text-code class="inline-code">stepControl</app-text-code> and provide both button labels. The supported layout is vertical and
+  linear. Signal Forms are not supported.
 </p>
 
-<example-viewer [example]="stepperComponent"></example-viewer>
+<p>Basic usage with typed reactive forms</p>
+<example-viewer [example]="basic"></example-viewer>
+
+<p>Visible validation feedback and recovery</p>
+<example-viewer [example]="validation"></example-viewer>
+
+<p>
+  Subscribing to <app-text-code class="inline-code">onNext</app-text-code>, <app-text-code class="inline-code">onDone</app-text-code> or
+  <app-text-code class="inline-code">onHeaderClick</app-text-code> takes ownership of that navigation action. Events represent attempts,
+  including invalid attempts. Check form validity before continuing manually.
+</p>
+<example-viewer [example]="navigation"></example-viewer>
+
+<p>Complete, reopen and reset a workflow</p>
+<example-viewer [example]="completion"></example-viewer>
+
+<p>
+  <app-text-code class="inline-code">StepComponent.next()</app-text-code> revalidates the current form before automatic navigation.
+  <app-text-code class="inline-code">StepperComponent.next()</app-text-code> is the direct CDK navigation API and respects explicit
+  completion overrides. <app-text-code class="inline-code">resetValidations()</app-text-code> temporarily marks a step complete without
+  clearing its form. The next validated Next or Done action consumes that temporary state before emitting its action event.
+</p>
+
+<p>Optional and non-editable steps with a projected CDK label</p>
+<example-viewer [example]="options"></example-viewer>
+
+<h2>Animation behavior</h2>
+<p>
+  Panels use native CSS transitions and remain mounted while collapsed. No Angular animation provider is required.
+  <app-text-code class="inline-code">NoopAnimationsModule</app-text-code> and
+  <app-text-code class="inline-code">&#64;.disabled</app-text-code> do not disable these native transitions. The operating system's
+  reduced-motion preference disables movement.
+</p>
+<p>
+  <app-text-code class="inline-code">animationDone</app-text-code> emits once when the selected panel finishes opening. Initial rendering
+  and openings without motion complete asynchronously after client rendering. Cancelling movement while the panel stays open still completes
+  the opening; replacement transitions are awaited. Closing or destroying the panel suppresses stale completion callbacks.
+</p>
+
+<h2>API Specification</h2>
+<app-stepper-demo-api-spec></app-stepper-demo-api-spec>
