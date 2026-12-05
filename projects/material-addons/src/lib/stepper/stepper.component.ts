@@ -1,36 +1,31 @@
 import { CdkStep, CdkStepper, STEP_STATE, StepContentPositionState } from '@angular/cdk/stepper';
-import { AnimationEvent } from '@angular/animations';
 import {
   AfterContentInit,
   Component,
   ContentChildren,
+  DestroyRef,
   EventEmitter,
-  forwardRef,
-  Inject,
+  inject,
   Input,
-  OnDestroy,
+  OnChanges,
   OnInit,
   Output,
   QueryList,
   signal,
   ViewChildren,
-  ViewContainerRef,
   ViewEncapsulation,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl } from '@angular/forms';
-import { Subject, Subscription } from 'rxjs';
-import { distinctUntilChanged, map, startWith, switchMap, takeUntil, tap } from 'rxjs/operators';
-import { StepHeaderComponent } from './step-header/step-header.component';
-import { madStepperAnimations } from './mad-stepper-animation';
-import { PrimaryButtonComponent } from '../button/primary-button/primary-button.component';
 import { NgTemplateOutlet } from '@angular/common';
+import { StepHeaderComponent } from './step-header/step-header.component';
+import { PrimaryButtonComponent } from '../button/primary-button/primary-button.component';
+import { StepperPanelDirective } from './stepper-panel.directive';
+import { Subscription } from 'rxjs';
 
-/**
- * This library only supports reactive forms (`AbstractControl`) for `stepControl`, even though
- * `@angular/cdk/stepper` also allows signal-based `Field` controls since Angular 22.
- */
+// Signal Forms are not supported by this component's reactive-forms contract.
 function isAbstractControl(control: unknown): control is AbstractControl {
-  return !!control && typeof control === 'object' && typeof (control as AbstractControl).markAllAsTouched === 'function';
+  return control instanceof AbstractControl;
 }
 
 @Component({
@@ -41,108 +36,159 @@ function isAbstractControl(control: unknown): control is AbstractControl {
   encapsulation: ViewEncapsulation.None,
   imports: [PrimaryButtonComponent],
 })
-export class StepComponent extends CdkStep implements AfterContentInit, OnDestroy {
-  /** Action event for the next button. If not set the StepComponent will handle the step navigation */
-  @Output()
-  onNext = new EventEmitter<any>();
+export class StepComponent extends CdkStep implements AfterContentInit, OnChanges {
+  /** Attempted Next action. A subscriber takes ownership of navigation. */
+  @Output() onNext = new EventEmitter<void>();
 
-  /** Action event for the done button. If not set the StepComponent will handle the step navigation  */
-  @Output()
-  onDone = new EventEmitter<any>();
+  /** Attempted Done action, including invalid attempts. A subscriber takes ownership of navigation. */
+  @Output() onDone = new EventEmitter<void>();
 
-  /*** Action event when the header is clicked. If not set the StepComponent will handle the step navigation*/
-  @Output()
-  onHeaderClick = new EventEmitter<any>();
+  /** Target header index. A subscriber takes ownership of selection. */
+  @Output() onHeaderClick = new EventEmitter<number>();
 
   private readonly stepClosedSignal = signal(false);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly consumerCompleted = signal<boolean | undefined>(undefined);
+  private readonly temporaryCompleted = signal(false);
+  private readonly temporaryErrorSuppression = signal(false);
+  private readonly controlStateVersion = signal(0);
+  private controlEvents: Subscription | undefined;
+  private observedControl: CdkStep['stepControl'];
 
-  private _isSelected = Subscription.EMPTY;
+  override get completed(): boolean {
+    this.controlStateVersion();
+    const explicit = this.consumerCompleted();
+    if (this.temporaryCompleted()) {
+      return true;
+    }
+    // CDK has no public API to unset a completion override. Keep its default
+    // reactive-form derivation here after consuming the compatibility override.
+    return explicit ?? (this.interacted && (!this.stepControl || (isAbstractControl(this.stepControl) && this.stepControl.valid)));
+  }
 
-  constructor(
-    @Inject(forwardRef(() => StepperComponent)) private stepper: StepperComponent,
-    private _viewContainerRef: ViewContainerRef,
-  ) {
-    super();
+  override get hasError(): boolean {
+    this.controlStateVersion();
+    return !this.temporaryErrorSuppression() && super.hasError;
   }
 
   get stepClosed(): boolean {
     return this.stepClosedSignal();
   }
 
+  override set completed(completed: boolean) {
+    this.consumerCompleted.set(completed);
+    this.temporaryCompleted.set(false);
+    super.completed = completed;
+  }
+
+  override set hasError(hasError: boolean) {
+    this.temporaryErrorSuppression.set(false);
+    super.hasError = hasError;
+  }
+
   set stepClosed(stepClosed: boolean) {
     this.stepClosedSignal.set(stepClosed);
   }
 
-  ngAfterContentInit() {
-    this._isSelected = this._stepper.steps.changes
-      .pipe(
-        switchMap(() =>
-          this._stepper.selectionChange.pipe(
-            map((event) => event.selectedStep === this),
-            tap(() => (this.stepClosed = false)),
-            startWith(this._stepper.selected === this),
-          ),
-        ),
-      )
-      .subscribe();
+  ngAfterContentInit(): void {
+    this._stepper.selectionChange.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => (this.stepClosed = false));
   }
 
-  ngOnDestroy() {
-    this._isSelected.unsubscribe();
+  override ngOnChanges(): void {
+    super.ngOnChanges();
+    if (this.observedControl === this.stepControl) {
+      return;
+    }
+    this.observedControl = this.stepControl;
+    this.controlStateVersion.update((version) => version + 1);
+    this.controlEvents?.unsubscribe();
+    this.controlEvents = undefined;
+    if (isAbstractControl(this.stepControl)) {
+      this.controlEvents = this.stepControl.events
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(() => this.controlStateVersion.update((version) => version + 1));
+    }
   }
 
   next(markFormAsTouched = true): void {
-    this.stepValidation(markFormAsTouched);
-
-    if (this.onNext.observers.length <= 0) {
-      this.stepper.next();
+    const valid = this.stepValidation(markFormAsTouched);
+    if (!this.onNext.observed && (valid || this.optional)) {
+      this._stepper.next();
     }
     this.onNext.emit();
   }
 
   selectAndMarkAsTouched(index: number): void {
-    //Mark current selected step as touched before selecting to display errors in the from
     const selectedStepControl = this._stepper.selected?.stepControl;
     if (isAbstractControl(selectedStepControl)) {
       selectedStepControl.markAllAsTouched();
     }
     this.stepClosed = false;
-    if (this.onHeaderClick.observers.length <= 0) {
+    if (!this.onHeaderClick.observed) {
       this.select();
     }
     this.onHeaderClick.emit(index);
   }
 
   completeLast(): void {
-    this.stepValidation(true);
-    this.stepClosed = true;
-
-    if (this.onDone.observers.length <= 0) {
-      this.stepper.next();
+    const valid = this.stepValidation(true);
+    const previousSteps = this._stepper.steps.toArray().slice(0, this._stepper.steps.toArray().indexOf(this));
+    this.stepClosed =
+      valid &&
+      previousSteps.every(
+        (step) =>
+          step.optional ||
+          step.completed ||
+          (isAbstractControl(step.stepControl) && !step.stepControl.invalid && !step.stepControl.pending && step.interacted),
+      );
+    if (this.stepClosed) {
+      // Move focus out of the panel before it becomes inert.
+      this._stepper._stepHeader.get(this._stepper.steps.toArray().indexOf(this))?.focus();
     }
-
+    if (!this.onDone.observed) {
+      this._stepper.next();
+    }
     this.onDone.emit();
   }
 
+  /** Marks the step complete until the next validated action. Does not reset form data. */
   resetValidations(): void {
-    this.hasError = false;
-    this.completed = true;
+    this.temporaryCompleted.set(true);
+    this.temporaryErrorSuppression.set(true);
+    // CDK navigation checks its own override, not the public completed getter.
+    // Bypass our setter so this temporary value does not become consumer intent.
+    super.completed = true;
     this.state = STEP_STATE.DONE;
   }
 
-  private stepValidation(markFormAsTouched: boolean): void {
+  override reset(): void {
+    this.temporaryCompleted.set(false);
+    this.temporaryErrorSuppression.set(false);
+    if (this.consumerCompleted() !== undefined) {
+      this.consumerCompleted.set(false);
+    }
+    this.stepClosed = false;
+    this.state = STEP_STATE.NUMBER;
+    super.reset();
+  }
+
+  private stepValidation(markFormAsTouched: boolean): boolean {
+    if (this.temporaryCompleted()) {
+      this.temporaryCompleted.set(false);
+      super.completed = this.consumerCompleted() ?? false;
+    }
+    this.temporaryErrorSuppression.set(false);
     if (markFormAsTouched && isAbstractControl(this.stepControl)) {
       this.stepControl.markAllAsTouched();
     }
-    if (isAbstractControl(this.stepControl) && this.stepControl.valid) {
-      this.hasError = false;
-      this.completed = true;
-      this.state = STEP_STATE.DONE;
-    } else {
-      this.completed = false;
-      this.hasError = true;
-      this.state = STEP_STATE.ERROR;
+    if (!this.interacted) {
+      this.interacted = true;
+      this.interactedStream.emit(this);
     }
+    const valid = isAbstractControl(this.stepControl) ? this.stepControl.valid || this.stepControl.disabled : this.completed;
+    this.state = valid ? STEP_STATE.DONE : this.hasError ? STEP_STATE.ERROR : STEP_STATE.NUMBER;
+    // Validation does not replace consumer inputs with permanent overrides.
+    return valid;
   }
 }
 
@@ -151,71 +197,43 @@ export class StepComponent extends CdkStep implements AfterContentInit, OnDestro
   templateUrl: './stepper.component.html',
   styleUrls: ['./stepper.component.scss'],
   host: {
-    '[class.stepper-vertical]': 'true',
-    '[attr.aria-orientation]': '"vertical"',
+    class: 'stepper-vertical',
+    'aria-orientation': 'vertical',
     role: 'tablist',
   },
-  animations: [madStepperAnimations.verticalStepTransition],
-  // eslint-disable-next-line @typescript-eslint/no-use-before-define
   providers: [{ provide: CdkStepper, useExisting: StepperComponent }],
   encapsulation: ViewEncapsulation.None,
-  imports: [NgTemplateOutlet, StepHeaderComponent],
+  imports: [NgTemplateOutlet, StepHeaderComponent, StepperPanelDirective],
 })
 export class StepperComponent extends CdkStepper implements OnInit, AfterContentInit {
-  /** Event emitted when the current step is done transitioning in. */
-  @Output() readonly animationDone: EventEmitter<void> = new EventEmitter<void>();
+  /** Emitted after the current panel finishes opening, also when motion is reduced. */
+  @Output() readonly animationDone = new EventEmitter<void>();
 
-  @Input()
-  nextButtonLabel: string;
+  @Input() nextButtonLabel: string;
+  @Input() doneButtonLabel: string;
 
-  @Input()
-  doneButtonLabel: string;
-  /** Step headers of all steps inside the stepper */
-  @ViewChildren(StepHeaderComponent) _stepHeader: QueryList<StepHeaderComponent>;
+  @ViewChildren(StepHeaderComponent) override _stepHeader: QueryList<StepHeaderComponent>;
+  @ContentChildren(StepComponent, { descendants: true }) override _steps: QueryList<StepComponent>;
+  override readonly steps = new QueryList<StepComponent>();
 
-  /** Steps inside the Stepper */
-  @ContentChildren(StepComponent, { descendants: true }) _steps: QueryList<StepComponent>;
-
-  /** Steps that belong to the current stepper, excluding ones from nested steppers. */
-  steps: QueryList<StepComponent> = new QueryList<StepComponent>();
-
-  readonly _animationDone = new Subject<AnimationEvent>();
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
     super();
     this.orientation = 'vertical';
   }
 
-  ngOnInit() {
-    // Only linear stepper implementation is supported
+  ngOnInit(): void {
     this.linear = true;
   }
 
-  ngAfterContentInit() {
+  override ngAfterContentInit(): void {
     super.ngAfterContentInit();
-
-    this.steps.changes.pipe(takeUntil(this._destroyed)).subscribe(() => {
-      this._stateChanged();
-    });
-
-    this._animationDone
-      .pipe(
-        distinctUntilChanged((x, y) => x.fromState === y.fromState && x.toState === y.toState),
-        takeUntil(this._destroyed),
-      )
-      .subscribe((event) => {
-        if ((event.toState as StepContentPositionState) === 'current') {
-          this.animationDone.emit();
-        }
-      });
+    this.steps.changes.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this._stateChanged());
   }
 
-  /**
-   * Method patched to enable the closing of the last step.
-   */
-  _getAnimationDirection(index: number): StepContentPositionState {
-    const closeLastStep = this.selectedIndex === this.steps.length - 1 && this._steps.last?.completed && this._steps.last?.stepClosed;
-    if (closeLastStep) {
+  override _getAnimationDirection(index: number): StepContentPositionState {
+    if (this.selectedIndex === this.steps.length - 1 && this.steps.last?.stepClosed) {
       return 'next';
     }
     return super._getAnimationDirection(index);
@@ -223,5 +241,33 @@ export class StepperComponent extends CdkStepper implements OnInit, AfterContent
 
   _stepIsNavigable(index: number, step: StepComponent): boolean {
     return step.completed || this.selectedIndex === index || !this.linear;
+  }
+
+  protected stepHasError(step: StepComponent): boolean {
+    const control = step.stepControl;
+    return step.hasError || (isAbstractControl(control) && control.invalid && (control.touched || control.dirty));
+  }
+
+  protected stepCompleted(step: StepComponent): boolean {
+    const control = step.stepControl;
+    return (
+      !this.stepHasError(step) && (step.completed || (isAbstractControl(control) && control.valid && (control.touched || control.dirty)))
+    );
+  }
+
+  protected panelOpened(step: StepComponent, index: number): void {
+    if (this.selectedIndex === index && !step.stepClosed) {
+      this.animationDone.emit();
+    }
+  }
+
+  protected onHeaderKeydown(event: KeyboardEvent, step: StepComponent, index: number): void {
+    event.stopPropagation();
+    if (!event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      step.selectAndMarkAsTouched(index);
+    } else {
+      this._onKeydown(event);
+    }
   }
 }

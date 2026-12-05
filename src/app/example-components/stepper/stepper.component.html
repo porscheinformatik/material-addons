@@ -1,34 +1,25 @@
-<mad-stepper [nextButtonLabel]="'Next'" [doneButtonLabel]="'Done'">
-  <mad-step [stepControl]="this.personForm" [label]="'Person'">
-    <form [formGroup]="this.personForm">
-      <div class="fx fx-row fx-gap-1em fx-align-start">
-        <mat-form-field>
-          <mat-label>Firstname</mat-label>
-          <input matInput placeholder="Firstname" formControlName="firstName" />
-          <mat-error>Please enter a first name</mat-error>
-        </mat-form-field>
-        <mat-form-field>
-          <mat-label>Lastname</mat-label>
-          <input matInput placeholder="Lastname" formControlName="lastName" />
-          <mat-error>Please enter a last name</mat-error>
-        </mat-form-field>
-      </div>
+<mad-stepper nextButtonLabel="Next" doneButtonLabel="Done">
+  <mad-step [stepControl]="personForm" label="Person" errorMessage="Enter your first and last name">
+    <form [formGroup]="personForm" class="fields">
+      <mat-form-field appearance="outline">
+        <mat-label>First name</mat-label>
+        <input matInput formControlName="firstName" autocomplete="given-name" />
+        <mat-error>Enter a first name</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Last name</mat-label>
+        <input matInput formControlName="lastName" autocomplete="family-name" />
+        <mat-error>Enter a last name</mat-error>
+      </mat-form-field>
     </form>
   </mad-step>
-  <mad-step [stepControl]="this.contactInformationForm" [label]="'Contact Information'">
-    <form [formGroup]="this.contactInformationForm">
-      <div class="fx fx-gap-1em">
-        <mat-form-field>
-          <mat-label>Email</mat-label>
-          <input matInput placeholder="Firstname" formControlName="email" />
-          <mat-error>Please enter an email</mat-error>
-        </mat-form-field>
-        <mat-form-field>
-          <mat-label>Phone</mat-label>
-          <input matInput placeholder="Lastname" formControlName="phone" />
-          <mat-error>Please enter a phone number</mat-error>
-        </mat-form-field>
-      </div>
+  <mad-step [stepControl]="contactForm" label="Contact information" errorMessage="Enter a valid email address">
+    <form [formGroup]="contactForm">
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="email" />
+        <mat-error>Enter a valid email address</mat-error>
+      </mat-form-field>
     </form>
   </mad-step>
 </mad-stepper>

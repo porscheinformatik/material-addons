@@ -41,7 +41,20 @@ describe('StepHeaderComponent', () => {
 
   it('should show the correct label', () => {
     const labelDiv = de.query(By.css('[data-testid="step-label"]'));
-    expect(labelDiv.nativeElement.textContent).toEqual('Test Label');
+    expect(labelDiv.nativeElement.textContent.trim()).toEqual('Test Label');
+  });
+
+  it('associates standalone headers with distinct error messages without consumer IDs', () => {
+    const second = TestBed.createComponent(StepHeaderComponent);
+    for (const header of [fixture, second]) {
+      header.componentRef.setInput('hasError', true);
+      header.componentRef.setInput('errorMessage', 'Check this step');
+      header.detectChanges();
+      const element: HTMLElement = header.nativeElement;
+      const message = element.querySelector('.header-error');
+      expect(message?.id).toBe(element.getAttribute('aria-describedby'));
+    }
+    expect(fixture.nativeElement.getAttribute('aria-describedby')).not.toBe(second.nativeElement.getAttribute('aria-describedby'));
   });
 
   it('should return step-state-neutral when state is NUMBER, and completed and hasError are false', () => {
@@ -102,5 +115,33 @@ describe('StepHeaderComponent', () => {
 
     const headerDiv = de.query(By.css('.header'));
     expect(headerDiv.nativeElement.classList).toContain('header-default');
+  });
+
+  it('updates header, status and icon classes when inputs change', () => {
+    const element: HTMLElement = fixture.nativeElement;
+    for (const state of [
+      { selected: true, closed: false, completed: false, hasError: true },
+      { selected: true, closed: false, completed: true, hasError: false },
+      { selected: true, closed: false, completed: true, hasError: true },
+      { selected: true, closed: true, completed: false, hasError: false },
+      { selected: false, closed: false, completed: false, hasError: false },
+    ]) {
+      for (const [name, value] of Object.entries(state)) {
+        fixture.componentRef.setInput(name, value);
+      }
+      fixture.detectChanges();
+
+      const header = element.querySelector('.header');
+      expect(header?.classList.contains('header-selected')).toBe(state.selected && !state.closed);
+      expect(header?.classList.contains('header-default')).toBe(!state.selected || state.closed);
+      expect(header?.classList.contains('error-border')).toBe(state.hasError);
+      expect(header?.classList.contains('check-border')).toBe(!state.hasError);
+      expect(element.querySelector('.step-state-complete') !== null).toBe(state.completed);
+      expect(element.querySelector('.step-state-error') !== null).toBe(!state.completed && state.hasError);
+      expect(element.querySelector('.step-state-neutral') !== null).toBe(!state.completed && !state.hasError);
+      expect(element.querySelector('mat-icon.green-check') !== null).toBe(state.completed);
+      expect(element.querySelector('mat-icon.red-error') !== null).toBe(!state.completed && state.hasError);
+      expect(element.querySelector('[data-testid="step-number"]') !== null).toBe(!state.completed && !state.hasError);
+    }
   });
 });
