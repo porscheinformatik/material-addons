@@ -1,27 +1,36 @@
 <div
   class="header"
-  [ngClass]="{
-    'header-selected': this.selected && !this.closed,
-    'header-default': !this.selected || this.closed,
-    'error-border': this.hasError,
-    'check-border': !this.hasError,
-  }"
+  [class.header-selected]="selected && !closed"
+  [class.header-default]="!selected || closed"
+  [class.error-border]="hasError"
+  [class.check-border]="!hasError"
 >
-  <div [ngClass]="this.getCssForState()"></div>
+  <div [class]="getCssForState()"></div>
   <div class="header-label">
-    <mat-icon class="material-icons-outlined">
-      {{ this.selected && !this.closed ? 'keyboard_arrow_down' : 'keyboard_arrow_right' }}
+    <mat-icon class="material-icons-outlined" aria-hidden="true">
+      {{ selected && !closed ? 'keyboard_arrow_down' : 'keyboard_arrow_right' }}
     </mat-icon>
   </div>
-  @if (this.completed || this.hasError) {
+  @if (completed || hasError) {
     <div class="header-label">
-      <mat-icon [ngClass]="this.completed ? 'green-check' : 'red-error'">
+      <mat-icon aria-hidden="true" [class.green-check]="completed" [class.red-error]="!completed">
         {{ getIcon() }}
       </mat-icon>
     </div>
   }
-  @if (!this.hasError && !this.completed) {
-    <span data-testid="step-number" class="header-label">{{ this.index + 1 + '.' }}</span>
+  @if (!hasError && !completed) {
+    <span data-testid="step-number" class="header-label">{{ index + 1 + '.' }}</span>
   }
-  <div data-testid="step-label" class="header-label">{{ this.label }}</div>
+  <div class="header-text">
+    <div data-testid="step-label" class="header-label">
+      @if (labelTemplate; as template) {
+        <ng-container [ngTemplateOutlet]="template"></ng-container>
+      } @else {
+        {{ label }}
+      }
+    </div>
+    @if (hasError && errorMessage) {
+      <span class="header-error" [id]="errorId">{{ errorMessage }}</span>
+    }
+  </div>
 </div>
