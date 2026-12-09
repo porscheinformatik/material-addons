@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { StepperPanelDirective } from './stepper-panel.directive';
 
 @Component({
@@ -17,11 +18,7 @@ describe('StepperPanelDirective', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PanelHost);
-    const element = (fixture.nativeElement as HTMLElement).querySelector('div');
-    if (!element) {
-      throw new Error('Missing stepper panel');
-    }
-    panel = element;
+    panel = fixture.debugElement.query(By.directive(StepperPanelDirective)).nativeElement;
   });
 
   it('keeps collapsed content mounted but inert and hidden from assistive technology', () => {

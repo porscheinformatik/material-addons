@@ -57,6 +57,39 @@ describe('StepHeaderComponent', () => {
     expect(fixture.nativeElement.getAttribute('aria-describedby')).not.toBe(second.nativeElement.getAttribute('aria-describedby'));
   });
 
+  it.each([undefined, ''])('supports an error state with an absent or empty header message (%p)', (errorMessage) => {
+    fixture.componentRef.setInput('hasError', true);
+    fixture.componentRef.setInput('errorMessage', errorMessage);
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.error-border')).not.toBeNull();
+    expect(element.querySelector('mat-icon.red-error')).not.toBeNull();
+    expect(element.querySelector('.header-error')).toBeNull();
+    expect(element.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('updates the accessible error description when a message is added, changed or removed', () => {
+    fixture.componentRef.setInput('hasError', true);
+    const element: HTMLElement = fixture.nativeElement;
+
+    for (const errorMessage of ['Check the name', 'Check the email address']) {
+      fixture.componentRef.setInput('errorMessage', errorMessage);
+      fixture.detectChanges();
+
+      const message = element.querySelector('.header-error');
+      expect(message?.textContent).toBe(errorMessage);
+      expect(message?.id).toBeTruthy();
+      expect(element.getAttribute('aria-describedby')).toBe(message?.id);
+    }
+
+    fixture.componentRef.setInput('errorMessage', '');
+    fixture.detectChanges();
+    expect(element.querySelector('.error-border')).not.toBeNull();
+    expect(element.querySelector('.header-error')).toBeNull();
+    expect(element.hasAttribute('aria-describedby')).toBe(false);
+  });
+
   it('should return step-state-neutral when state is NUMBER, and completed and hasError are false', () => {
     component.completed = false;
     component.hasError = false;

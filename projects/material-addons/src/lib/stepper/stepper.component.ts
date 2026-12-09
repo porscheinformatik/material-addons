@@ -51,6 +51,8 @@ export class StepComponent extends CdkStep implements AfterContentInit, OnChange
   private readonly consumerCompleted = signal<boolean | undefined>(undefined);
   private readonly temporaryCompleted = signal(false);
   private readonly temporaryErrorSuppression = signal(false);
+  // Bridge reactive-form events and control replacement into signal tracking
+  // so CDK computed state and templates do not retain stale form state.
   private readonly controlStateVersion = signal(0);
   private controlEvents: Subscription | undefined;
   private observedControl: CdkStep['stepControl'];
