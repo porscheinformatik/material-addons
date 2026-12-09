@@ -37,20 +37,20 @@ export class StepperPanelDirective {
 
   private async waitForOpening(cancelled: () => boolean): Promise<void> {
     const observed = new Set<Promise<Animation>>();
-    let transitions = this.transitionPromises();
+    let pendingTransitions = this.transitionPromises();
 
     while (!cancelled()) {
-      transitions.forEach((transition) => observed.add(transition));
+      pendingTransitions.forEach((transition) => observed.add(transition));
       // Even an opening without motion completes after rendering, asynchronously.
-      await Promise.allSettled(transitions);
+      await Promise.allSettled(pendingTransitions);
       if (cancelled()) {
         return;
       }
 
       // Cancellation can mean reduced motion or a replacement transition, not
       // necessarily a closed panel. Re-read native transitions before reporting.
-      transitions = this.transitionPromises().filter((transition) => !observed.has(transition));
-      if (!transitions.length) {
+      pendingTransitions = this.transitionPromises().filter((transition) => !observed.has(transition));
+      if (!pendingTransitions.length) {
         this.transitionDone.emit();
         return;
       }

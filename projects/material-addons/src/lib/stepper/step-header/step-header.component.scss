@@ -20,17 +20,17 @@ mad-step-header {
   }
 
   .step-state-complete {
-    width: 5px;
+    width: 4px;
     background: var(--step-complete-color);
   }
 
   .step-state-error {
-    width: 5px;
+    width: 4px;
     background: var(--error-color);
   }
 
   .step-state-neutral {
-    width: 5px;
+    width: 4px;
     background: var(--step-neutral-color);
   }
 
