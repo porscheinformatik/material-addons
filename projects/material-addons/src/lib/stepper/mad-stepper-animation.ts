@@ -1,7 +1,8 @@
 import { animate, state, style, transition, trigger, AnimationTriggerMetadata } from '@angular/animations';
 
 /**
- * Animations used by the MAD stepper.
+ * Legacy animation trigger retained for consumers.
+ * @deprecated StepperComponent uses native CSS transitions; use the built-in panel transition instead.
  */
 export const madStepperAnimations: {
   readonly verticalStepTransition: AnimationTriggerMetadata;

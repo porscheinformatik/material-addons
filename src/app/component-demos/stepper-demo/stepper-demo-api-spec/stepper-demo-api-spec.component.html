@@ -1,0 +1,333 @@
+<div class="api-specification">
+  <h3>StepperComponent — mad-stepper</h3>
+  <h2>Properties</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Default Value</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>nextButtonLabel</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Consumer-supplied Next button text. No built-in translation or fallback label.</td>
+      </tr>
+      <tr>
+        <td><code>doneButtonLabel</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Consumer-supplied Done button text.</td>
+      </tr>
+      <tr>
+        <td><code>selectedIndex</code></td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Inherited CDK input. Index of the selected step; changes still respect linear validation.</td>
+      </tr>
+      <tr>
+        <td><code>selected</code></td>
+        <td><code>CdkStep | undefined</code></td>
+        <td><code>first step</code></td>
+        <td>Inherited CDK input for selecting a step instance.</td>
+      </tr>
+      <tr>
+        <td><code>linear</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true after initialization</code></td>
+        <td>Inherited CDK input. This component supports linear workflows and sets this to true during initialization.</td>
+      </tr>
+      <tr>
+        <td><code>orientation</code></td>
+        <td><code>StepperOrientation</code></td>
+        <td><code>&#x27;vertical&#x27;</code></td>
+        <td>Inherited CDK input. Only the vertical layout is supported.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>Events</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>animationDone</code></td>
+        <td>
+          No payload. Emitted after the current panel opens, including initial rendering and reduced motion. Closing or destroying the panel
+          cancels its opening event. Cancelling movement while the panel stays open still completes the opening after settling.
+        </td>
+      </tr>
+      <tr>
+        <td><code>selectionChange</code></td>
+        <td>
+          Inherited CDK event with StepperSelectionEvent: selectedIndex, previouslySelectedIndex, selectedStep and previouslySelectedStep.
+        </td>
+      </tr>
+      <tr>
+        <td><code>selectedIndexChange</code></td>
+        <td>Inherited CDK event with the selected number index; supports [(selectedIndex)].</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>StepComponent — mad-step</h3>
+  <h2>Properties</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Default Value</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>stepControl</code></td>
+        <td><code>AbstractControl</code></td>
+        <td><code>undefined</code></td>
+        <td>Reactive control or group used for validation. Signal Forms are unsupported.</td>
+      </tr>
+      <tr>
+        <td><code>label</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Plain text header label. A projected ng-template cdkStepLabel takes precedence.</td>
+      </tr>
+      <tr>
+        <td><code>errorMessage</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Consumer-supplied header message displayed when the step has an error.</td>
+      </tr>
+      <tr>
+        <td><code>optional</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Allows this step to be skipped in a linear workflow.</td>
+      </tr>
+      <tr>
+        <td><code>editable</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Allows returning to this step after leaving it.</td>
+      </tr>
+      <tr>
+        <td><code>completed</code></td>
+        <td><code>boolean</code></td>
+        <td><code>derived</code></td>
+        <td>
+          Normally derived from validity and interaction. An explicit true allows direct CDK navigation to override linear validation.
+          StepComponent.next() still checks its required current form before advancing automatically; validation does not replace the
+          consumer's input value.
+        </td>
+      </tr>
+      <tr>
+        <td><code>hasError</code></td>
+        <td><code>boolean</code></td>
+        <td><code>derived</code></td>
+        <td>
+          CDK error state or an explicit consumer value. Headers also show invalid controls after touch or editing; hasError=false does not
+          suppress that existing display rule.
+        </td>
+      </tr>
+      <tr>
+        <td><code>state</code></td>
+        <td><code>StepState</code></td>
+        <td><code>undefined</code></td>
+        <td>Inherited CDK indicator state; navigation updates it to number, done or error.</td>
+      </tr>
+      <tr>
+        <td><code>aria-label</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Accessible header name; takes precedence over aria-labelledby.</td>
+      </tr>
+      <tr>
+        <td><code>aria-labelledby</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>ID of an element supplying the accessible header name.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>Events</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>onNext</code></td>
+        <td>No payload. Emitted for each Next attempt, including invalid attempts. A subscriber disables automatic next navigation.</td>
+      </tr>
+      <tr>
+        <td><code>onDone</code></td>
+        <td>
+          No payload. Emitted for each Done attempt, including invalid attempts. Completion closes the panel when the current form and
+          previous required steps permit it. A subscriber disables the automatic next() call.
+        </td>
+      </tr>
+      <tr>
+        <td><code>onHeaderClick</code></td>
+        <td>Emits the target zero-based index for mouse, Enter and Space activation. A subscriber disables automatic selection.</td>
+      </tr>
+      <tr>
+        <td><code>interacted</code></td>
+        <td>Inherited CDK event with the CdkStep instance when the user first attempts to leave it.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>Methods</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>StepperComponent.next() / previous()</code></td>
+        <td>Navigate through the CDK API, respecting validation and editable constraints.</td>
+      </tr>
+      <tr>
+        <td><code>StepperComponent.reset()</code></td>
+        <td>
+          Return to the first step, reset forms through their reset() API, clear validation/closed state. Non-nullable controls restore
+          their initial values.
+        </td>
+      </tr>
+      <tr>
+        <td><code>StepComponent.next(markFormAsTouched = true)</code></td>
+        <td>
+          Consume temporary validation overrides and validate before emitting onNext. Automatic Next blocks a required invalid/pending
+          current control, including when completed=true. Optional steps can be skipped. Pass false to avoid marking the form touched.
+        </td>
+      </tr>
+      <tr>
+        <td><code>StepComponent.completeLast()</code></td>
+        <td>
+          Consume temporary validation overrides and request Done. The current control must be valid or disabled, even for an optional final
+          step. Previous steps must permit completion under CDK rules before the panel closes and focus moves to its header.
+        </td>
+      </tr>
+      <tr>
+        <td><code>StepComponent.select()</code></td>
+        <td>Inherited CDK programmatic selection, respecting navigation constraints.</td>
+      </tr>
+      <tr>
+        <td><code>StepComponent.selectAndMarkAsTouched(index)</code></td>
+        <td>Mark the active form touched and request header selection, emitting onHeaderClick with the supplied index.</td>
+      </tr>
+      <tr>
+        <td><code>StepComponent.reset()</code></td>
+        <td>Reset this step and its form without resetting the whole workflow.</td>
+      </tr>
+      <tr>
+        <td><code>StepComponent.resetValidations()</code></td>
+        <td>
+          Compatibility method: temporarily reports completed=true, hasError=false and state=done. Does not reset values or touched state;
+          invalid touched fields can still show errors. The next StepComponent.next() or completeLast() consumes its temporary state before
+          emitting the action event. A direct StepperComponent.next() retains the legacy CDK completion override behavior.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>StepHeaderComponent — mad-step-header</h3>
+  <p>Low-level header rendered by the stepper. Applications normally configure mad-step instead.</p>
+  <h2>Properties</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Type</th>
+        <th>Default Value</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>index</code></td>
+        <td><code>number</code></td>
+        <td><code>undefined</code></td>
+        <td>Zero-based index displayed as a one-based step number.</td>
+      </tr>
+      <tr>
+        <td><code>label</code></td>
+        <td><code>string | CdkStepLabel</code></td>
+        <td><code>undefined</code></td>
+        <td>Text or projected CDK template label.</td>
+      </tr>
+      <tr>
+        <td><code>selected / closed</code></td>
+        <td><code>boolean</code></td>
+        <td><code>undefined</code></td>
+        <td>Determine the expanded header appearance.</td>
+      </tr>
+      <tr>
+        <td><code>hasError / completed</code></td>
+        <td><code>boolean</code></td>
+        <td><code>undefined</code></td>
+        <td>Determine the status icon, stripe and error border. The stepper supplies mutually exclusive display states.</td>
+      </tr>
+      <tr>
+        <td><code>errorMessage</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Message shown with an error and associated with the header using aria-describedby.</td>
+      </tr>
+      <tr>
+        <td><code>stepControl / active / optional / color</code></td>
+        <td><code>unknown / boolean / boolean / unknown</code></td>
+        <td><code>undefined</code></td>
+        <td>Compatibility inputs retained for consumers; these do not independently change the header template.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>CSS Custom Properties</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>CSS Custom Property</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>--step-border-color</code></td>
+        <td>Header and panel borders.</td>
+      </tr>
+      <tr>
+        <td><code>--step-complete-color</code></td>
+        <td>Completed status stripe and icon.</td>
+      </tr>
+      <tr>
+        <td><code>--step-neutral-color</code></td>
+        <td>Neutral status stripe.</td>
+      </tr>
+      <tr>
+        <td><code>--step-header-selected-background</code></td>
+        <td>Open selected header background.</td>
+      </tr>
+      <tr>
+        <td><code>--step-header-default-background</code></td>
+        <td>Collapsed or unselected header background.</td>
+      </tr>
+      <tr>
+        <td><code>--error-color</code></td>
+        <td>Error status, message and border.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,21 @@
+<p>The note is optional. The reference step cannot be reopened after leaving it because editable is false.</p>
+<mad-stepper nextButtonLabel="Next" doneButtonLabel="Done">
+  <mad-step label="Delivery note (optional)" [stepControl]="note" [optional]="true">
+    <ng-template cdkStepLabel><strong>Delivery note</strong> — optional</ng-template>
+    <mat-form-field appearance="outline">
+      <mat-label>Delivery note</mat-label>
+      <textarea matInput [formControl]="note" rows="3"></textarea>
+    </mat-form-field>
+  </mad-step>
+  <mad-step label="Reference (not editable after leaving)" [stepControl]="reference" [editable]="false" errorMessage="Enter a reference">
+    <mat-form-field appearance="outline">
+      <mat-label>Reference</mat-label>
+      <input matInput [formControl]="reference" />
+      <mat-error>Enter a reference</mat-error>
+    </mat-form-field>
+  </mad-step>
+  <mad-step label="Review" [stepControl]="review">
+    <p>Reference: {{ reference.value }}</p>
+    <p class="note">Delivery note: {{ note.value || 'None' }}</p>
+  </mad-step>
+</mad-stepper>
