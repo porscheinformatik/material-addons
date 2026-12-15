@@ -1,6 +1,5 @@
 import {
   afterNextRender,
-  AfterRenderRef,
   AfterViewInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -56,7 +55,6 @@ export class BaseQuickListComponent<T> implements OnInit, AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly interactivityChecker = inject(InteractivityChecker);
-  private focusSetup: AfterRenderRef | undefined;
   private rowChangesSubscription: Subscription | undefined;
 
   constructor(
@@ -74,8 +72,7 @@ export class BaseQuickListComponent<T> implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.focusSetup?.destroy();
-    this.focusSetup = afterNextRender(() => this.setFocusOnAdd(), { injector: this.injector });
+    afterNextRender(() => this.setFocusOnAdd(), { injector: this.injector });
   }
 
   addItem(): void {
@@ -117,8 +114,6 @@ export class BaseQuickListComponent<T> implements OnInit, AfterViewInit {
     if (this.destroyRef.destroyed) {
       return;
     }
-    this.focusSetup?.destroy();
-    this.focusSetup = undefined;
     this.rowChangesSubscription?.unsubscribe();
     this.rowCountFocus = this.itemRows.length;
     this.rowChangesSubscription = this.itemRows.changes
