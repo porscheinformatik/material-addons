@@ -12,7 +12,6 @@ import { NgTemplateOutlet } from '@angular/common';
   selector: 'mad-quick-list',
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './quick-list.component.html',
-  styleUrls: [],
   imports: [NgTemplateOutlet, IconButtonComponent, MatIconModule, OutlineButtonComponent],
 })
 export class QuickListComponent extends BaseQuickListComponent<QuickListItem> {

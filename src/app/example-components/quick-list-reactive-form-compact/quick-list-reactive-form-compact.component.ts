@@ -53,6 +53,4 @@ export class QuickListReactiveFormCompactComponent implements OnInit {
     );
     this.formGroup.updateValueAndValidity();
   }
-
-  onItemRemoved(): void {}
 }

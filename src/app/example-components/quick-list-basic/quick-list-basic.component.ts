@@ -6,8 +6,8 @@ import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 
 interface QuickListDemoItem extends QuickListItem {
-  firstName: string;
-  lastName: string;
+  firstName?: string | null;
+  lastName?: string | null;
 }
 
 @Component({
@@ -17,18 +17,18 @@ interface QuickListDemoItem extends QuickListItem {
   imports: [MatCheckboxModule, FormsModule, QuickListModule, ReadOnlyFormFieldModule, MatFormFieldModule, MatInputModule, ButtonModule],
 })
 export class QuickListBasicComponent {
-  items = [{ id: '1', firstName: null, lastName: null } as QuickListDemoItem];
+  items: QuickListDemoItem[] = [{ id: '1', firstName: null, lastName: null }];
   textIsEditable = true;
   addPossible = true;
   removePossible = true;
 
   // eslint-disable-next-line
-  onItemAdded(item: QuickListDemoItem): void {
+  onItemAdded(item: QuickListItem | null): void {
     // updated items will be available in this.items
   }
 
   // eslint-disable-next-line
-  onItemRemoved(item: QuickListDemoItem): void {
+  onItemRemoved(item: QuickListItem | null): void {
     // updated items will be available in this.items
   }
 }

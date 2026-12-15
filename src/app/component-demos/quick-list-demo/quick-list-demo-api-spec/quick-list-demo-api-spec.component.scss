@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.api-specification {
+  font-family: sans-serif;
+}
+
+.api-specification h3 {
+  color: #333;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+thead th {
+  background-color: #f2f2f2;
+}
+
+tbody th {
+  font-weight: normal;
+}
+
+code {
+  white-space: nowrap;
+}

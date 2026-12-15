@@ -1,0 +1,17 @@
+@use '@angular/material' as mat;
+
+.custom-fields {
+  @include mat.form-field-overrides(
+    (
+      container-height: 36px,
+      container-vertical-padding: 6px,
+    )
+  );
+
+  // 8px field top margin + (36px control - 40px action) / 2.
+  --mad-quick-list-action-offset: 6px;
+}
+
+mat-form-field {
+  width: 240px;
+}

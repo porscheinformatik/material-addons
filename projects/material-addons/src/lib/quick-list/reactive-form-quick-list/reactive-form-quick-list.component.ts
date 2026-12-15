@@ -10,7 +10,6 @@ import { NgTemplateOutlet } from '@angular/common';
   selector: 'mad-reactive-form-quick-list',
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './reactive-form-quick-list.component.html',
-  styleUrls: [],
   imports: [NgTemplateOutlet, IconButtonComponent, MatIconModule, OutlineButtonComponent],
 })
 export class ReactiveFormQuickListComponent extends BaseQuickListComponent<QuickListItem> {
