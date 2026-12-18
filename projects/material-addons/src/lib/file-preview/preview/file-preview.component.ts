@@ -215,6 +215,7 @@ export class FilePreviewComponent implements OnDestroy {
         batchResolved = await this.filePreviewService.resolveItems(batch, {
           generatePdfThumbnails: config.generatePdfThumbnails,
           generateDocxThumbnails: config.generateDocxThumbnails,
+          generateVideoThumbnails: config.generateVideoThumbnails,
         });
       } catch (err) {
         console.error('[FilePreviewComponent.loadItems] Batch resolution failed:', err);

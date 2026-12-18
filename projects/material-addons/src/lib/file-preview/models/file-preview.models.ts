@@ -1,6 +1,6 @@
 import { ThemePalette } from '@angular/material/core';
 
-export type FilePreviewKind = 'image' | 'pdf' | 'docx' | 'xlsx' | 'unknown';
+export type FilePreviewKind = 'image' | 'video' | 'audio' | 'pdf' | 'docx' | 'xlsx' | 'unknown';
 export type ThumbnailSize = 'sm' | 'md' | 'lg' | { width: number; height: number };
 
 /**
@@ -18,6 +18,11 @@ export type MimeType =
   | 'image/svg+xml'
   | 'image/x-icon'
   | 'image/ico'
+  // Video
+  | 'video/mp4'
+  // Audio
+  | 'audio/mpeg'
+  | 'audio/mp3'
   // PDF
   | 'application/pdf'
   // DOCX / Word processing
@@ -185,6 +190,13 @@ export interface FilePreviewConfig {
    * Falls back to the icon automatically when `docx-preview` is not installed or rendering fails.
    */
   generateDocxThumbnails?: boolean;
+  /**
+   * When true, each video shows a thumbnail of an early frame, captured on a canvas.
+   * Default: true.
+   * Set to false to show the video file-type icon instead. Falls back to the icon automatically
+   * when the frame cannot be captured (e.g. cross-origin video without CORS headers).
+   */
+  generateVideoThumbnails?: boolean;
 }
 
 export type ResolvedFilePreviewConfig = Required<Omit<FilePreviewConfig, 'actions'>> & Pick<FilePreviewConfig, 'actions'>;
@@ -199,6 +211,7 @@ export const DEFAULT_FILE_PREVIEW_CONFIG: ResolvedFilePreviewConfig = {
   actions: [],
   generatePdfThumbnails: true,
   generateDocxThumbnails: true,
+  generateVideoThumbnails: true,
 };
 
 export const DEFAULT_FILE_PREVIEW_LABELS: Required<FilePreviewLabels> = {

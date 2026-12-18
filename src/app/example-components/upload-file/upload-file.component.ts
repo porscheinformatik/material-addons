@@ -15,9 +15,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 })
 export class UploadFileComponent {
   multiple: boolean = false;
-  accept: string[] = ['pdf', 'png'];
+  accept: string[] = ['pdf', 'png', 'mp4', 'mp3'];
 
-  possibleFileEndings = ['pdf', 'doc', 'jpg', 'xls', 'xlsx', 'docx', 'doc', 'gif', 'png'];
+  possibleFileEndings = ['pdf', 'doc', 'jpg', 'xls', 'xlsx', 'docx', 'doc', 'gif', 'png', 'mp4'];
   showFileList: boolean = false;
   removable: boolean = false;
 

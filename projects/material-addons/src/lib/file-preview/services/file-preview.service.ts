@@ -20,6 +20,8 @@ import { PdfRenderer } from './renderers/pdf-renderer';
  * and thumbnail modes. The service no longer renders DOCX content; it only detects the kind
  * and resolves the source URL. The dialog and gallery handle rendering.
  */
+const MAX_VIDEO_THUMBNAIL_EDGE = 480;
+
 @Injectable()
 export class FilePreviewService {
   /** Tracks object URLs created by this service so they can be revoked on destroy. */
@@ -36,7 +38,7 @@ export class FilePreviewService {
   /** Resolves an array of FilePreviewItems in parallel. */
   async resolveItems(
     items: FilePreviewItem[],
-    thumbnailConfig: { generatePdfThumbnails?: boolean; generateDocxThumbnails?: boolean } = {},
+    thumbnailConfig: { generatePdfThumbnails?: boolean; generateDocxThumbnails?: boolean; generateVideoThumbnails?: boolean } = {},
   ): Promise<ResolvedFilePreviewItem[]> {
     if (items.length === 0) {
       return [];
@@ -69,7 +71,7 @@ export class FilePreviewService {
    */
   async resolveItem(
     item: FilePreviewItem,
-    thumbnailConfig: { generatePdfThumbnails?: boolean; generateDocxThumbnails?: boolean } = {},
+    thumbnailConfig: { generatePdfThumbnails?: boolean; generateDocxThumbnails?: boolean; generateVideoThumbnails?: boolean } = {},
   ): Promise<ResolvedFilePreviewItem> {
     const kind = this.detectKind(item);
     const resolvedPreviewUrl = this.sanitizeResolvedUrl(item.previewUrl) ?? this.resolveSourceUrl(item.source);
@@ -81,6 +83,8 @@ export class FilePreviewService {
         resolvedThumbnailUrl = resolvedPreviewUrl;
       } else if (kind === 'pdf' && thumbnailConfig.generatePdfThumbnails && resolvedPreviewUrl) {
         resolvedThumbnailUrl = await this.tryGeneratePdfThumbnail(item.source, resolvedPreviewUrl);
+      } else if (kind === 'video' && thumbnailConfig.generateVideoThumbnails && resolvedPreviewUrl) {
+        resolvedThumbnailUrl = await this.tryGenerateVideoThumbnail(resolvedPreviewUrl);
       }
       // DOCX thumbnails are now component-driven (DocxPreviewComponent with scaling via CSS transform).
       // The gallery defers rendering the component until the tile scrolls into view (@defer on viewport),
@@ -129,6 +133,73 @@ export class FilePreviewService {
       // Rendering failed (corrupted PDF, worker unavailable, etc.) — use icon
       return undefined;
     }
+  }
+
+  /**
+   * Captures an early frame of a video on a canvas and returns it as an object URL.
+   * Returns undefined (triggering icon fallback) when the frame cannot be captured.
+   */
+  async tryGenerateVideoThumbnail(resolvedUrl: string): Promise<string | undefined> {
+    if (!this.isBrowser || !this.document) {
+      return undefined;
+    }
+    try {
+      const blob = await this.captureVideoFrame(resolvedUrl);
+      return blob ? this.createObjectUrl(blob) : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  private captureVideoFrame(url: string, timeoutMs = 10000): Promise<Blob | null> {
+    const doc = this.document!;
+    return new Promise((resolve) => {
+      const video = doc.createElement('video');
+      let settled = false;
+      const finish = (blob: Blob | null) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        clearTimeout(timer);
+        video.removeAttribute('src');
+        video.load();
+        resolve(blob);
+      };
+      const timer = setTimeout(() => finish(null), timeoutMs);
+
+      video.muted = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.addEventListener('error', () => finish(null));
+      video.addEventListener('loadedmetadata', () => {
+        const duration = Number.isFinite(video.duration) ? video.duration : 0;
+        video.currentTime = Math.min(1, duration / 10);
+      });
+      video.addEventListener('seeked', () => {
+        if (!video.videoWidth || !video.videoHeight) {
+          finish(null);
+          return;
+        }
+        const scale = Math.min(1, MAX_VIDEO_THUMBNAIL_EDGE / Math.max(video.videoWidth, video.videoHeight));
+        const canvas = doc.createElement('canvas');
+        canvas.width = Math.round(video.videoWidth * scale);
+        canvas.height = Math.round(video.videoHeight * scale);
+        const context = canvas.getContext('2d');
+        if (!context) {
+          finish(null);
+          return;
+        }
+        try {
+          context.drawImage(video, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => finish(blob), 'image/jpeg', 0.8);
+        } catch {
+          // Tainted canvas (cross-origin without CORS)
+          finish(null);
+        }
+      });
+      video.src = url;
+    });
   }
 
   /** Triggers a browser download for the resolved file. */

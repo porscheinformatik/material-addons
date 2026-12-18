@@ -8,7 +8,7 @@ import { FilePreviewKind } from '../models/file-preview.models';
  *
  * @param mimeType - The MIME type (case-insensitive)
  * @param extension - The file extension without dot (case-insensitive)
- * @returns The detected FilePreviewKind: 'image' | 'pdf' | 'docx' | 'xlsx' | 'unknown'
+ * @returns The detected FilePreviewKind: 'image' | 'video' | 'audio' | 'pdf' | 'docx' | 'xlsx' | 'unknown'
  */
 export function detectFileKind(mimeType: string, extension: string): FilePreviewKind {
   const normalizedMimeType = mimeType.toLowerCase();
@@ -48,6 +48,16 @@ export function detectFileKind(mimeType: string, extension: string): FilePreview
 
   if (excelMimePatterns.some((pattern) => normalizedMimeType.includes(pattern)) || excelExtensions.includes(normalizedExtension)) {
     return 'xlsx';
+  }
+
+  // Video detection (MP4)
+  if (normalizedMimeType === 'video/mp4' || normalizedExtension === 'mp4') {
+    return 'video';
+  }
+
+  // Audio detection (MP3)
+  if (normalizedMimeType === 'audio/mpeg' || normalizedMimeType === 'audio/mp3' || normalizedExtension === 'mp3') {
+    return 'audio';
   }
 
   // Image detection (JPEG, PNG, GIF, WebP, BMP, SVG, ICO)

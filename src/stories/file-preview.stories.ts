@@ -53,7 +53,7 @@ const sampleItems: FilePreviewItem[] = [
     <div style="max-width: 900px;">
       <mad-file-upload
         [multiple]="true"
-        [accept]="['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg', 'ico', 'pdf', 'docx', 'xlsx', 'xls', 'xlsm', 'xlsb', 'ods', 'csv']"
+        [accept]="['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg', 'ico', 'pdf', 'docx', 'xlsx', 'xls', 'xlsm', 'xlsb', 'ods', 'csv', 'mp4']"
         text="Upload Files"
         id="file-preview-upload"
         (fileEmitter)="onFilesUploaded($event)"

@@ -91,6 +91,10 @@ export class FilePreviewDialogComponent {
         return 'description';
       case 'image':
         return 'image';
+      case 'video':
+        return 'movie';
+      case 'audio':
+        return 'audiotrack';
       case 'xlsx':
         return 'table_chart';
       default:

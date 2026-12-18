@@ -100,6 +100,30 @@
       @case ('image') {
         <img class="fp-dialog__img max-w-full max-h-full object-contain rounded" [src]="item.resolvedPreviewUrl" [alt]="item.name" />
       }
+      @case ('video') {
+        <video
+          class="fp-dialog__video max-w-full max-h-full rounded"
+          controls
+          preload="metadata"
+          data-cy="file-preview-video"
+          [attr.aria-label]="item.name"
+          [src]="item.resolvedPreviewUrl"
+        >
+          {{ labels.noPreviewMessage }}
+        </video>
+      }
+      @case ('audio') {
+        <audio
+          class="fp-dialog__audio w-full max-w-xl"
+          controls
+          preload="metadata"
+          data-cy="file-preview-audio"
+          [attr.aria-label]="item.name"
+          [src]="item.resolvedPreviewUrl"
+        >
+          {{ labels.noPreviewMessage }}
+        </audio>
+      }
       @case ('pdf') {
         <object
           #pdfPreviewObject

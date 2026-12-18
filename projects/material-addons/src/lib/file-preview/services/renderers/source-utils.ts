@@ -3,6 +3,9 @@ import { FilePreviewBase64Input, FilePreviewItem } from '../../models/file-previ
 const SAFE_PROTOCOLS = new Set(['http:', 'https:', 'blob:']);
 const SAFE_DATA_URL_MIME_PREFIXES = [
   'image/',
+  'video/mp4',
+  'audio/mpeg',
+  'audio/mp3',
   'application/pdf',
   'application/msword',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
