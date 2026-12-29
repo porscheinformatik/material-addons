@@ -106,6 +106,10 @@ export class ReadOnlyFormFieldWrapperComponent implements OnInit, AfterViewInit,
     private injector?: Injector,
   ) {}
 
+  get displayValue(): unknown {
+    return this.value !== undefined ? (this.value as unknown) : this.inferredValue;
+  }
+
   private get projectedContent(): HTMLElement | undefined {
     return this.originalContent?.nativeElement as HTMLElement | undefined;
   }
@@ -178,7 +182,7 @@ export class ReadOnlyFormFieldWrapperComponent implements OnInit, AfterViewInit,
   }
 
   private extractValue(): void {
-    if (this.value && this.value !== this.inferredValue) {
+    if (this.value !== undefined) {
       return;
     }
     const input = this.projectedContent?.querySelector('input');
@@ -186,7 +190,6 @@ export class ReadOnlyFormFieldWrapperComponent implements OnInit, AfterViewInit,
     const control = formControlName && this.rootFormGroup.form?.get(formControlName);
     if (control) {
       this.inferredValue = control.getRawValue();
-      this.value = this.inferredValue;
     }
   }
 

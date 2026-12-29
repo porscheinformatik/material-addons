@@ -11,7 +11,7 @@ import { ReadOnlyFormFieldWrapperComponent } from './readonly-form-field-wrapper
   template: `
     <form [formGroup]="form">
       @if (bindValue) {
-        <mad-readonly-form-field-wrapper [readonly]="readOnly()" [value]="name.value.toUpperCase()">
+        <mad-readonly-form-field-wrapper [readonly]="readOnly()" [value]="wrapperValue">
           <mat-form-field>
             <mat-label>{{ label() }}</mat-label>
             <input matInput formControlName="name" />
@@ -30,16 +30,22 @@ import { ReadOnlyFormFieldWrapperComponent } from './readonly-form-field-wrapper
 })
 class TestHostComponent {
   bindValue = false;
+  useExplicitValue = false;
+  explicitValue: unknown;
   readonly name = new FormControl('Anna', { nonNullable: true });
   readonly form = new FormGroup({ name: this.name });
   readonly readOnly = signal(true);
   readonly label = signal('Name');
+
+  get wrapperValue(): unknown {
+    return this.useExplicitValue ? this.explicitValue : this.name.value.toUpperCase();
+  }
 }
 
 describe('ReadOnlyFormFieldWrapperComponent', () => {
   const originalResizeObserver = window.ResizeObserver;
 
-  beforeEach(() => {
+  beforeAll(() => {
     window.ResizeObserver = class implements ResizeObserver {
       observe(): void {
         // Layout is outside this jsdom test.
@@ -53,11 +59,11 @@ describe('ReadOnlyFormFieldWrapperComponent', () => {
     };
   });
 
-  afterEach(() => {
+  afterAll(() => {
     window.ResizeObserver = originalResizeObserver;
   });
 
-  it('preserves imperative input writes and the EventEmitter payload', async () => {
+  it('preserves imperative input writes and the EventEmitter payload across readonly mode changes', async () => {
     const fixture = TestBed.createComponent(TestHostComponent);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -93,9 +99,6 @@ describe('ReadOnlyFormFieldWrapperComponent', () => {
     const host = fixture.componentInstance;
     host.bindValue = bindValue;
     const element = fixture.nativeElement as HTMLElement;
-    const displayedValues: string[] = [];
-    const publicValues: unknown[] = [];
-
     async function render(): Promise<void> {
       fixture.detectChanges();
       await fixture.whenStable();
@@ -110,15 +113,15 @@ describe('ReadOnlyFormFieldWrapperComponent', () => {
       return input;
     }
 
-    function recordReadonlyValue(): void {
+    function expectReadonlyValue(value: string): void {
       const wrapper = fixture.debugElement.query(By.directive(ReadOnlyFormFieldWrapperComponent))
         .componentInstance as ReadOnlyFormFieldWrapperComponent;
-      displayedValues.push(getVisibleInput('mad-readonly-form-field input').value);
-      publicValues.push(wrapper.value);
+      expect(getVisibleInput('mad-readonly-form-field input').value).toBe(value);
+      expect(wrapper.value).toBe(bindValue ? value : undefined);
     }
 
     await render();
-    recordReadonlyValue();
+    expectReadonlyValue(bindValue ? 'ANNA' : 'Anna');
     expect(host.name.pristine).toBe(true);
     expect(host.name.untouched).toBe(true);
 
@@ -144,14 +147,30 @@ describe('ReadOnlyFormFieldWrapperComponent', () => {
 
       host.readOnly.set(true);
       await render();
-      recordReadonlyValue();
+      expectReadonlyValue(bindValue ? value.toUpperCase() : value);
       expect(host.name.value).toBe(value);
       expect(host.name.dirty).toBe(true);
       expect(host.name.touched).toBe(true);
     }
+  });
 
-    const expectedValues = bindValue ? ['ANNA', 'MARIA', 'EVA'] : ['Anna', 'Maria', 'Eva'];
-    expect(displayedValues).toEqual(expectedValues);
-    expect(publicValues).toEqual(expectedValues);
+  it.each([
+    { value: false, displayedValue: 'false' },
+    { value: 0, displayedValue: '0' },
+    { value: '', displayedValue: '-' },
+  ])('uses the explicit value $value instead of inferring the form value', async ({ value, displayedValue }) => {
+    const fixture = TestBed.createComponent(TestHostComponent);
+    const host = fixture.componentInstance;
+    host.bindValue = true;
+    host.useExplicitValue = true;
+    host.explicitValue = value;
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const wrapper = fixture.debugElement.query(By.directive(ReadOnlyFormFieldWrapperComponent))
+      .componentInstance as ReadOnlyFormFieldWrapperComponent;
+    const element = fixture.nativeElement as HTMLElement;
+    expect(wrapper.value).toBe(value);
+    expect(element.querySelector<HTMLInputElement>('mad-readonly-form-field input')?.value).toBe(displayedValue);
   });
 });
