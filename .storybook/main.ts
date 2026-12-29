@@ -16,7 +16,7 @@ const config: StorybookConfig = {
             include: [
               resolve(process.cwd(), 'src/stories/numeric-field-examples'),
               resolve(process.cwd(), 'src/stories/stepper-examples'),
-              resolve(process.cwd(), 'src/stories/readonly-examples')
+              resolve(process.cwd(), 'src/stories/readonly-examples'),
             ],
             resourceQuery: /^\?example-source$/,
             type: 'asset/source',
