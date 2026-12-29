@@ -3,10 +3,10 @@
 </div>
 
 <div #readOnlyContentWrapper>
-  @if (!!readonly) {
+  @if (readonly) {
     <mad-readonly-form-field
       [label]="getLabel()"
-      [value]="value"
+      [value]="displayValue"
       [textAlign]="textAlign"
       [formatNumber]="formatNumber"
       [decimalPlaces]="decimalPlaces"

@@ -1,0 +1,11 @@
+<form [formGroup]="form">
+  <mad-readonly-form-field-wrapper [readonly]="readOnly()">
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+  </mad-readonly-form-field-wrapper>
+  <button mat-stroked-button type="button" (click)="readOnly.set(!readOnly())">
+    {{ readOnly() ? 'Edit name' : 'Show read-only' }}
+  </button>
+</form>

@@ -20,7 +20,12 @@ export class ExampleViewerComponent {
   /** String key of the currently displayed example. */
   selectedPortal: ComponentPortal<any>;
   showSource = false;
-  tabNames = ['html', 'ts', 'scss'];
+  tabNames = ['html', 'ts', 'scss'] as const;
+  protected readonly sourceLanguages = {
+    html: ['html'],
+    ts: ['typescript'],
+    scss: ['css'],
+  };
   private givenExample: Example;
   private exampleBaseURL = 'app/example-components';
 

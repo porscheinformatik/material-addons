@@ -22,3 +22,11 @@ pre.object-destruction:first-child {
 .code-container {
   margin-top: 15px;
 }
+
+:host(.inline-code) {
+  .code-container,
+  pre {
+    display: inline;
+    white-space: normal;
+  }
+}

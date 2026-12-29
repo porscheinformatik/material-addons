@@ -1,0 +1,77 @@
+<p>
+  Use <app-text-code class="inline-code">MAD_READONLY_FORM_FIELD_DEFAULT_CONFIGURATION</app-text-code> with
+  <app-text-code class="inline-code">FormFieldDefaultOptions</app-text-code> to configure supported defaults on the read-only field. The
+  tables show the built-in defaults. The wrapper supplies its own values for the inputs it forwards.
+</p>
+
+<div class="api-specification">
+  @for (component of components; track component.selector) {
+    <h3>
+      <code>{{ component.selector }}</code>
+    </h3>
+    <h2>Properties</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Property</th>
+          <th scope="col">Type</th>
+          <th scope="col">Default Value</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (input of inputs; track input[0]) {
+          @if (input[component.defaultColumn] !== null) {
+            <tr>
+              <td>
+                <code>{{ input[0] }}</code>
+              </td>
+              <td>
+                <code>{{ input[1] }}</code>
+              </td>
+              <td>
+                <code>{{ input[component.defaultColumn] }}</code>
+              </td>
+              <td>{{ input[4] }}</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+    <h2>Events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Event</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>prefixClickedEmitter</code></td>
+          <td>
+            Emits
+            @if (component.payload === 'null') {
+              <code>null</code>
+            } @else {
+              without a payload
+            }
+            when the displayed prefix icon is clicked.
+          </td>
+        </tr>
+        <tr>
+          <td><code>suffixClickedEmitter</code></td>
+          <td>
+            Emits
+            @if (component.payload === 'null') {
+              <code>null</code>
+            } @else {
+              without a payload
+            }
+            when the displayed suffix icon is clicked.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  }
+</div>
