@@ -1,31 +1,22 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormsModule, ReactiveFormsModule, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { StepperModule } from '@porscheinformatik/material-addons';
+import { StepComponent, StepperComponent as MadStepperComponent } from '@porscheinformatik/material-addons';
 
 @Component({
   selector: 'app-stepper',
   templateUrl: './stepper.component.html',
-  styleUrls: ['./stepper.component.scss'],
-  imports: [StepperModule, FormsModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule],
+  styleUrl: './stepper.component.scss',
+  imports: [MadStepperComponent, StepComponent, ReactiveFormsModule, MatFormFieldModule, MatInputModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class StepperComponent implements OnInit {
-  @Input() linear: boolean = true;
-  personForm: UntypedFormGroup;
-  contactInformationForm: UntypedFormGroup;
-
-  constructor() {}
-
-  ngOnInit(): void {
-    this.personForm = new UntypedFormGroup({
-      firstName: new UntypedFormControl('', [Validators.required]),
-      lastName: new UntypedFormControl('', [Validators.required]),
-    });
-
-    this.contactInformationForm = new UntypedFormGroup({
-      email: new UntypedFormControl('', [Validators.required]),
-      phone: new UntypedFormControl('', [Validators.required]),
-    });
-  }
+export class StepperComponent {
+  protected readonly personForm = new FormGroup({
+    firstName: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    lastName: new FormControl('', { nonNullable: true, validators: Validators.required }),
+  });
+  protected readonly contactForm = new FormGroup({
+    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+  });
 }

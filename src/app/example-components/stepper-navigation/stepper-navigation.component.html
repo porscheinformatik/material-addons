@@ -1,0 +1,16 @@
+<mad-stepper nextButtonLabel="Request next" doneButtonLabel="Finish">
+  <mad-step #details label="Details" [stepControl]="name" (onNext)="requestNext()" (onHeaderClick)="selectStep(details, 0)">
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput [formControl]="name" autocomplete="given-name" />
+      <mat-error>Enter a name</mat-error>
+    </mat-form-field>
+  </mad-step>
+  <mad-step #review label="Review" [stepControl]="confirmation" (onDone)="done()" (onHeaderClick)="selectStep(review, 1)">
+    <p>Review the name: {{ name.value }}.</p>
+  </mad-step>
+</mad-stepper>
+<p role="status">{{ status() }}</p>
+@if (awaitingConfirmation()) {
+  <button matButton="outlined" type="button" (click)="continue()">Confirm and continue</button>
+}
