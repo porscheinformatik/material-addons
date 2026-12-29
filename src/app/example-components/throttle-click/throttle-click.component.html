@@ -1,8 +1,10 @@
-<mad-primary-button madThrottleClick (throttleClick)="onButtonClick()">Throttled button (300ms)</mad-primary-button>
-<span style="width: 50px"></span>
-<span>Click count: {{ counter }}</span>
-
-<br /><br />
-<mad-primary-button madThrottleClick (throttleClick)="onButtonClick2()" throttleTime="1000">Throttled button (1000ms)</mad-primary-button>
-<span style="width: 50px"></span>
-<span>Click count: {{ counter2 }}</span>
+<div class="flex flex-wrap items-center gap-3">
+  <mad-primary-button type="button" madThrottleClick (throttleClick)="onButtonClick()">Throttled button (300 ms)</mad-primary-button>
+  <output>Click count: {{ counter }}</output>
+</div>
+<div class="mt-4 flex flex-wrap items-center gap-3">
+  <mad-primary-button type="button" madThrottleClick [throttleTime]="1000" (throttleClick)="onButtonClick2()">
+    Throttled button (1000 ms)
+  </mad-primary-button>
+  <output>Click count: {{ counter2 }}</output>
+</div>

@@ -1,22 +1,23 @@
-import { Directive, EventEmitter, HostListener, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { Subject, Subscription } from 'rxjs';
+import { Directive, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Subject, type Subscription } from 'rxjs';
 import { throttleTime } from 'rxjs/operators';
 
 @Directive({
   selector: '[madThrottleClick]',
   standalone: true,
+  host: { '(click)': 'clickEvent($event)' },
 })
 export class ThrottleClickDirective implements OnInit, OnDestroy {
   @Input() throttleTime = 300;
   @Output() throttleClick = new EventEmitter();
-  private clicks = new Subject();
-  private subscription: Subscription;
+  private readonly clicks = new Subject<Event>();
+  private subscription?: Subscription;
 
-  @HostListener('click', ['$event'])
   clickEvent(event: any): void {
-    event.preventDefault();
-    event.stopPropagation();
-    this.clicks.next(event);
+    const click = event as Event;
+    click.preventDefault();
+    click.stopPropagation();
+    this.clicks.next(click);
   }
 
   ngOnInit(): void {
@@ -24,6 +25,6 @@ export class ThrottleClickDirective implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.subscription.unsubscribe();
+    this.subscription?.unsubscribe();
   }
 }
