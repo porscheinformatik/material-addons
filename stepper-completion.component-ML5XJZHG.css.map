@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/example-components/stepper-completion/stepper-completion.component.scss", "src/app/example-components/stepper-completion/stepper-completion.component.scss"],
+  "sourcesContent": [":host {\n  display: block;\n}\n\n.fields {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n", ":host {\n  display: block;\n}\n\n.fields {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiIiwic291cmNlcyI6WyJmaWxlOi8vL2hvbWUvcnVubmVyL3dvcmsvbWF0ZXJpYWwtYWRkb25zL21hdGVyaWFsLWFkZG9ucy9zcmMvYXBwL2V4YW1wbGUtY29tcG9uZW50cy9zdGVwcGVyLWNvbXBsZXRpb24vc3RlcHBlci1jb21wbGV0aW9uLmNvbXBvbmVudC5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7OztBQUdGO0VBQ0U7RUFDQTtFQUNBIiwic291cmNlc0NvbnRlbnQiOlsiOmhvc3Qge1xuICBkaXNwbGF5OiBibG9jaztcbn1cblxuLmZpZWxkcyB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtd3JhcDogd3JhcDtcbiAgZ2FwOiAxcmVtO1xufVxuIl19 */"],
+  "mappings": ";AAAA;AACE,WAAA;ACCF;ADEA,CAAA;AACE,WAAA;AACA,aAAA;AACA,OAAA;ACCF;",
+  "names": []
+}

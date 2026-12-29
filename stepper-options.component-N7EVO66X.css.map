@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/example-components/stepper-options/stepper-options.component.scss", "src/app/example-components/stepper-options/stepper-options.component.scss"],
+  "sourcesContent": [":host {\n  display: block;\n}\n\n.fields {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n.note {\n  white-space: pre-wrap;\n}\n", ":host {\n  display: block;\n}\n\n.fields {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n.note {\n  white-space: pre-wrap;\n}\n/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiIiwic291cmNlcyI6WyJmaWxlOi8vL2hvbWUvcnVubmVyL3dvcmsvbWF0ZXJpYWwtYWRkb25zL21hdGVyaWFsLWFkZG9ucy9zcmMvYXBwL2V4YW1wbGUtY29tcG9uZW50cy9zdGVwcGVyLW9wdGlvbnMvc3RlcHBlci1vcHRpb25zLmNvbXBvbmVudC5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7OztBQUdGO0VBQ0U7RUFDQTtFQUNBOzs7QUFHRjtFQUNFIiwic291cmNlc0NvbnRlbnQiOlsiOmhvc3Qge1xuICBkaXNwbGF5OiBibG9jaztcbn1cblxuLmZpZWxkcyB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtd3JhcDogd3JhcDtcbiAgZ2FwOiAxcmVtO1xufVxuXG4ubm90ZSB7XG4gIHdoaXRlLXNwYWNlOiBwcmUtd3JhcDtcbn1cbiJdfQ== */"],
+  "mappings": ";AAAA;AACE,WAAA;ACCF;ADEA,CAAA;AACE,WAAA;AACA,aAAA;AACA,OAAA;ACCF;ADEA,CAAA;AACE,eAAA;ACCF;",
+  "names": []
+}
