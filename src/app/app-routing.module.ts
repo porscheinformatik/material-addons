@@ -91,6 +91,7 @@ const routes: Routes = [
             component: CardDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.card'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'carousel',

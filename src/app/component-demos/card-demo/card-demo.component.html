@@ -1,47 +1,60 @@
-<p>
-  Use to display structured content inside a Material card with optional header actions, edit mode, expandable content, and footer actions.
-</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.card' | translate }}</h1>
 
-<h2>Use When</h2>
-<ul>
-  <li>Grouping related content into a clear card layout</li>
-  <li>Displaying readonly or editable form sections</li>
-  <li>Allowing users to expand or collapse a section</li>
-  <li>Providing contextual header actions such as edit or additional actions</li>
-</ul>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-card--showcase"></app-storybook-link>
+  </app-content-navigation>
 
-<h2>Behavior</h2>
-<ul>
-  <li>Supports an optional title in the card header</li>
-  <li>Supports expandable and collapsible content</li>
-  <li>Shows an edit button when the card is not readonly and not already in edit mode</li>
-  <li>Shows save and cancel actions when the card is in edit mode</li>
-  <li>Supports an optional additional action button in the header</li>
-  <li>Allows rendering cards with or without a title</li>
-</ul>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <div>
+          <p class="m-0">Use a Material card to display structured content with optional header and footer actions.</p>
+          <ul class="m-0 list-disc pl-6">
+            <li>Group related content into a clear card layout</li>
+            <li>Display readonly or editable form sections</li>
+            <li>Allow users to expand or collapse content</li>
+            <li>Provide contextual header actions</li>
+          </ul>
+        </div>
+      </app-page-section>
+    </div>
 
-<p>
-  Import the
-  <app-text-code>CardComponent</app-text-code>
-  in your app.module.ts and use it via
-  <app-text-code>&lt;mad-card&gt;</app-text-code>
-  .
-</p>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Supports an optional title and expandable content</li>
+          <li>Shows an edit action in the header when the card is editable and not in edit mode</li>
+          <li>Shows save and cancel actions when the card is editable and in edit mode</li>
+          <li>Supports an optional additional action in the header</li>
+          <li>Exposes the expanded state for two-way binding</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<p>Basic editable card example</p>
-<example-viewer [example]="cardEditableComponent"></example-viewer>
+    <div #demo>
+      <app-page-section title="Card">
+        @for (item of examples; track item.example.url) {
+          <div class="flex flex-col gap-4">
+            <h3 class="!m-0 !text-base !leading-6 !font-medium">{{ item.label }}</h3>
+            <example-viewer [example]="item.example" [documentationLayout]="true"></example-viewer>
+          </div>
+        }
+      </app-page-section>
+    </div>
 
-<p>Readonly card example</p>
-<example-viewer [example]="cardReadonlyComponent"></example-viewer>
-
-<p>Expandable / collapsible card example</p>
-<example-viewer [example]="cardExpandableComponent"></example-viewer>
-
-<p>Editable card with reactive form content</p>
-<example-viewer [example]="cardReactiveFormEditableComponent"></example-viewer>
-
-<p>Card without title</p>
-<example-viewer [example]="cardWithoutTitleComponent"></example-viewer>
-
-<h2>API Specification</h2>
-<app-card-demo-api-spec></app-card-demo-api-spec>
+    <app-card-demo-api-spec #api></app-card-demo-api-spec>
+  </div>
+</div>
