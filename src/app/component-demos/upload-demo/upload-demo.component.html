@@ -1,32 +1,59 @@
-<p>The Upload Component allows you to upload 1 to n documents</p>
-<br />
-<h2>Behavior</h2>
-<ul>
-  <li>Clickable with dialog to select files</li>
-  <li>Drag And Drop Functionality</li>
-  <li>Replace file with a new one in single upload mode</li>
-</ul>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.upload' | translate }}</h1>
 
-<br />
-<h2>Output</h2>
-<ul>
-  <li>fileEmitter: FileList with all files in it</li>
-  <li>
-    errorEmitter: ErrorType
-    <ul>
-      <li>ONLY_SINGLE_FILE: if only 1 File is allowed and user tries to add more than 1 File</li>
-      <li>FILETYPE_NOT_SUPPORTED: if user tries to add unsupported file type</li>
-    </ul>
-  </li>
-</ul>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-file-upload--playground"></app-storybook-link>
+  </app-content-navigation>
 
-<br />
-<p>
-  <app-text-code>FileUploadComponent</app-text-code>
-  in your app.module.ts and use it via
-  <app-text-code>&lt;mad-file-upload&gt;</app-text-code>
-</p>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <p class="m-0">Let users select one or more files through a file picker or drag and drop.</p>
+        <p class="m-0">
+          Listen to <code>(fileEmitter)</code> to receive the current <code>FileList</code> and handle <code>(errorEmitter)</code> for
+          validation errors. The component selects files locally; uploading them to a server is the application's responsibility.
+        </p>
+      </app-page-section>
+    </div>
 
-<example-viewer [example]="uploadComponent"></example-viewer>
-<h2>API Specification</h2>
-<app-upload-demo-api-spec></app-upload-demo-api-spec>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Click the upload area to open the native file picker, or drop files onto it</li>
+          <li>Single-file mode replaces the selected file; multiple-file mode appends new files to the list</li>
+          <li>Optionally displays selected files as chips with removal controls</li>
+          <li>Emits the complete current file list after a successful selection or removal</li>
+          <li>
+            Filters files by case-insensitive filename extension using <code>accept</code>, for example <code>['pdf', 'png']</code>. An
+            empty array allows all file types.
+          </li>
+          <li>
+            Rejects the entire selection if it contains an unsupported file type or more than one file in single-file mode, and emits an
+            <code>UploadError</code>
+          </li>
+        </ul>
+      </app-page-section>
+    </div>
+
+    <div #demo>
+      <app-page-section title="File Upload">
+        <example-viewer [example]="uploadComponent" [documentationLayout]="true"></example-viewer>
+      </app-page-section>
+    </div>
+
+    <app-upload-demo-api-spec #api></app-upload-demo-api-spec>
+  </div>
+</div>

@@ -1,75 +1,139 @@
-<div class="api-specification">
-  <h2>Properties</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Property</th>
-        <th>Type</th>
-        <th>Default Value</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>id</code></td>
-        <td><code>string</code></td>
-        <td><code>''</code></td>
-        <td>HTML id of the element.</td>
-      </tr>
-      <tr>
-        <td><code>multiple</code></td>
-        <td><code>boolean</code></td>
-        <td><code>false</code></td>
-        <td>if <code>false</code> only 1 document can be added, otherwise you can add as much documents as you want.</td>
-      </tr>
-      <tr>
-        <td><code>accept</code></td>
-        <td><code>string[]</code></td>
-        <td><code>[]</code></td>
-        <td>is a string array which contains all valid document types.</td>
-      </tr>
-      <tr>
-        <td><code>text</code></td>
-        <td><code>string</code></td>
-        <td><code>'Upload'</code></td>
-        <td>Text in the Upload Field.</td>
-      </tr>
-      <tr>
-        <td><code>showFileList</code></td>
-        <td><code>boolean</code></td>
-        <td><code>false</code></td>
-        <td>Shows the list of added files.</td>
-      </tr>
-      <tr>
-        <td><code>removable</code></td>
-        <td><code>boolean</code></td>
-        <td><code>true</code></td>
-        <td>Uploaded file can be deleted using icon in chip.</td>
-      </tr>
-    </tbody>
-  </table>
+<div
+  class="flex flex-col gap-10 [&_code]:whitespace-nowrap [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:leading-5 [&_td]:border [&_td]:border-[#dfe2e6] [&_td]:p-2 [&_td]:text-left [&_th]:border [&_th]:border-[#dfe2e6] [&_th]:bg-[#f2f2f2] [&_th]:p-2 [&_th]:text-left [&_th]:whitespace-nowrap [&_th:last-child]:min-w-80"
+>
+  <div #properties>
+    <app-page-section title="Properties">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Default Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>id</code></td>
+              <td><code>string</code></td>
+              <td><code>''</code></td>
+              <td>HTML id applied to the native file input.</td>
+            </tr>
+            <tr>
+              <td><code>multiple</code></td>
+              <td><code>boolean</code></td>
+              <td><code>false</code></td>
+              <td>
+                Allows selecting multiple files and appending them to the list. When false, a new selection replaces the current file.
+              </td>
+            </tr>
+            <tr>
+              <td><code>accept</code></td>
+              <td><code>string[]</code></td>
+              <td><code>[]</code></td>
+              <td>
+                Allowed filename extensions without leading dots, for example <code>['pdf', 'png']</code>. Matching is case-insensitive. An
+                empty array allows all types. MIME types and wildcards are not supported.
+              </td>
+            </tr>
+            <tr>
+              <td><code>text</code></td>
+              <td><code>string</code></td>
+              <td><code>''</code></td>
+              <td>Upload area label. An empty value displays "Upload". In single-file mode, the selected filename replaces the label.</td>
+            </tr>
+            <tr>
+              <td><code>showFileList</code></td>
+              <td><code>boolean</code></td>
+              <td><code>false</code></td>
+              <td>
+                Displays selected files as chips below the upload area. Clicking a chip opens the file in a new browser window or tab.
+              </td>
+            </tr>
+            <tr>
+              <td><code>removable</code></td>
+              <td><code>boolean</code></td>
+              <td><code>true</code></td>
+              <td>Shows a removal control on file chips when showFileList is enabled.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
+  </div>
 
-  <h2>Events</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Event</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>fileEmitter</code></td>
-        <td>Emits when file is uploaded/removed. Contains file list</td>
-      </tr>
-      <tr>
-        <td><code>errorEmitter</code></td>
-        <td>(ErrorType) ONLY_SINGLE_FILE: if only 1 File is allowed and user tries to add more than 1 File in 1 dialog.</td>
-      </tr>
-      <tr>
-        <td><code>errorEmitter</code></td>
-        <td>(ErrorType) FILETYPE_NOT_SUPPORTED: if user tries to add unsupported file type</td>
-      </tr>
-    </tbody>
-  </table>
+  <div #events>
+    <app-page-section title="Events">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>fileEmitter</code></td>
+              <td><code>FileList</code></td>
+              <td>Emits the complete current file list after a successful selection or removal.</td>
+            </tr>
+            <tr>
+              <td><code>errorEmitter</code></td>
+              <td><code>UploadError</code></td>
+              <td>Emits a validation error. The rejected selection leaves the existing file list unchanged.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="!m-0 !text-lg !font-medium">UploadError</h3>
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>'ONLY_SINGLE_FILE'</code></td>
+              <td>More than one file was selected or dropped while multiple is false.</td>
+            </tr>
+            <tr>
+              <td><code>'FILETYPE_NOT_SUPPORTED'</code></td>
+              <td>At least one selected or dropped file has an extension that is not included in accept.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
+  </div>
+
+  <div #cssProperties>
+    <app-page-section title="CSS Custom Properties">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>CSS Custom Property</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--main-primary</code></td>
+              <td>Dashed border colour of the upload area. Provided by the active theme.</td>
+            </tr>
+            <tr>
+              <td><code>--selection-background</code></td>
+              <td>Upload area background colour on hover. Provided by the active theme.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
+  </div>
 </div>

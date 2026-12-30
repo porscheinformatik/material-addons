@@ -151,6 +151,7 @@ const routes: Routes = [
             component: UploadDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.upload'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'file-preview',

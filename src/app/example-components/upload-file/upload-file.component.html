@@ -1,15 +1,17 @@
-<mat-form-field>
-  <mat-label>Supported File Types</mat-label>
-  <mat-select [(ngModel)]="accept" multiple>
-    @for (possibleFileEnding of possibleFileEndings; track possibleFileEnding) {
-      <mat-option [value]="possibleFileEnding">{{ possibleFileEnding }}</mat-option>
-    }
-  </mat-select>
-</mat-form-field>
+<div class="mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+  <mat-form-field class="w-full sm:w-auto">
+    <mat-label>Supported File Types</mat-label>
+    <mat-select [(ngModel)]="accept" multiple>
+      @for (possibleFileEnding of possibleFileEndings; track possibleFileEnding) {
+        <mat-option [value]="possibleFileEnding">{{ possibleFileEnding }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
 
-<mat-checkbox [(ngModel)]="multiple">{{ 'Allow Multiple Uploads' }}</mat-checkbox>
-<mat-checkbox [(ngModel)]="showFileList">{{ 'Show File List' }}</mat-checkbox>
-<mat-checkbox [(ngModel)]="removable">{{ 'Removable File' }}</mat-checkbox>
+  <mat-checkbox [(ngModel)]="multiple">{{ 'Allow Multiple Uploads' }}</mat-checkbox>
+  <mat-checkbox [(ngModel)]="showFileList">{{ 'Show File List' }}</mat-checkbox>
+  <mat-checkbox [(ngModel)]="removable">{{ 'Removable File' }}</mat-checkbox>
+</div>
 
 <mad-file-upload
   [accept]="accept"
