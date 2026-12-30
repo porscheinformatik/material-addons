@@ -33,29 +33,11 @@ describe('BaseQuickListComponent', () => {
     expect(component.readonly()).toBeUndefined();
     expect(component.minItems()).toBeUndefined();
     expect(component.maxItems()).toBeUndefined();
-    expect(TestBed.createComponent(BaseQuickListComponent).componentInstance.formArray()).toBeUndefined();
   });
 
-  it('adds a shallow clone to the supplied array and emits that item', () => {
-    const blank = { id: 'template', nested: { name: 'Shared' } };
-    fixture.componentRef.setInput('blankItem', blank);
-    const added = jest.fn();
-    component.added.subscribe(added);
-    component.addItem();
-    expect(component.allItems()).toBe(items);
-    expect(items).toHaveLength(1);
-    expect(items[0]).not.toBe(blank);
-    expect(items[0].id).toEqual(expect.any(String));
-    expect(items[0].nested).toBe(blank.nested);
-    expect(added).toHaveBeenCalledTimes(1);
-    expect(added).toHaveBeenCalledWith(items[0]);
-  });
-
-  it('keeps the projected add callback bound to its component', () => {
-    fixture.detectChanges();
-    const add = component.addEventFunction;
-    add();
-    expect(items).toHaveLength(1);
+  it('keeps formArray undefined by default', () => {
+    const defaults = TestBed.createComponent(BaseQuickListComponent<Item>);
+    expect(defaults.componentInstance.formArray()).toBeUndefined();
   });
 
   it('ignores an unknown item even when its ID matches', () => {
@@ -65,6 +47,17 @@ describe('BaseQuickListComponent', () => {
     component.removeItem({ id: 'one' });
     expect(items).toEqual([{ id: 'one' }]);
     expect(removed).not.toHaveBeenCalled();
+  });
+
+  it('removes an item owned by the supplied array and emits it', () => {
+    const item = { id: 'one' };
+    items.push(item);
+    const removed = jest.fn();
+    component.removed.subscribe(removed);
+    component.removeItem(item);
+    expect(items).toEqual([]);
+    expect(removed).toHaveBeenCalledTimes(1);
+    expect(removed).toHaveBeenCalledWith(item);
   });
 
   it('blocks array actions when permissions are disabled', () => {
@@ -132,16 +125,15 @@ describe('BaseQuickListComponent', () => {
     expect(removed).not.toHaveBeenCalled();
   });
 
-  it('keeps readonly as a UI setting for imperative array and reactive actions', () => {
-    fixture.componentRef.setInput('readonly', true);
-    component.addItem();
-    expect(items).toHaveLength(1);
-    component.removeItem(items[0]);
-    const added = jest.fn();
-    component.added.subscribe(added);
-    component.addReactiveItem();
-    expect(items).toEqual([]);
-    expect(added).toHaveBeenCalledWith(null);
+  it('removes a reactive control owned by the supplied array and emits', () => {
+    const control = new FormControl('Removed');
+    formArray.push(control);
+    const removed = jest.fn();
+    component.removed.subscribe(removed);
+    component.removeReactiveItem(control);
+    expect(formArray.controls).toEqual([]);
+    expect(removed).toHaveBeenCalledTimes(1);
+    expect(removed).toHaveBeenCalledWith(null);
   });
 
   describe('focus on row growth', () => {

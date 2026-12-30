@@ -19,7 +19,6 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subscription } from 'rxjs';
 import { AbstractControl, FormArray, FormBuilder } from '@angular/forms';
 import { InteractivityChecker } from '@angular/cdk/a11y';
 
@@ -50,12 +49,10 @@ export class BaseQuickListComponent<T> implements OnInit, AfterViewInit {
   readonly added: OutputEmitterRef<T | null> = output<T | null>();
   readonly removed: OutputEmitterRef<T | null> = output<T | null>();
   rowCountFocus: number;
-  addEventFunction: () => void;
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly interactivityChecker = inject(InteractivityChecker);
-  private rowChangesSubscription: Subscription | undefined;
 
   constructor(
     public changeDetectorRef: ChangeDetectorRef,
@@ -63,7 +60,6 @@ export class BaseQuickListComponent<T> implements OnInit, AfterViewInit {
   ) {}
 
   ngOnInit(): void {
-    this.addEventFunction = () => this.addItem();
     if (this.minItems()) {
       for (let n = this.allItems().length; n < this.minItems(); n++) {
         this.internalAddItem();
@@ -114,9 +110,8 @@ export class BaseQuickListComponent<T> implements OnInit, AfterViewInit {
     if (this.destroyRef.destroyed) {
       return;
     }
-    this.rowChangesSubscription?.unsubscribe();
     this.rowCountFocus = this.itemRows.length;
-    this.rowChangesSubscription = this.itemRows.changes
+    this.itemRows.changes
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((rows: QueryList<ElementRef>) => this.onRowsChanged(rows));
   }
