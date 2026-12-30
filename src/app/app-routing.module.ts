@@ -147,6 +147,7 @@ const routes: Routes = [
             component: StepperDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.stepper'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'upload',

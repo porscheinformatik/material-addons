@@ -1,75 +1,117 @@
-<p>Use a vertical stepper to divide a workflow into logical steps with reactive-form validation.</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.stepper' | translate }}</h1>
 
-<h2>Use When</h2>
-<ul>
-  <li>A workflow contains several related sections that should be completed in order</li>
-  <li>Users need clear progress and validation feedback for each section</li>
-  <li>A consumer needs to coordinate navigation with an application action</li>
-</ul>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(animation)">Animation Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.methods().nativeElement)">Methods</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-stepper--playground"></app-storybook-link>
+  </app-content-navigation>
 
-<h2>Behavior</h2>
-<ul>
-  <li>The first step is open initially; previous required steps must be valid before advancing</li>
-  <li>Next and Done mark the current form touched; required invalid or pending forms cannot advance automatically</li>
-  <li>Next can skip an optional step; Done requires a valid or disabled final control</li>
-  <li>Headers support mouse and keyboard interaction, including Enter and Space</li>
-  <li>Successful Done closes the final panel; its header can reopen it</li>
-  <li>Collapsing a panel preserves its content and form state; hidden content is inert</li>
-  <li>Native CSS transitions respect the reduced-motion preference</li>
-</ul>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <p class="m-0">Use a vertical stepper to divide a workflow into logical steps with reactive-form validation.</p>
+        <ul class="m-0 list-disc pl-6">
+          <li>Divide several related sections into an ordered workflow</li>
+          <li>Give users clear progress and validation feedback for each section</li>
+          <li>Coordinate navigation with an application action</li>
+        </ul>
+        <p class="m-0">
+          Import <code>StepperComponent</code> and <code>StepComponent</code> in your component's imports, or use
+          <code>StepperModule</code> for NgModule consumers. Place <code>mad-step</code> children inside <code>mad-stepper</code>.
+        </p>
+        <p class="m-0">
+          Supply an <code>AbstractControl</code> through <code>stepControl</code> and provide both button labels. The supported layout is
+          vertical and linear. Signal Forms are not supported.
+        </p>
+      </app-page-section>
+    </div>
 
-<p>
-  Import <app-text-code class="inline-code">StepperComponent</app-text-code> and
-  <app-text-code class="inline-code">StepComponent</app-text-code> from
-  <app-text-code class="inline-code">&#64;porscheinformatik/material-addons</app-text-code>, then use
-  <app-text-code class="inline-code">&lt;mad-stepper&gt;</app-text-code> with
-  <app-text-code class="inline-code">&lt;mad-step&gt;</app-text-code> children.
-  <app-text-code class="inline-code">StepperModule</app-text-code> remains available for NgModule consumers.
-</p>
-<p>
-  Supply an <app-text-code class="inline-code">AbstractControl</app-text-code> through
-  <app-text-code class="inline-code">stepControl</app-text-code> and provide both button labels. The supported layout is vertical and
-  linear. Signal Forms are not supported.
-</p>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>The first step is open initially; previous required steps must be valid before advancing</li>
+          <li>Next and Done mark the current form touched; required invalid or pending forms cannot advance automatically</li>
+          <li>Next can skip an optional step; Done requires a valid or disabled final control</li>
+          <li>Headers support mouse and keyboard interaction, including Enter and Space</li>
+          <li>Successful Done closes the final panel; its header can reopen it</li>
+          <li>Collapsing a panel preserves its content and form state; hidden content is inert</li>
+          <li>Native CSS transitions respect the reduced-motion preference</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<p>Basic usage with typed reactive forms</p>
-<example-viewer [example]="basic"></example-viewer>
+    <div #demo>
+      <app-page-section title="Stepper">
+        <div class="flex flex-col gap-4">
+          <h3 class="!m-0 !text-base !leading-6 !font-medium">Linear reactive forms</h3>
+          <p class="m-0">Basic usage with typed reactive forms.</p>
+          <example-viewer [example]="basic" [documentationLayout]="true"></example-viewer>
+        </div>
 
-<p>Visible validation feedback and recovery</p>
-<example-viewer [example]="validation"></example-viewer>
+        <div class="flex flex-col gap-4">
+          <h3 class="!m-0 !text-base !leading-6 !font-medium">Validation errors</h3>
+          <p class="m-0">Visible validation feedback and recovery.</p>
+          <example-viewer [example]="validation" [documentationLayout]="true"></example-viewer>
+        </div>
 
-<p>
-  Subscribing to <app-text-code class="inline-code">onNext</app-text-code>, <app-text-code class="inline-code">onDone</app-text-code> or
-  <app-text-code class="inline-code">onHeaderClick</app-text-code> takes ownership of that navigation action. Events represent attempts,
-  including invalid attempts. Check form validity before continuing manually.
-</p>
-<example-viewer [example]="navigation"></example-viewer>
+        <div class="flex flex-col gap-4">
+          <h3 class="!m-0 !text-base !leading-6 !font-medium">Custom navigation</h3>
+          <p class="m-0">
+            Subscribing to <code>onNext</code>, <code>onDone</code>, or <code>onHeaderClick</code> takes ownership of that navigation
+            action. Events represent attempts, including invalid attempts. Check form validity before continuing manually.
+          </p>
+          <example-viewer [example]="navigation" [documentationLayout]="true"></example-viewer>
+        </div>
 
-<p>Complete, reopen and reset a workflow</p>
-<example-viewer [example]="completion"></example-viewer>
+        <div class="flex flex-col gap-4">
+          <h3 class="!m-0 !text-base !leading-6 !font-medium">Completion and reset</h3>
+          <p class="m-0">Complete, reopen, and reset a workflow.</p>
+          <example-viewer [example]="completion" [documentationLayout]="true"></example-viewer>
+          <p class="m-0">
+            <code>StepComponent.next()</code> revalidates the current form before automatic navigation.
+            <code>StepperComponent.next()</code> is the direct CDK navigation API and respects explicit completion overrides.
+            <code>resetValidations()</code> temporarily marks a step complete without clearing its form. The next validated Next or Done
+            action consumes that temporary state before emitting its action event.
+          </p>
+        </div>
 
-<p>
-  <app-text-code class="inline-code">StepComponent.next()</app-text-code> revalidates the current form before automatic navigation.
-  <app-text-code class="inline-code">StepperComponent.next()</app-text-code> is the direct CDK navigation API and respects explicit
-  completion overrides. <app-text-code class="inline-code">resetValidations()</app-text-code> temporarily marks a step complete without
-  clearing its form. The next validated Next or Done action consumes that temporary state before emitting its action event.
-</p>
+        <div class="flex flex-col gap-4">
+          <h3 class="!m-0 !text-base !leading-6 !font-medium">Step options and template labels</h3>
+          <p class="m-0">Optional and non-editable steps with a projected CDK label.</p>
+          <example-viewer [example]="options" [documentationLayout]="true"></example-viewer>
+        </div>
+      </app-page-section>
+    </div>
 
-<p>Optional and non-editable steps with a projected CDK label</p>
-<example-viewer [example]="options"></example-viewer>
+    <div #animation>
+      <app-page-section title="Animation Behaviour">
+        <p class="m-0">
+          Panels use native CSS transitions and remain mounted while collapsed. No Angular animation provider is required.
+          <code>NoopAnimationsModule</code> and <code>&#64;.disabled</code> do not disable these native transitions. The operating system's
+          reduced-motion preference disables movement.
+        </p>
+        <p class="m-0">
+          <code>animationDone</code> emits once when the selected panel finishes opening. Initial rendering and openings without motion
+          complete asynchronously after client rendering. Cancelling movement while the panel stays open still completes the opening;
+          replacement transitions are awaited. Closing or destroying the panel suppresses stale completion callbacks.
+        </p>
+      </app-page-section>
+    </div>
 
-<h2>Animation behavior</h2>
-<p>
-  Panels use native CSS transitions and remain mounted while collapsed. No Angular animation provider is required.
-  <app-text-code class="inline-code">NoopAnimationsModule</app-text-code> and
-  <app-text-code class="inline-code">&#64;.disabled</app-text-code> do not disable these native transitions. The operating system's
-  reduced-motion preference disables movement.
-</p>
-<p>
-  <app-text-code class="inline-code">animationDone</app-text-code> emits once when the selected panel finishes opening. Initial rendering
-  and openings without motion complete asynchronously after client rendering. Cancelling movement while the panel stays open still completes
-  the opening; replacement transitions are awaited. Closing or destroying the panel suppresses stale completion callbacks.
-</p>
-
-<h2>API Specification</h2>
-<app-stepper-demo-api-spec></app-stepper-demo-api-spec>
+    <app-stepper-demo-api-spec #api></app-stepper-demo-api-spec>
+  </div>
+</div>
