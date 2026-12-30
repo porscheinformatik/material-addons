@@ -118,6 +118,7 @@ const routes: Routes = [
             component: TileDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.tile'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'breadcrumb',

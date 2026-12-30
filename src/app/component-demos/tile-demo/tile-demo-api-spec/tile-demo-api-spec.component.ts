@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, viewChild } from '@angular/core';
+import { PageSectionComponent } from '../../../components/page-section/page-section.component';
 
 @Component({
   selector: 'app-tile-demo-api-spec',
-  imports: [],
+  imports: [PageSectionComponent],
   templateUrl: './tile-demo-api-spec.component.html',
-  styleUrl: './tile-demo-api-spec.component.scss',
 })
-export class TileDemoApiSpecComponent {}
+export class TileDemoApiSpecComponent {
+  readonly properties = viewChild.required<ElementRef<HTMLElement>>('properties');
+  readonly events = viewChild.required<ElementRef<HTMLElement>>('events');
+  readonly cssProperties = viewChild.required<ElementRef<HTMLElement>>('cssProperties');
+}

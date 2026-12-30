@@ -1,31 +1,54 @@
-<p>Use to display prominent tile content with different variants, sizes, and optional icons.</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.tile' | translate }}</h1>
 
-<h2>Use When</h2>
-<ul>
-  <li>Showing short semantic labels such as statuses, updates, or alerts</li>
-  <li>Highlighting important information in dashboards and overview pages</li>
-  <li>Presenting compact content in a visually prominent tile layout</li>
-</ul>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-tile--showcase"></app-storybook-link>
+  </app-content-navigation>
 
-<h2>Behavior</h2>
-<ul>
-  <li>Supports multiple tile variants: default, success, info, warning, error</li>
-  <li>Supports multiple sizes: small, medium, large (default is medium)</li>
-  <li>Allows an optional Material icon</li>
-  <li>Supports icon placement at the start or end of the label</li>
-  <li>Wraps longer labels to preserve layout in smaller containers</li>
-</ul>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <p class="m-0">Use a tile to display a short, prominent label with a semantic colour, optional icon, and configurable size.</p>
+        <ul class="m-0 list-disc pl-6">
+          <li>Show statuses, updates, or alerts</li>
+          <li>Highlight important information in dashboards and overview pages</li>
+          <li>Present compact content with a consistent visual emphasis</li>
+        </ul>
+        <p class="m-0">Provide the required <code>label</code> input. Keep labels short, as tile text stays on one line.</p>
+      </app-page-section>
+    </div>
 
-<p>
-  Import the
-  <app-text-code>TileComponent</app-text-code>
-  and use it via
-  <app-text-code>&lt;mad-tile&gt;</app-text-code>
-  .
-</p>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Supports four variants: <code>success</code>, <code>info</code>, <code>warning</code>, and <code>error</code></li>
+          <li>Uses the <code>info</code> variant by default</li>
+          <li>Supports small (<code>sm</code>), medium (<code>md</code>), and large (<code>lg</code>) sizes; medium is the default</li>
+          <li>Displays an optional Material icon before or after the label</li>
+          <li>Provides a display-only label with no custom output events</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<p>Basic usage with optional values</p>
-<example-viewer [example]="tilesComponent"></example-viewer>
+    <div #demo>
+      <app-page-section title="Tile">
+        <example-viewer [example]="tilesComponent" [documentationLayout]="true"></example-viewer>
+      </app-page-section>
+    </div>
 
-<h2>API Specification</h2>
-<app-tile-demo-api-spec></app-tile-demo-api-spec>
+    <app-tile-demo-api-spec #api></app-tile-demo-api-spec>
+  </div>
+</div>

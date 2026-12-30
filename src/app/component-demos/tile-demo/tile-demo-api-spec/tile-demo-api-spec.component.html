@@ -1,108 +1,125 @@
-<div class="api-specification">
-  <h2>Properties</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Property</th>
-        <th>Type</th>
-        <th>Default Value</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>label</code></td>
-        <td><code>string</code></td>
-        <td><code>required</code></td>
-        <td>The text displayed inside the tile.</td>
-      </tr>
-      <tr>
-        <td><code>variant</code></td>
-        <td><code>TileVariant</code></td>
-        <td><code>'info'</code></td>
-        <td>
-          The visual style of the tile. Possible values are <code>success</code>, <code>info</code>, <code>warning</code>, and
-          <code>error</code>.
-        </td>
-      </tr>
-      <tr>
-        <td><code>size</code></td>
-        <td><code>TileSize</code></td>
-        <td><code>'md'</code></td>
-        <td>The size of the tile. Possible values are <code>sm</code>, <code>md</code>, and <code>lg</code>.</td>
-      </tr>
-      <tr>
-        <td><code>icon</code></td>
-        <td><code>string | null</code></td>
-        <td><code>null</code></td>
-        <td>Optional Material icon name displayed together with the label.</td>
-      </tr>
-      <tr>
-        <td><code>iconPosition</code></td>
-        <td><code>TileIconPosition</code></td>
-        <td><code>'start'</code></td>
-        <td>Controls icon placement relative to the label. Possible values are <code>start</code> and <code>end</code>.</td>
-      </tr>
-    </tbody>
-  </table>
+<div
+  class="flex flex-col gap-10 [&_code]:whitespace-nowrap [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:leading-5 [&_td]:border [&_td]:border-[#dfe2e6] [&_td]:p-2 [&_td]:text-left [&_th]:border [&_th]:border-[#dfe2e6] [&_th]:bg-[#f2f2f2] [&_th]:p-2 [&_th]:text-left [&_th]:whitespace-nowrap [&_th:last-child]:min-w-80"
+>
+  <div #properties>
+    <app-page-section title="Properties">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Default Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>label</code></td>
+              <td><code>string</code></td>
+              <td><code>required</code></td>
+              <td>The text displayed inside the tile.</td>
+            </tr>
+            <tr>
+              <td><code>variant</code></td>
+              <td><code>TileVariant</code></td>
+              <td><code>'info'</code></td>
+              <td>
+                The visual style of the tile. Possible values are <code>success</code>, <code>info</code>, <code>warning</code>, and
+                <code>error</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><code>size</code></td>
+              <td><code>TileSize</code></td>
+              <td><code>'md'</code></td>
+              <td>The size of the tile. Possible values are <code>sm</code>, <code>md</code>, and <code>lg</code>.</td>
+            </tr>
+            <tr>
+              <td><code>icon</code></td>
+              <td><code>string | null</code></td>
+              <td><code>null</code></td>
+              <td>Optional Material icon name displayed together with the label.</td>
+            </tr>
+            <tr>
+              <td><code>iconPosition</code></td>
+              <td><code>TileIconPosition</code></td>
+              <td><code>'start'</code></td>
+              <td>Controls icon placement relative to the label. Possible values are <code>start</code> and <code>end</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
+  </div>
 
-  <h2>Events</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Event</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>—</code></td>
-        <td>This component does not emit any events.</td>
-      </tr>
-    </tbody>
-  </table>
+  <div #events>
+    <app-page-section title="Events">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>-</code></td>
+              <td>The tile does not expose custom output events.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
+  </div>
 
-  <h2>CSS Custom Properties</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Css Custom Property</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>--tile-success-bg</code></td>
-        <td>Success tile background color</td>
-      </tr>
-      <tr>
-        <td><code>--tile-success-color</code></td>
-        <td>Success tile text and icon color</td>
-      </tr>
-      <tr>
-        <td><code>--tile-info-bg</code></td>
-        <td>Info tile background color</td>
-      </tr>
-      <tr>
-        <td><code>--tile-info-color</code></td>
-        <td>Info tile text and icon color</td>
-      </tr>
-      <tr>
-        <td><code>--tile-warning-bg</code></td>
-        <td>Warning tile background color</td>
-      </tr>
-      <tr>
-        <td><code>--tile-warning-color</code></td>
-        <td>Warning tile text and icon color</td>
-      </tr>
-      <tr>
-        <td><code>--tile-error-bg</code></td>
-        <td>Error tile background color</td>
-      </tr>
-      <tr>
-        <td><code>--tile-error-color</code></td>
-        <td>Error tile text and icon color</td>
-      </tr>
-    </tbody>
-  </table>
+  <div #cssProperties>
+    <app-page-section title="CSS Custom Properties">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>CSS Custom Property</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--tile-success-bg</code></td>
+              <td>Success tile background color</td>
+            </tr>
+            <tr>
+              <td><code>--tile-success-color</code></td>
+              <td>Success tile text and icon color</td>
+            </tr>
+            <tr>
+              <td><code>--tile-info-bg</code></td>
+              <td>Info tile background color</td>
+            </tr>
+            <tr>
+              <td><code>--tile-info-color</code></td>
+              <td>Info tile text and icon color</td>
+            </tr>
+            <tr>
+              <td><code>--tile-warning-bg</code></td>
+              <td>Warning tile background color</td>
+            </tr>
+            <tr>
+              <td><code>--tile-warning-color</code></td>
+              <td>Warning tile text and icon color</td>
+            </tr>
+            <tr>
+              <td><code>--tile-error-bg</code></td>
+              <td>Error tile background color</td>
+            </tr>
+            <tr>
+              <td><code>--tile-error-color</code></td>
+              <td>Error tile text and icon color</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
+  </div>
 </div>
