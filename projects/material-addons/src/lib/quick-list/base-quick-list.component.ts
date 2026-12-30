@@ -111,9 +111,7 @@ export class BaseQuickListComponent<T> implements OnInit, AfterViewInit {
       return;
     }
     this.rowCountFocus = this.itemRows.length;
-    this.itemRows.changes
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((rows: QueryList<ElementRef>) => this.onRowsChanged(rows));
+    this.itemRows.changes.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((rows: QueryList<ElementRef>) => this.onRowsChanged(rows));
   }
 
   isAddAllowed(): boolean {
