@@ -1,29 +1,18 @@
-import { Component, OnInit } from '@angular/core';
-import { Title } from '@angular/platform-browser';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { firstValueFrom } from 'rxjs';
-import { Router } from '@angular/router';
-import { ExampleHeaderComponent } from '../components/example-header/example-header.component';
-import { ButtonModule, ContentPanelModule } from '@porscheinformatik/material-addons';
+import { Component, VERSION as AngularVersion } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { VERSION as MaterialVersion } from '@angular/material/core';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
+import { VERSION as AddonsVersion } from '@porscheinformatik/material-addons';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
-  imports: [ContentPanelModule, ExampleHeaderComponent, ButtonModule, TranslatePipe],
+  imports: [MatButtonModule, MatIconModule, TranslatePipe],
 })
-export class HomeComponent implements OnInit {
-  constructor(
-    private router: Router,
-    private titleService: Title,
-    private translateService: TranslateService,
-  ) {}
-
-  ngOnInit(): void {
-    firstValueFrom(this.translateService.get('appTitle')).then((value) => this.titleService.setTitle(value));
-  }
-
-  toDocumentation(): void {
-    this.router.navigateByUrl('/documentation');
-  }
+export class HomeComponent {
+  readonly angularVersion = AngularVersion.full;
+  readonly materialVersion = MaterialVersion.full;
+  readonly addonsVersion = AddonsVersion;
 }

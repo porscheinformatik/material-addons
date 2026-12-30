@@ -4,9 +4,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { IntroComponent } from './intro/intro.component';
-import { NavChildComponent } from './components/navigation/nav-entry/nav-child/nav-child.component';
-import { NavEntryComponent } from './components/navigation/nav-entry/nav-entry.component';
-import { MainNavigationComponent } from './components/navigation/main-navigation.component';
 import { HomeComponent } from './home/home.component';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
@@ -54,9 +51,7 @@ import { CardDemoComponent } from './component-demos/card-demo/card-demo.compone
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { QuickListBasicComponent } from './example-components/quick-list-basic/quick-list-basic.component';
 import { QuickListDemoComponent } from './component-demos/quick-list-demo/quick-list-demo.component';
-import { TableDemoComponent } from './component-demos/table-demo/table-demo.component';
 import { DataTableDemoComponent } from './component-demos/data-table-demo/data-table-demo.component';
-import { TableComponent } from './example-components/table/table.component';
 import { DataTableBasicComponent } from './example-components/data-table-basic/data-table-basic.component';
 import { CardExpandableComponent } from './example-components/card-expandable/card-expandable.component';
 import { ReadOnlyFieldErrorComponent } from './example-components/read-only-field-error/read-only-field-error.component';
@@ -96,7 +91,6 @@ import { UploadFileComponent } from './example-components/upload-file/upload-fil
 import { ColorsDemoComponent } from './component-demos/color-palette-demo/color-palette-demo.component';
 import { ExampleHeaderComponent } from './components/example-header/example-header.component';
 import { NewsComponent } from './news/news.component';
-import { ExamplePageTitleComponent } from './components/example-page-title/example-page-title.component';
 import {
   ButtonModule,
   CardModule,
@@ -113,7 +107,6 @@ import {
   QuickListModule,
   ReadOnlyFormFieldModule,
   SidebarModule,
-  TableModule,
   ThrottleClickModule,
   ToolbarModule,
   StepperModule,
@@ -171,7 +164,6 @@ registerLocaleData(localeDe, 'de-DE');
     CardModule,
     MatProgressSpinnerModule,
     QuickListModule,
-    TableModule,
     DataTableComponent,
     DataTableTemplateColumnDefinition,
     DataTableTemplateCellDefinition,
@@ -192,15 +184,11 @@ registerLocaleData(localeDe, 'de-DE');
     FullPageLayoutsRoutingModule,
     SidebarModule,
     ExampleHeaderComponent,
-    ExamplePageTitleComponent,
     FullPageLayoutsRoutingModule,
     HighlightModule,
     ClipboardModule,
     ExampleViewerComponent,
     TextCodeComponent,
-    NavChildComponent,
-    NavEntryComponent,
-    MainNavigationComponent,
     HomeComponent,
     NewsComponent,
     IntroComponent,
@@ -222,9 +210,7 @@ registerLocaleData(localeDe, 'de-DE');
     QuickListDemoComponent,
     QuickListBasicComponent,
     QuickListExtendedComponent,
-    TableDemoComponent,
     DataTableDemoComponent,
-    TableComponent,
     DataTableCustomColumnsComponent,
     DataTableAsyncComponent,
     DataTableBasicComponent,

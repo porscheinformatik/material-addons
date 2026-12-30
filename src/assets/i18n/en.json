@@ -3,12 +3,14 @@
   "home": {
     "description": "Welcome to Material Addons, which describes Porsche Informatik specific Material components",
     "documentation": "Documentation",
-    "sourceLink": "View the source on GitHub"
+    "sourceLink": "View the source on GitHub",
+    "settings": "Settings",
+    "theme": "Theme",
+    "version": "Version"
   },
   "header": {
     "navigation": {
       "documentation": "Documentation",
-      "storybook": "Storybook",
       "news": "News"
     },
     "versionSwitcher": {
@@ -37,7 +39,6 @@
       "card": "Card",
       "carousel": "Carousel",
       "quick-list": "Quick List",
-      "table": "Table",
       "tile": "Tile",
       "data-table": "Data Table",
       "buttons": "Buttons",
@@ -55,7 +56,6 @@
     "card": "Card",
     "carousel": "Carousel",
     "quick-list": "Quick List",
-    "table": "Table",
     "tile": "Tile",
     "data-table": "Data Table",
     "stepper": "Stepper",
@@ -84,7 +84,7 @@
     }
   },
   "layouts": {
-    "title": "Layout",
+    "title": "Layouts",
     "demos": {
       "base-page-layout": "Base Layout",
       "flowbar-page-layout": "Flowbar Layout",

@@ -1,47 +1,12 @@
-import { Component } from '@angular/core';
-import { NavigationEntries } from 'src/navigation-entries';
-import { TranslateService } from '@ngx-translate/core';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { Title } from '@angular/platform-browser';
-import { MainNavigationComponent } from '../components/navigation/main-navigation.component';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { DemoTitleStrategy } from '../services/demo-title.strategy';
 
 @Component({
   selector: 'app-example-components-layout',
   templateUrl: './example-components-layout.component.html',
-  styleUrls: ['./example-components-layout.component.scss'],
-  imports: [MainNavigationComponent],
+  imports: [RouterOutlet],
 })
 export class ExampleComponentsLayoutComponent {
-  navEntries = NavigationEntries.NAVIGATION_ENTRIES;
-
-  constructor(
-    private translate: TranslateService,
-    private router: Router,
-    private titleService: Title,
-    private activatedRoute: ActivatedRoute,
-  ) {
-    this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        this.setPageTitle();
-      }
-    });
-  }
-
-  private setPageTitle(): void {
-    // TODO: find type
-    let route = this.activatedRoute;
-    while (route.firstChild) {
-      route = route.firstChild;
-    }
-    route.data.subscribe((value) => {
-      if (value.i18n) {
-        this.translate
-          .get(value.i18n)
-          .toPromise()
-          .then((title) => {
-            this.titleService.setTitle(title);
-          });
-      }
-    });
-  }
+  readonly pageTitle = inject(DemoTitleStrategy).title;
 }

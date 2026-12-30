@@ -1,6 +1,0 @@
-@use 'styles/layout-utils' as layout;
-
-a {
-  @include layout.flex-row();
-  color: var(--panel-color);
-}

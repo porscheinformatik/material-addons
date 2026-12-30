@@ -1,0 +1,111 @@
+<div class="landing-shell flex flex-col bg-white" (document:keydown.escape)="mobileMenuOpen.set(false)">
+  <example-header
+    class="flex-none"
+    [mobileMenuOpen]="mobileMenuOpen()"
+    (mobileMenuToggle)="mobileMenuOpen.set(!mobileMenuOpen())"
+  ></example-header>
+
+  <div class="landing-body flex min-h-0 flex-1 overflow-hidden">
+    <aside class="landing-sidebar overflow-x-hidden border-r border-[#dfe2e6] bg-[#f7f7f7]" [class.collapsed]="sidebarCollapsed()">
+      <div class="sidebar-header flex h-12 justify-end border-b border-[#dfe2e6]">
+        <button
+          type="button"
+          class="sidebar-toggle grid h-[47px] w-12 cursor-pointer place-items-center border-none bg-transparent p-0"
+          (click)="sidebarCollapsed.set(!sidebarCollapsed())"
+        >
+          <mat-icon class="!text-[#0072a3]">{{
+            sidebarCollapsed() ? 'keyboard_double_arrow_right' : 'keyboard_double_arrow_left'
+          }}</mat-icon>
+        </button>
+      </div>
+
+      <nav class="sidebar-links w-[279px] overflow-y-auto" [attr.inert]="sidebarCollapsed() ? '' : null">
+        <a class="sidebar-item" routerLink="/documentation/intro" routerLinkActive="active">
+          <mat-icon fontSet="material-icons-outlined" class="shrink-0 !text-[#7a8084]">import_contacts</mat-icon>
+          <span>{{ 'intro.title' | translate }}</span>
+        </a>
+        @for (entry of navigationGroups; track entry.name) {
+          <button type="button" class="sidebar-item" (click)="toggleGroup(entry.name)">
+            @if (entry.name === 'layout') {
+              <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">grid_layout_side</mat-icon>
+            } @else {
+              <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">code_blocks</mat-icon>
+            }
+            <span>{{ entry.i18n | translate }}</span>
+            <mat-icon class="shrink-0 !text-[#1b1e1f]">{{ isGroupOpen(entry.name) ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+          @if (isGroupOpen(entry.name)) {
+            <div class="submenu">
+              @for (child of entry.children; track child.name) {
+                @if (child.name !== 'colors' && child.route) {
+                  <a [routerLink]="child.route" routerLinkActive="active">{{ child.i18n | translate }}</a>
+                }
+              }
+            </div>
+          }
+        }
+        <a class="sidebar-item" routerLink="/documentation/colors" routerLinkActive="active">
+          <mat-icon class="shrink-0 !text-[#7a8084]">color_lens</mat-icon>
+          <span>{{ 'layouts.demos.colors' | translate }}</span>
+        </a>
+        <a class="sidebar-item" routerLink="/documentation/throttle-click" routerLinkActive="active">
+          <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">instant_mix</mat-icon>
+          <span>{{ 'directives.title' | translate }}</span>
+        </a>
+        <button type="button" class="sidebar-item" (click)="toggleGroup('settings')">
+          <mat-icon fontSet="material-icons-outlined" class="shrink-0 !text-[#7a8084]">settings</mat-icon>
+          <span>{{ 'home.settings' | translate }}</span>
+          <mat-icon class="shrink-0 !text-[#1b1e1f]">{{ isGroupOpen('settings') ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+        @if (isGroupOpen('settings')) {
+          <div class="settings-options flex w-[206px] flex-col gap-4 px-6">
+            <div class="settings-group flex flex-col gap-2">
+              <span>{{ 'home.version' | translate }}:</span>
+              <div class="settings-chips flex gap-2">
+                @for (version of versionService.versions(); track version.id) {
+                  <button
+                    type="button"
+                    [class.selected]="versionService.isCurrentVersion(version)"
+                    (click)="versionService.navigateTo(version)"
+                  >
+                    {{ version.label.replace('Material Design ', 'Material ') }}
+                  </button>
+                } @empty {
+                  <span>{{ 'header.versionSwitcher.empty' | translate }}</span>
+                }
+              </div>
+            </div>
+            <div class="settings-group flex flex-col gap-2">
+              <span>{{ 'home.theme' | translate }}:</span>
+              <div class="settings-chips flex gap-2">
+                @for (theme of themes; track theme) {
+                  <button type="button" [class.selected]="themeService.activeTheme() === theme" (click)="themeService.switchTheme(theme)">
+                    {{ theme === 'carcat' ? 'CarCat' : 'PBV' }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </nav>
+    </aside>
+
+    <main #pageContent class="page-content min-w-0 flex-1 overflow-auto">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  @if (mobileMenuOpen()) {
+    <button
+      class="menu-backdrop fixed inset-x-0 top-14 bottom-0 z-[2] block w-full border-none bg-[#ffffff80] lg:hidden"
+      type="button"
+      (click)="mobileMenuOpen.set(false)"
+    ></button>
+    <nav
+      class="mobile-navigation fixed top-14 bottom-0 left-0 z-[3] flex w-[280px] flex-col bg-white px-2 shadow-[0_4px_2px_#00000040] lg:hidden"
+    >
+      <a routerLink="/documentation" (click)="mobileMenuOpen.set(false)">{{ 'header.navigation.documentation' | translate }}</a>
+      <a routerLink="/news" (click)="mobileMenuOpen.set(false)">{{ 'header.navigation.news' | translate }}</a>
+    </nav>
+  }
+</div>
