@@ -12,7 +12,7 @@ const config: StorybookConfig = {
       {
         oneOf: [
           {
-            test: /\.ts$/,
+            test: /\.(ts|scss)$/,
             include: [
               resolve(process.cwd(), 'src/stories/numeric-field-examples'),
               resolve(process.cwd(), 'src/stories/stepper-examples'),

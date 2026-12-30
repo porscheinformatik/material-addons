@@ -40,6 +40,13 @@ describe('BaseQuickListComponent', () => {
     expect(defaults.componentInstance.formArray()).toBeUndefined();
   });
 
+  it('adds items until minItems during initialization', () => {
+    fixture.componentRef.setInput('minItems', 2);
+    component.ngOnInit();
+    expect(items).toHaveLength(2);
+    expect(items.every((item) => item.id)).toBe(true);
+  });
+
   it('ignores an unknown item even when its ID matches', () => {
     items.push({ id: 'one' });
     const removed = jest.fn();
@@ -97,6 +104,25 @@ describe('BaseQuickListComponent', () => {
     expect(formArray.length).toBe(0);
     expect(added).toHaveBeenCalledTimes(1);
     expect(added).toHaveBeenCalledWith(null);
+  });
+
+  it('blocks reactive mutations at maxItems and minItems', () => {
+    const first = new FormControl();
+    const second = new FormControl();
+    formArray.push(first, second);
+    fixture.componentRef.setInput('maxItems', 2);
+    fixture.componentRef.setInput('minItems', 2);
+    const added = jest.fn();
+    const removed = jest.fn();
+    component.added.subscribe(added);
+    component.removed.subscribe(removed);
+
+    component.addReactiveItem();
+    component.removeReactiveItem(first);
+
+    expect(formArray.controls).toEqual([first, second]);
+    expect(added).not.toHaveBeenCalled();
+    expect(removed).not.toHaveBeenCalled();
   });
 
   it('blocks reactive actions when permissions are disabled', () => {

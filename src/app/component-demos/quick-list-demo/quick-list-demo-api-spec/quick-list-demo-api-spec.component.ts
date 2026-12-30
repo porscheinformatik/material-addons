@@ -27,7 +27,7 @@ export class QuickListDemoApiSpecComponent {
       type: 'any',
       defaultValue: '{}',
       appliesTo: 'Array variants',
-      description: 'Shallow-cloned when adding an item. The new object receives a generated string id; nested values remain shared.',
+      description: 'Used as the template for new items. Each new object receives a generated string id.',
     },
     {
       name: 'formArray',

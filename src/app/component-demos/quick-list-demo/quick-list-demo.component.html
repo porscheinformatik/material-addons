@@ -6,7 +6,7 @@
 </ul>
 <h2>Behavior</h2>
 <ul>
-  <li>Array variants render and mutate the supplied array. New items are shallow copies of blankItem with a generated string ID.</li>
+  <li>Array variants render and mutate the supplied array. New items are created from blankItem with a generated string ID.</li>
   <li>Reactive variants render a supplied FormArray. Handle the added event to create and insert the next control.</li>
   <li>
     minItems and maxItems limit available actions. Array minimum-row initialization happens once; reactive controls remain consumer-owned.
