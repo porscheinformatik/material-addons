@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, viewChild } from '@angular/core';
+import { PageSectionComponent } from '../../../components/page-section/page-section.component';
 
 @Component({
   selector: 'app-mad-buttons-demo-color-spec',
-  imports: [],
+  imports: [PageSectionComponent],
   templateUrl: './mad-buttons-demo-color-spec.component.html',
-  styleUrl: './mad-buttons-demo-color-spec.component.scss',
 })
-export class MadButtonsDemoColorSpecComponent {}
+export class MadButtonsDemoColorSpecComponent {
+  readonly variantColors = viewChild.required<ElementRef<HTMLElement>>('variantColors');
+  readonly cssProperties = viewChild.required<ElementRef<HTMLElement>>('cssProperties');
+}

@@ -1,38 +1,67 @@
-<p>
-  Use buttons to trigger actions with consistent Material Addons styling. The wrapper components keep the existing <code>mad-*</code>
-  selectors, while the internals use Angular Material 21 button appearances.
-</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.buttons' | translate }}</h1>
 
-<h2>Use When</h2>
-<ul>
-  <li>Creating a primary page action such as save or continue</li>
-  <li>Providing secondary actions such as cancel, close, or back</li>
-  <li>Showing destructive actions that need a danger treatment</li>
-  <li>Rendering tertiary text actions or icon-only actions</li>
-  <li>Grouping related actions into a compact action bar</li>
-</ul>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.buttonComponents().nativeElement)">Button Components</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.directive().nativeElement)">madButton Directive</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.buttonGroup().nativeElement)">Button Group</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(colors.variantColors().nativeElement)">Variant Colors</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(colors.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-button--playground"></app-storybook-link>
+  </app-content-navigation>
 
-<h2>Behavior</h2>
-<ul>
-  <li>Wrapper components render native buttons with Angular Material 21 appearances such as <code>matButton="filled"</code>.</li>
-  <li><code>mad-outline-button</code> supports primary, accent, and warn color variants.</li>
-  <li><code>madButton</code> applies Material Addons outline, color, and uppercase styling to Angular Material buttons.</li>
-  <li>Disabled buttons use the native disabled state and keep their branded color identity through disabled theme tokens.</li>
-</ul>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <div>
+          <p class="m-0">Use button wrappers or the <code>madButton</code> directive to trigger actions with Material Addons styling.</p>
+          <ul class="m-0 list-disc pl-6">
+            <li>Create primary actions such as save or continue</li>
+            <li>Provide secondary actions such as cancel, close, or back</li>
+            <li>Show destructive actions with a danger treatment</li>
+            <li>Render tertiary text actions or icon-only actions</li>
+            <li>Group related actions into a compact action bar</li>
+          </ul>
+        </div>
+      </app-page-section>
+    </div>
 
-<p>
-  Import the <code>ButtonModule</code> in your app.module.ts and use the existing selectors such as
-  <code>&lt;mad-primary-button&gt;</code> or the <code>madButton</code> directive on Angular Material buttons.
-</p>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Wrapper components render native buttons with Angular Material appearances</li>
+          <li><code>mad-outline-button</code> supports primary, accent, and warn color variants</li>
+          <li><code>madButton</code> applies Material Addons outline, color, and uppercase styling to Angular Material buttons</li>
+          <li>Disabled buttons use the native disabled state and retain their branded color identity through theme tokens</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<p>Common button variants</p>
-<example-viewer [example]="madButtonsComponent"></example-viewer>
+    <div #demo>
+      <app-page-section title="Buttons">
+        <div class="flex flex-col gap-4">
+          <h3 class="!m-0 !text-base !leading-6 !font-medium">Common button variants</h3>
+          <example-viewer [example]="madButtonsComponent" [documentationLayout]="true"></example-viewer>
+        </div>
+        <div class="flex flex-col gap-4">
+          <h3 class="!m-0 !text-base !leading-6 !font-medium">Grouped Angular Material buttons</h3>
+          <example-viewer [example]="madButtonGroupComponent" [documentationLayout]="true"></example-viewer>
+        </div>
+      </app-page-section>
+    </div>
 
-<p>Grouped Angular Material buttons</p>
-<example-viewer [example]="madButtonGroupComponent"></example-viewer>
-
-<h2>API Specification</h2>
-<app-mad-buttons-demo-api-spec></app-mad-buttons-demo-api-spec>
-
-<h2>Color Specification</h2>
-<app-mad-buttons-demo-color-spec></app-mad-buttons-demo-color-spec>
+    <app-mad-buttons-demo-api-spec #api></app-mad-buttons-demo-api-spec>
+    <app-mad-buttons-demo-color-spec #colors></app-mad-buttons-demo-color-spec>
+  </div>
+</div>

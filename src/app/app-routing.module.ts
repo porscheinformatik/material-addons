@@ -129,6 +129,7 @@ const routes: Routes = [
             component: MadButtonsDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.buttons'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'data-table',
