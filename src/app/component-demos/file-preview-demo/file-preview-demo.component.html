@@ -1,79 +1,108 @@
-<p>
-  The File Preview Component allows you to display uploaded files as thumbnails with optional overlay preview, download, and delete actions.
-</p>
-<br />
-<h2>Supported File Types</h2>
-<ul>
-  <li>
-    <strong>Images</strong> — JPG, JPEG, PNG, GIF, WEBP, BMP, SVG, ICO (thumbnail generated, full overlay preview) —
-    <em>No additional dependencies required</em>
-  </li>
-  <li>
-    <strong>PDF</strong> — inline overlay preview (native browser rendering). Rasterised thumbnails require
-    <code>pdfjs-dist</code> (optional)
-  </li>
-  <li><strong>DOCX</strong> — thumbnail and inline overlay preview. Requires <code>docx-preview</code> (optional peer dependency)</li>
-  <li><strong>Other types</strong> — displayed with a generic file icon; no preview available</li>
-</ul>
-<br />
-<h2>Optional Dependencies</h2>
-<p>Some preview features require optional peer dependencies. Install only what you need:</p>
-<ul>
-  <li><code>npm install pdfjs-dist</code> — for rasterised PDF thumbnails (not required for inline PDF preview)</li>
-  <li><code>npm install docx-preview</code> — for DOCX preview and thumbnails</li>
-</ul>
-<p>
-  <em
-    >If an optional dependency is not installed, the component gracefully falls back to showing a file icon or error message instead of
-    crashing.</em
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.file-preview' | translate }}</h1>
+
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(supportedTypes)">Supported File Types</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(setup)">Setup</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-file-preview--with-upload"></app-storybook-link>
+  </app-content-navigation>
+
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
   >
-</p>
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <p class="m-0">
+          Display files as thumbnails with optional overlay preview, download, delete, and custom actions. Pass your files through
+          <code>[items]</code> and customise the gallery with <code>[config]</code> and <code>[labels]</code>.
+        </p>
+        <p class="m-0">
+          Listen to <code>(deleteClicked)</code> and remove the item from your own array. The component emits the event but does not delete
+          files itself.
+        </p>
+      </app-page-section>
+    </div>
 
-<h2>PDF Thumbnail Setup (pdfjs-dist)</h2>
-<p>
-  To generate PDF thumbnails, you must configure the PDF worker file. After installing <code>pdfjs-dist</code>, add the following to your
-  <code>angular.json</code> file:
-</p>
-<p>
-  <strong>In the <code>build.options.assets</code> array, add:</strong>
-</p>
-<app-code-snippet [code]="pdfWorkerConfig"></app-code-snippet>
-<p><strong>Field Explanation:</strong></p>
-<ul>
-  <li><code>glob</code> — The file pattern to match (the PDF.js worker file)</li>
-  <li><code>input</code> — Source path in node_modules where the worker file is located</li>
-  <li><code>output</code> — Destination folder in your public assets where it will be copied during build</li>
-</ul>
-<p><strong>Result:</strong> The worker will be available at <code>/assets/pdf.worker.min.mjs</code> after build.</p>
-<p>
-  <strong>(Optional) Override Worker Location:</strong> If you serve the worker from a different path, provide a custom URL via the
-  <code>PDF_WORKER_SRC</code> token in your app providers.
-</p>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Accepts URLs, data URIs, structured Base64, Blobs, Files, and ArrayBuffers</li>
+          <li>Opens a responsive overlay for image, PDF, and DOCX previews</li>
+          <li>Falls back to file-type icons or a no-preview message for unsupported formats or unavailable renderers</li>
+          <li>Provides configurable preview, download, delete, and custom action buttons</li>
+          <li>Updates the gallery when the items input changes; replace the array when adding or removing files</li>
+          <li>Generates PDF thumbnails and defers DOCX thumbnail rendering until the tile enters the viewport</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<br />
-<h2>Behavior</h2>
-<ul>
-  <li>Renders image thumbnails automatically from a URL, Blob, File, ArrayBuffer, or Base64 input</li>
-  <li>
-    Opens a responsive overlay dialog for images, PDFs, and DOCX documents when the thumbnail is clicked (inline rendering in supported
-    formats)
-  </li>
-  <li>Falls back to a file-type icon when a preview is unavailable (unsupported format or missing optional dependency)</li>
-  <li>Action bar below each thumbnail shows configurable preview, download, and delete buttons</li>
-  <li>Supports live updates through Angular's change detection when the <code>items</code> input is updated</li>
-  <li>Gracefully handles missing optional dependencies with error messages in the preview overlay</li>
-</ul>
+    <div #supportedTypes>
+      <app-page-section title="Supported File Types">
+        <ul class="m-0 list-disc pl-6">
+          <li>
+            <strong>Images</strong>: JPG, JPEG, PNG, GIF, WEBP, BMP, SVG, and ICO. Thumbnail and overlay preview require no additional
+            dependencies.
+          </li>
+          <li>
+            <strong>PDF</strong>: inline overlay preview uses native browser rendering. Rasterised first-page thumbnails require
+            <code>pdfjs-dist</code>.
+          </li>
+          <li>
+            <strong>DOCX</strong>: thumbnail and inline overlay preview require <code>docx-preview</code>. OOXML variants DOCM, DOTX, and
+            DOTM are also detected as Word documents.
+          </li>
+          <li><strong>Spreadsheets</strong>: XLSX, XLS, XLSM, XLSB, ODS, and CSV display a spreadsheet icon; no inline preview.</li>
+          <li><strong>Other types</strong>: a generic file icon and no-preview message, with download available when enabled.</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<br />
-<p>
-  Import the
-  <app-text-code>FilePreviewComponent</app-text-code>
-  in your component and use it via
-  <app-text-code>&lt;mad-file-preview&gt;</app-text-code>
-  .
-</p>
+    <div #setup>
+      <app-page-section title="Setup">
+        <h3 class="!m-0 !text-lg !font-medium">Optional Dependencies</h3>
+        <p class="m-0">Install only the optional peer dependencies needed for your preview features:</p>
+        <app-copyable-code code="npm install pdfjs-dist" copyTitle="Copy PDF dependency command"></app-copyable-code>
+        <p class="m-0">Required for rasterised PDF thumbnails, but not for inline PDF preview.</p>
+        <app-copyable-code code="npm install docx-preview" copyTitle="Copy DOCX dependency command"></app-copyable-code>
+        <p class="m-0">Required for DOCX thumbnails and overlay rendering. Missing renderers fall back to an icon or error message.</p>
+        <h3 class="!m-0 !text-lg !font-medium">PDF Thumbnail Setup</h3>
+        <p class="m-0">
+          After installing <code>pdfjs-dist</code>, add this entry to <code>build.options.assets</code> in <code>angular.json</code>:
+        </p>
+        <app-copyable-code
+          class="[&_code]:py-3 [&_code]:whitespace-pre"
+          [code]="pdfWorkerConfig"
+          copyTitle="Copy PDF worker asset configuration"
+        ></app-copyable-code>
+        <ul class="m-0 list-disc pl-6">
+          <li><code>glob</code>: the PDF.js worker filename to copy</li>
+          <li><code>input</code>: the worker's source directory in node_modules</li>
+          <li><code>output</code>: the public assets directory used by the build</li>
+        </ul>
+        <p class="m-0">
+          The worker is available at <code>/assets/pdf.worker.min.mjs</code> after build. If you serve it elsewhere, import
+          <code>PDF_WORKER_SRC</code> from <code>&#64;porscheinformatik/material-addons</code> and provide your URL in the app providers.
+        </p>
+      </app-page-section>
+    </div>
 
-<example-viewer [example]="filePreviewBasicExample"></example-viewer>
+    <div #demo>
+      <app-page-section title="File Preview">
+        <example-viewer [example]="filePreviewBasicExample" [documentationLayout]="true"></example-viewer>
+      </app-page-section>
+    </div>
 
-<h2>API Specification</h2>
-<app-file-preview-demo-api-spec></app-file-preview-demo-api-spec>
+    <app-file-preview-demo-api-spec #api></app-file-preview-demo-api-spec>
+  </div>
+</div>

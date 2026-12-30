@@ -157,6 +157,7 @@ const routes: Routes = [
             component: FilePreviewDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.file-preview'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'throttle-click',
