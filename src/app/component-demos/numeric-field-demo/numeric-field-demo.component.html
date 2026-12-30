@@ -1,38 +1,75 @@
-<p>
-  Use to enter and display numeric values with locale-selected dot/comma separators, decimal-place limits, optional rounding, and optional
-  units.
-</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.numeric-field' | translate }}</h1>
 
-<h2>Use When</h2>
-<ul>
-  <li>Users need to enter amounts, percentages, dimensions, mileage, power, weight, or other numeric values</li>
-  <li>The input should reject non-numeric characters while preserving normal form behavior</li>
-  <li>The displayed value should use grouping separators and a fixed decimal precision</li>
-  <li>A unit should be displayed with the value without changing the bound numeric value</li>
-</ul>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.forms().nativeElement)">Forms Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.numericText().nativeElement)">Numeric Text</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.locale().nativeElement)">Locale Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-numeric-field--playground"></app-storybook-link>
+  </app-content-navigation>
 
-<h2>Behavior</h2>
-<ul>
-  <li>Supports <code>ngModel</code>, <code>formControl</code>, and <code>formControlName</code> through Angular forms</li>
-  <li>Invalid characters are prevented during keyboard input; pasted text is parsed up to the first invalid character</li>
-  <li>
-    Programmatic values are truncated by default and rounded when <code>roundDisplayValue</code> is enabled; typed and pasted input is
-    limited to the configured decimal places
-  </li>
-  <li>Missing decimal places are filled on final formatting when <code>autofillDecimals</code> is enabled</li>
-  <li>
-    The Angular <code>LOCALE_ID</code> selects dot/comma separators. Grouping uses the opposite character in groups of three digits;
-    locale-specific spaces and other grouping patterns are not supported.
-  </li>
-</ul>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <p class="m-0">
+          Enter and display numeric values with locale-selected dot/comma separators, decimal-place limits, optional rounding, and units.
+          Apply <code>madNumericField</code> to a text input, with or without <code>matInput</code>.
+        </p>
+        <p class="m-0">
+          Import <code>NumericFieldDirective</code> in your component's imports, or use <code>NumericFieldModule</code> in a module-based
+          application.
+        </p>
+        <ul class="m-0 list-disc pl-6">
+          <li>Use for amounts, percentages, dimensions, mileage, power, weight, and other numeric values</li>
+          <li>Restrict numeric input while preserving normal Angular forms behaviour</li>
+          <li>Configure grouping, decimal precision, and optional decimal padding</li>
+          <li>Display a unit without adding it to the bound numeric value</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<p>Apply the directive to a text input, with or without <code>matInput</code>.</p>
-<p>
-  Import the <app-text-code>NumericFieldModule</app-text-code> and use it via the directive <app-text-code>madNumericField</app-text-code>.
-</p>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Supports <code>ngModel</code>, <code>formControl</code>, and <code>formControlName</code> through Angular forms</li>
+          <li>Also supports <code>[(numericValue)]</code> without Angular forms</li>
+          <li>Prevents invalid keyboard characters and parses pasted text up to the first invalid character</li>
+          <li>
+            Truncates programmatic values for display by default, or rounds them when <code>roundDisplayValue</code> is enabled. Typed and
+            pasted input is limited to the configured decimal places.
+          </li>
+          <li>Fills missing decimal places during final formatting when <code>autofillDecimals</code> is enabled</li>
+          <li>
+            Uses Angular's <code>LOCALE_ID</code> to select dot/comma separators. Grouping uses the opposite character in groups of three;
+            locale-specific spaces and other grouping patterns are not supported.
+          </li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<p>Basic usage with optional values</p>
-<example-viewer [example]="numericFieldWrapperComponent"></example-viewer>
+    <div #demo>
+      <app-page-section title="Numeric Field">
+        <p class="m-0">
+          Explore precision, rounding, units, validation, disabled fields, and read-only presentation. The example uses
+          <code>updateOn: 'blur'</code>, so form values and validation update when you leave a field.
+        </p>
+        <example-viewer [example]="numericFieldWrapperComponent" [documentationLayout]="true"></example-viewer>
+      </app-page-section>
+    </div>
 
-<h2>API Specification</h2>
-<app-numeric-field-demo-api-spec></app-numeric-field-demo-api-spec>
+    <app-numeric-field-demo-api-spec #api></app-numeric-field-demo-api-spec>
+  </div>
+</div>

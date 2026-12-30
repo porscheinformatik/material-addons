@@ -72,6 +72,7 @@ const routes: Routes = [
             component: NumericFieldDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.numeric-field'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'toolbar',
