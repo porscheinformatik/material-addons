@@ -109,7 +109,8 @@ describe('BaseQuickListComponent', () => {
   it('blocks reactive mutations at maxItems and minItems', () => {
     const first = new FormControl();
     const second = new FormControl();
-    formArray.push(first, second);
+    formArray.push(first);
+    formArray.push(second);
     fixture.componentRef.setInput('maxItems', 2);
     fixture.componentRef.setInput('minItems', 2);
     const added = jest.fn();
