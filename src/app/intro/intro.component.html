@@ -1,58 +1,154 @@
-<p>
-  Project Material-Addons is an addon to <a href="https://material.angular.io/" target="_blank">Angular Material</a>
-  which is based on the
-  <a href="https://material.io/" target="_blank">Material Design system</a>.
-</p>
-<p>It contains additional components and patterns which are not in scope of Angular Material and also provides customized themes.</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,832px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'intro.title' | translate }}</h1>
 
-<div style="background-color: #e8f5f9; padding: 16px; border-radius: 8px; margin: 16px 0">
-  <h3 style="margin-top: 0">🎉 Material Design 3 (M3) Support</h3>
-  <p style="margin-bottom: 8px"><strong>Version 22.0.0+</strong> fully supports Material Design 3:</p>
-  <ul style="margin: 0">
-    <li>Modern M3 color system and design tokens</li>
-    <li>Improved accessibility and contrast</li>
-    <li>All existing CSS variables preserved</li>
-    <li>No breaking API changes</li>
-  </ul>
-  <p style="margin: 8px 0 0 0">
-    <a href="https://github.com/porscheinformatik/material-addons/blob/master/MIGRATION_M2_TO_M3.md" target="_blank">
-      View Migration Guide →
-    </a>
-  </p>
+  <nav class="mt-6 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
+    <h2 class="!m-0 !text-xl !leading-6 !font-normal">Content</h2>
+    <ul class="mt-2 list-disc pl-5 text-sm text-[#0072a3]">
+      <li><button class="cursor-pointer py-2 text-left" type="button" (click)="scrollToSection(usage)">Usage</button></li>
+      <li>
+        <button class="cursor-pointer py-2 text-left lg:whitespace-nowrap" type="button" (click)="scrollToSection(m3Support)">
+          Material Design 3 (M3) Support
+        </button>
+      </li>
+      <li>
+        <button class="cursor-pointer py-2 text-left lg:whitespace-nowrap" type="button" (click)="scrollToSection(howToUse)">
+          How to Use Material-Addons
+        </button>
+      </li>
+      <li>
+        <button class="cursor-pointer py-2 text-left" type="button" (click)="scrollToSection(internationalization)">
+          Internationalization
+        </button>
+      </li>
+      <li>
+        <button class="cursor-pointer py-2 text-left" type="button" (click)="scrollToSection(contributing)">
+          Contributing to Material-Addons
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="section-content mt-10 flex min-w-0 max-w-[832px] flex-col gap-10 lg:col-start-1">
+    <div #usage>
+      <app-page-section title="Usage">
+        <div>
+          <p>
+            Project Material-Addons is an addon to
+            <a href="https://material.angular.io/" target="_blank" rel="noopener noreferrer">Angular Material</a> which is based on the
+            <a href="https://material.io/" target="_blank" rel="noopener noreferrer">Material Design system</a>.
+          </p>
+          <p>
+            It contains additional components and patterns which are not in scope of Angular Material and also provides customized themes.
+          </p>
+        </div>
+      </app-page-section>
+    </div>
+
+    <div #m3Support>
+      <app-page-section title="Material Design 3 (M3) Support">
+        <div>
+          <p>Version 22.0.0+ fully supports Material Design 3:</p>
+          <ul>
+            <li>Modern M3 color system and design tokens</li>
+            <li>Improved accessibility and contrast</li>
+            <li>All existing CSS variables preserved</li>
+            <li>No breaking API changes</li>
+          </ul>
+        </div>
+        <a
+          mat-button
+          class="migration-link self-start !text-[#0072a3]"
+          href="https://github.com/porscheinformatik/material-addons/blob/master/MIGRATION_M2_TO_M3.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View migration guide
+          <mat-icon iconPositionEnd class="!ml-2 !mr-0 !size-5 !text-[20px] !leading-5">open_in_new</mat-icon>
+        </a>
+      </app-page-section>
+    </div>
+
+    <div #howToUse>
+      <app-page-section title="How to Use Material-Addons">
+        <div class="flex flex-col gap-8">
+          <div class="flex flex-col gap-4">
+            <h3 class="!m-0 !text-base !leading-6 !font-bold">Step 0: Install Material</h3>
+            <div>
+              <p>
+                Material-Addons requires an already set-up Angular Material project. To do a fresh start please follow
+                <a href="https://material.angular.io/guide/getting-started" target="_blank" rel="noopener noreferrer">
+                  the official Angular Material guide
+                </a>
+                &ngsp;before you continue, but exclude step 4 ("include a theme").
+              </p>
+              <p>Requirements: Angular 21+ and Angular Material 21+ for Material-Addons v22.x</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4">
+            <h3 class="!m-0 !text-base !leading-6 !font-bold">Step 1: Install Material-Addons package</h3>
+            <p><code>npm install &#64;porscheinformatik/material-addons&#64;22.0.0 --save</code></p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <h3 class="!m-0 !text-base !leading-6 !font-bold">Step 2: Add a theme stylesheet at the top of your project's styles.scss</h3>
+            <p><code>&#64;use 'node_modules/&#64;porscheinformatik/material-addons/themes/poa.scss';</code></p>
+            <p>
+              Available themes: poa.scss (cyan), pbv.scss (dark blue), carcat.scss (light blue)<br />
+              All themes support Material Design 3 from v22.0.0+
+            </p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <h3 class="!m-0 !text-base !leading-6 !font-bold">Step 3: Add Material-Addons component to Angular application</h3>
+            <p>
+              To use a component, you need to import the Module of the component in your app.module.ts or in any other module, which needs
+              the component.
+            </p>
+          </div>
+        </div>
+      </app-page-section>
+    </div>
+
+    <div #internationalization>
+      <app-page-section title="Internationalization">
+        <div>
+          <p>
+            Internationalization issues should be solved consistently throughout all applications - there is no necessity to start creative
+            achievements in this area.
+          </p>
+          <p>Basically, these items are affected by language and locale settings:</p>
+          <ul>
+            <li>Date &amp; Time</li>
+            <li>Number</li>
+            <li>Currency</li>
+          </ul>
+          <p>
+            Please find in the Clarity addons library the definitions and some samples:
+            <a
+              href="https://porscheinformatik.github.io/clarity-addons/documentation/latest/internationalization"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Clarity addons internationalization</a
+            >
+          </p>
+        </div>
+      </app-page-section>
+    </div>
+
+    <div #contributing>
+      <app-page-section title="Contributing to Material-Addons">
+        <div>
+          <p>The Material-Addons team welcomes contributions from the community</p>
+          <p>
+            Internal Porsche Informatik Guidelines can be found here:
+            <a
+              href="https://confluence.porscheinformatik.com/confluence/display/PSACNG/Contribution+to+Clarity-Addons"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Porsche Informatik Guidelines</a
+            >
+          </p>
+          <p>&#169; {{ currentYear }} by <a href="https://www.porscheinformatik.at/">Porsche Informatik GmbH</a></p>
+        </div>
+      </app-page-section>
+    </div>
+  </div>
 </div>
-
-<h2>How to Use Material-Addons</h2>
-<h3>Step 0: Install Material</h3>
-<p class="sub-point">
-  Material-Addons requires an already set-up Angular Material project. To do a fresh start please follow
-  <a href="https://material.angular.io/guide/getting-started" target="_blank"> the official Angular Material guide</a>
-  before you continue, but exclude step 4 ("include a theme").
-</p>
-<p class="sub-point"><strong>Requirements:</strong> Angular 21+ and Angular Material 21+ for Material-Addons v22.x</p>
-<h3>Step 1: Install Material-Addons package</h3>
-<p>
-  <app-text-code>npm install &#64;porscheinformatik/material-addons&#64;22.0.0 --save</app-text-code>
-</p>
-<h3>Step 2: Add a theme stylesheet at the top of your project's styles.scss</h3>
-<p>
-  <app-text-code>&#64;use 'node_modules/&#64;porscheinformatik/material-addons/themes/poa.scss';</app-text-code>
-</p>
-<p class="sub-point">
-  <strong>Available themes:</strong> poa.scss (cyan), pbv.scss (dark blue), carcat.scss (light blue)<br />
-  All themes support Material Design 3 from v22.0.0+
-</p>
-<h3>Step 3: Add Material-Addons component to Angular application</h3>
-<p class="sub-point">
-  To use a component, you need to import the Module of the component in your app.module.ts or in any other module, which needs the
-  component.
-</p>
-<br /><br />
-<h2>Contributing to Material-Addons</h2>
-<p>The Material-Addons team welcomes contributions from the community</p>
-<p>
-  Internal Porsche Informatik Guidelines can be found here:
-  <a href="https://confluence.porscheinformatik.com/confluence/display/PSACNG/Contribution+to+Clarity-Addons" target="_blank">
-    Porsche Informatik Guidelines
-  </a>
-</p>
-<p>&#169; {{ currentYear() }} by <a href="https://www.porscheinformatik.at/">Porsche Informatik GmbH</a></p>

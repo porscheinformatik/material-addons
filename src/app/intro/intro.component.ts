@@ -1,29 +1,23 @@
-import { Component } from '@angular/core';
-import { TextCodeComponent } from '../components/text-code/text-code.component';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { Component, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
+import { PageSectionComponent } from '../components/page-section/page-section.component';
 
 @Component({
   selector: 'app-intro',
   templateUrl: './intro.component.html',
   styleUrls: ['./intro.component.scss'],
-  imports: [TextCodeComponent],
+  imports: [MatButtonModule, MatIconModule, PageSectionComponent, TranslatePipe],
 })
 export class IntroComponent {
-  test =
-    'import { NgModule } from "@angular/core";\n' +
-    "import { ClrAddonsModule } from '@porscheinformatik/clr-addons';\n" +
-    'import { AppComponent } from "./app.component";\n' +
-    '\n' +
-    '@NgModule({\n' +
-    '    imports: [\n' +
-    '        ClrAddonsModule,\n' +
-    '        ...\n' +
-    '     ],\n' +
-    '     declarations: [ AppComponent ],\n' +
-    '     bootstrap: [ AppComponent ]\n' +
-    '})\n' +
-    'export class AppModule { }';
+  readonly currentYear = new Date().getFullYear();
+  private readonly breakpointObserver = inject(BreakpointObserver);
 
-  public currentYear(): number {
-    return new Date().getFullYear();
+  scrollToSection(section: HTMLElement): void {
+    section.scrollIntoView({
+      behavior: this.breakpointObserver.isMatched('(prefers-reduced-motion: reduce)') ? 'instant' : 'smooth',
+    });
   }
 }

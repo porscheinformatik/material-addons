@@ -1,3 +1,27 @@
-.sub-point {
-  margin-left: 3rem;
+:host {
+  display: block;
+  color: var(--mat-sys-on-surface, #181c1f);
+  font-family: Roboto, sans-serif;
+}
+
+.section-content {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  overflow-wrap: anywhere;
+
+  p,
+  ul {
+    margin: 0;
+  }
+
+  ul {
+    padding-left: 24px;
+    list-style: disc;
+  }
+
+  a:not(.migration-link) {
+    color: inherit;
+    text-decoration: underline;
+  }
 }

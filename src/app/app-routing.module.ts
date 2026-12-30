@@ -53,6 +53,7 @@ const routes: Routes = [
             component: IntroComponent,
             pathMatch: 'full',
             title: translatedTitle('intro.title'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'internationalization',

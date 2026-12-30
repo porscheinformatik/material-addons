@@ -1,4 +1,6 @@
 <div class="p-6">
-  <h1>{{ pageTitle() }}</h1>
-  <router-outlet></router-outlet>
+  @if (showPageTitle()) {
+    <h1>{{ pageTitle() }}</h1>
+  }
+  <router-outlet (activate)="onActivate()"></router-outlet>
 </div>
