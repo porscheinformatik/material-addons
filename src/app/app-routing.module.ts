@@ -168,6 +168,7 @@ const routes: Routes = [
             component: ThrottleClickDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('directives.demos.throttle-click'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'base-page-layout',

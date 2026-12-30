@@ -20,7 +20,7 @@ export class DemoShellComponent {
   protected readonly themeService = inject(ThemeService);
   protected readonly versionService = inject(VersionService);
   protected readonly navigationGroups = NavigationEntries.NAVIGATION_ENTRIES.filter(
-    (entry) => entry.name === 'layout' || entry.name === 'components',
+    (entry) => entry.name === 'layout' || entry.name === 'components' || entry.name === 'directives',
   );
   protected readonly themes = this.themeService.availableThemes.filter((theme) => theme !== 'poa');
   protected readonly sidebarCollapsed = signal(inject(BreakpointObserver).isMatched('(max-width: 1023px)'));

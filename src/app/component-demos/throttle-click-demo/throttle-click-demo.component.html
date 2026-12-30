@@ -1,25 +1,65 @@
-<p>Limit how often a button can trigger an action.</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'directives.demos.throttle-click' | translate }}</h1>
 
-<h2>Use When</h2>
-<ul>
-  <li>Preventing accidental double-clicks on actions such as Save.</li>
-  <li>Allowing a repeat action only after a fixed interval.</li>
-</ul>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Directive Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/directives-throttle-click--playground"></app-storybook-link>
+  </app-content-navigation>
 
-<h2>Behavior</h2>
-<ul>
-  <li>The first click emits immediately. Further clicks during the throttle window are discarded.</li>
-  <li>The directive prevents the default action and stops bubbling for every click, including discarded clicks.</li>
-</ul>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <p class="m-0">
+          Limit how often a button can trigger an action. Import <code>ThrottleClickDirective</code> in your component's imports, or use
+          <code>ThrottleClickModule</code> in a module-based application.
+        </p>
+        <ul class="m-0 list-disc pl-6">
+          <li>Prevent accidental double-clicks on actions such as Save</li>
+          <li>Allow a repeat action only after a fixed interval</li>
+        </ul>
+        <p class="m-0">
+          Apply <code>madThrottleClick</code> to the button and bind the action to <code>(throttleClick)</code>, not <code>(click)</code>.
+          Ordinary click handlers are not throttled.
+        </p>
+      </app-page-section>
+    </div>
 
-<p>
-  Import <app-text-code class="inline-code">ThrottleClickDirective</app-text-code> in a standalone component or use
-  <app-text-code class="inline-code">ThrottleClickModule</app-text-code>. Apply
-  <app-text-code class="inline-code">madThrottleClick</app-text-code> to the button.
-</p>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>The first click emits immediately. Further clicks during the throttle window are discarded, not delayed.</li>
+          <li>The next click after the window ends emits immediately and starts a new window.</li>
+          <li>Uses a 300 ms throttle window by default; set <code>throttleTime</code> to configure the interval in milliseconds.</li>
+          <li>
+            Reads <code>throttleTime</code> during initialization. Changing the input later does not update the active throttle window.
+          </li>
+          <li>Prevents the default action and stops bubbling for every click, including discarded clicks.</li>
+          <li>Each directive instance has its own independent throttle window.</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<p>Try rapid clicks on buttons with 300 ms and 1000 ms throttle windows.</p>
-<example-viewer [example]="throttleClickComponent"></example-viewer>
+    <div #demo>
+      <app-page-section title="Throttle Click">
+        <p class="m-0">
+          Try rapid clicks on buttons with 300 ms and 1000 ms throttle windows. Each counter increases only when its button accepts a click.
+        </p>
+        <example-viewer [example]="throttleClickComponent" [documentationLayout]="true"></example-viewer>
+      </app-page-section>
+    </div>
 
-<h2>API Specification</h2>
-<app-throttle-click-demo-api-spec />
+    <app-throttle-click-demo-api-spec #api></app-throttle-click-demo-api-spec>
+  </div>
+</div>

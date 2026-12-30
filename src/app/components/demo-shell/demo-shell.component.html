@@ -25,9 +25,17 @@
           <span>{{ 'intro.title' | translate }}</span>
         </a>
         @for (entry of navigationGroups; track entry.name) {
+          @if (entry.name === 'directives') {
+            <a class="sidebar-item" routerLink="/documentation/colors" routerLinkActive="active">
+              <mat-icon class="shrink-0 !text-[#7a8084]">color_lens</mat-icon>
+              <span>{{ 'layouts.demos.colors' | translate }}</span>
+            </a>
+          }
           <button type="button" class="sidebar-item" (click)="toggleGroup(entry.name)">
             @if (entry.name === 'layout') {
               <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">grid_layout_side</mat-icon>
+            } @else if (entry.name === 'directives') {
+              <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">instant_mix</mat-icon>
             } @else {
               <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">code_blocks</mat-icon>
             }
@@ -44,14 +52,6 @@
             </div>
           }
         }
-        <a class="sidebar-item" routerLink="/documentation/colors" routerLinkActive="active">
-          <mat-icon class="shrink-0 !text-[#7a8084]">color_lens</mat-icon>
-          <span>{{ 'layouts.demos.colors' | translate }}</span>
-        </a>
-        <a class="sidebar-item" routerLink="/documentation/throttle-click" routerLinkActive="active">
-          <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">instant_mix</mat-icon>
-          <span>{{ 'directives.title' | translate }}</span>
-        </a>
         <button type="button" class="sidebar-item" (click)="toggleGroup('settings')">
           <mat-icon fontSet="material-icons-outlined" class="shrink-0 !text-[#7a8084]">settings</mat-icon>
           <span>{{ 'home.settings' | translate }}</span>
