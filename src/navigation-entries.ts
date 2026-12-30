@@ -83,7 +83,7 @@ export class NavigationEntries {
         },
         {
           name: 'buttons',
-          i18n: 'components.demos.buttons',
+          i18n: 'components.buttons',
           matIcon: 'smart_button',
           route: '/documentation/mad-buttons',
           roles: ['TEST3'],
