@@ -109,6 +109,7 @@ const routes: Routes = [
             component: AlertDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.alert'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'tile',

@@ -1,29 +1,55 @@
-<p>
-  Use to display alert messages with different types (success, info, warning, error), sizes (small, medium, large), and optional actions.
-</p>
-<h2>Use When</h2>
-<ul>
-  <li>Displaying important messages to users</li>
-  <li>Providing feedback after actions</li>
-  <li>Highlighting important information</li>
-</ul>
-<h2>Behavior</h2>
-<ul>
-  <li>Supports multiple alert types: success, info, warning, error</li>
-  <li>Supports multiple sizes: small, medium, large (default is medium)</li>
-  <li>Allows custom actions with an optional action button</li>
-  <li>The alert can be closed using the close icon (default is closeable)</li>
-  <li>Supports custom content by nesting it in the alert html</li>
-</ul>
-<p>
-  Import the
-  <app-text-code>AlertComponent</app-text-code>
-  in your app.module.ts and use it via
-  <app-text-code>&lt;mad-alert&gt;</app-text-code>
-  .
-</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.alert' | translate }}</h1>
 
-<p>Basic usage with optional values</p>
-<example-viewer [example]="alertsComponent"></example-viewer>
-<h2>API Specification</h2>
-<app-alert-demo-api-spec></app-alert-demo-api-spec>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-alert--playground"></app-storybook-link>
+  </app-content-navigation>
+
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <div>
+          <p class="m-0">Use alerts to display messages with different types, sizes, and optional actions.</p>
+          <ul class="m-0 list-disc pl-6">
+            <li>Display important messages to users</li>
+            <li>Provide feedback after actions</li>
+            <li>Highlight important information</li>
+          </ul>
+        </div>
+      </app-page-section>
+    </div>
+
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Supports success, info, warning, and error types</li>
+          <li>Supports small, medium, and large sizes</li>
+          <li>Displays an optional action and emits an event when it is selected</li>
+          <li>Shows a close button by default and emits an event when it is selected</li>
+          <li>Displays nested content when <code>useProjectedContent</code> is enabled</li>
+        </ul>
+      </app-page-section>
+    </div>
+
+    <div #demo>
+      <app-page-section title="Alert">
+        <example-viewer [example]="alertsComponent" [documentationLayout]="true"></example-viewer>
+      </app-page-section>
+    </div>
+
+    <app-alert-demo-api-spec #api></app-alert-demo-api-spec>
+  </div>
+</div>
