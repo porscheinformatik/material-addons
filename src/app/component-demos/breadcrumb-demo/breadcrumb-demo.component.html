@@ -1,32 +1,55 @@
-<p>
-  Use to display breadcrumb navigation that helps users understand their current location within the application hierarchy, navigate back to
-  previous levels, and optionally trigger a copy action.
-</p>
-<h2>Use When</h2>
-<ul>
-  <li>Showing the current location within a page hierarchy</li>
-  <li>Allowing users to navigate back to parent pages</li>
-  <li>Improving orientation in multi-level navigation structures</li>
-  <li>Providing an optional action to copy the current breadcrumb context</li>
-</ul>
-<h2>Behavior</h2>
-<ul>
-  <li>Displays a list of breadcrumb items in hierarchical order</li>
-  <li>Supports clickable breadcrumb items using links</li>
-  <li>Allows the current page to be displayed as a non-clickable item</li>
-  <li>Accepts an array of breadcrumb items with labels and optional navigation targets</li>
-  <li>Shows a copy action by default, which can be hidden if needed</li>
-  <li>Emits an event when the copy action is triggered</li>
-</ul>
-<p>
-  Import the
-  <app-text-code>BreadcrumbComponent</app-text-code>
-  in your app.module.ts and use it via
-  <app-text-code>&lt;mad-breadcrumb&gt;</app-text-code>
-  .
-</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.breadcrumb' | translate }}</h1>
 
-<p>Basic usage with optional values</p>
-<example-viewer [example]="breadcrumbsComponent"></example-viewer>
-<h2>API Specification</h2>
-<app-breadcrumb-demo-api-spec></app-breadcrumb-demo-api-spec>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.breadcrumbItem().nativeElement)">BreadcrumbItem</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-breadcrumb--showcase"></app-storybook-link>
+  </app-content-navigation>
+
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <div>
+          <p class="m-0">Showing the current location within a page hierarchy</p>
+          <p class="m-0">Allowing users to navigate back to parent pages</p>
+          <p class="m-0">Improving orientation in multi-level navigation structures</p>
+          <p class="m-0">Providing an optional action to copy the current breadcrumb context</p>
+        </div>
+      </app-page-section>
+    </div>
+
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Displays a list of breadcrumb items in hierarchical order</li>
+          <li>Supports clickable breadcrumb items using links</li>
+          <li>Allows the current page to be displayed as a non-clickable item</li>
+          <li>Accepts an array of breadcrumb items with labels and optional navigation targets</li>
+          <li>Offers an optional copy action, hidden by default</li>
+          <li>Emits an event when the copy action is triggered</li>
+        </ul>
+      </app-page-section>
+    </div>
+
+    <div #demo>
+      <app-page-section title="Breadcrumb">
+        <example-viewer [example]="breadcrumbsComponent" [documentationLayout]="true"></example-viewer>
+      </app-page-section>
+    </div>
+
+    <app-breadcrumb-demo-api-spec #api></app-breadcrumb-demo-api-spec>
+  </div>
+</div>

@@ -1,27 +1,35 @@
-<div class="docs-example-viewer-wrapper">
-  <div class="docs-example-viewer-title">
-    <div class="docs-example-viewer-title-spacer">{{ example?.title }}</div>
+<div
+  class="docs-example-viewer-wrapper"
+  [class]="documentationLayout() ? 'flex flex-col !m-0 overflow-hidden !rounded-xl !border-[#dfe2e6] !shadow-none' : ''"
+>
+  @if (!documentationLayout()) {
+    <div class="docs-example-viewer-title">
+      <div class="docs-example-viewer-title-spacer">{{ example?.title }}</div>
 
-    <mad-icon-button (click)="toggleSourceView()" [matTooltip]="'View source'" type="button">
-      <mat-icon>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="100%"
-          height="100%"
-          viewBox="0 0 24 24"
-          fit=""
-          preserveAspectRatio="xMidYMid meet"
-          focusable="false"
-        >
-          <path fill="none" d="M0 0h24v24H0V0z"></path>
-          <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"></path>
-        </svg>
-      </mat-icon>
-    </mad-icon-button>
-  </div>
+      <mad-icon-button (click)="toggleSourceView()" [matTooltip]="'View source'" type="button">
+        <mat-icon>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="100%"
+            height="100%"
+            viewBox="0 0 24 24"
+            fit=""
+            preserveAspectRatio="xMidYMid meet"
+            focusable="false"
+          >
+            <path fill="none" d="M0 0h24v24H0V0z"></path>
+            <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"></path>
+          </svg>
+        </mat-icon>
+      </mad-icon-button>
+    </div>
+  }
 
-  @if (showSource) {
-    <div class="docs-example-viewer-source">
+  @if (showSource()) {
+    <div
+      class="docs-example-viewer-source"
+      [class]="documentationLayout() ? 'order-2 min-w-0 overflow-x-auto border-t border-[#dfe2e6]' : ''"
+    >
       <mat-tab-group>
         @for (tabName of tabNames; track tabName) {
           <mat-tab [label]="tabName.toUpperCase()">
@@ -35,7 +43,7 @@
               >
                 <mat-icon>content_copy</mat-icon>
               </mad-icon-button>
-              <pre><code [highlight]="example.getFile(tabName)"></code></pre>
+              <pre [class]="documentationLayout() ? 'text-[13px] leading-5' : ''"><code [highlight]="example.getFile(tabName)"></code></pre>
             </div>
           </mat-tab>
         }
@@ -43,7 +51,16 @@
     </div>
   }
 
-  <div class="docs-example-viewer-body">
+  <div class="docs-example-viewer-body" [class]="documentationLayout() ? 'order-0 !p-6' : ''">
     <ng-template [cdkPortalOutlet]="selectedPortal"></ng-template>
   </div>
+
+  @if (documentationLayout()) {
+    <div class="docs-example-viewer-footer order-1 border-t border-[#dfe2e6] px-3 py-0.5">
+      <button mat-button type="button" class="!text-[#0072a3]" (click)="toggleSourceView()">
+        <mat-icon>code</mat-icon>
+        {{ showSource() ? 'Hide code' : 'Show code' }}
+      </button>
+    </div>
+  }
 </div>

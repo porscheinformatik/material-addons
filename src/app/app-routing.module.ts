@@ -120,6 +120,7 @@ const routes: Routes = [
             component: BreadcrumbDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.breadcrumb'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'mad-buttons',

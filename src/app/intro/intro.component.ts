@@ -1,23 +1,22 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ContentNavigationComponent } from '../components/content-navigation/content-navigation.component';
 import { PageSectionComponent } from '../components/page-section/page-section.component';
+import { SectionScrollService } from '../components/page-section/section-scroll.service';
 
 @Component({
   selector: 'app-intro',
   templateUrl: './intro.component.html',
   styleUrls: ['./intro.component.scss'],
-  imports: [MatButtonModule, MatIconModule, PageSectionComponent, TranslatePipe],
+  imports: [ContentNavigationComponent, MatButtonModule, MatIconModule, PageSectionComponent, TranslatePipe],
 })
 export class IntroComponent {
   readonly currentYear = new Date().getFullYear();
-  private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly sectionScroll = inject(SectionScrollService);
 
   scrollToSection(section: HTMLElement): void {
-    section.scrollIntoView({
-      behavior: this.breakpointObserver.isMatched('(prefers-reduced-motion: reduce)') ? 'instant' : 'smooth',
-    });
+    this.sectionScroll.scrollTo(section);
   }
 }

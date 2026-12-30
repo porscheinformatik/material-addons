@@ -1,10 +1,12 @@
+import { Type } from '@angular/core';
+
 export class Example {
   private exampleHTMLFile: string;
   private exampleSCSSFile: string;
   private exampleTSFile: string;
 
   constructor(
-    public component: any,
+    public component: Type<unknown>,
     public url: string,
     public title: string,
   ) {}
@@ -12,19 +14,18 @@ export class Example {
   get HTMLFile(): string {
     return this.exampleHTMLFile;
   }
-  set HTMLFile(file) {
-    this.exampleHTMLFile = file;
-  }
-
   get SCSSFile(): string {
     return this.exampleSCSSFile;
   }
-  set SCSSFile(file) {
-    this.exampleSCSSFile = file !== '' ? file : '/** No SCSS for this example */';
-  }
-
   get TSFile(): string {
     return this.exampleTSFile;
+  }
+
+  set HTMLFile(file) {
+    this.exampleHTMLFile = file;
+  }
+  set SCSSFile(file) {
+    this.exampleSCSSFile = file !== '' ? file : '/** No SCSS for this example */';
   }
   set TSFile(file) {
     this.exampleTSFile = file;

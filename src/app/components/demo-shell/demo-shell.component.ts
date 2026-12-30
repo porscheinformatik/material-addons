@@ -17,19 +17,18 @@ import { VersionService } from '../../services/version.service';
   imports: [ExampleHeaderComponent, MatIconModule, RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe],
 })
 export class DemoShellComponent {
-  readonly breakpointObserver = inject(BreakpointObserver);
-  readonly themeService = inject(ThemeService);
-  readonly versionService = inject(VersionService);
-
-  readonly navigationGroups = NavigationEntries.NAVIGATION_ENTRIES.filter(
+  protected readonly themeService = inject(ThemeService);
+  protected readonly versionService = inject(VersionService);
+  protected readonly navigationGroups = NavigationEntries.NAVIGATION_ENTRIES.filter(
     (entry) => entry.name === 'layout' || entry.name === 'components',
   );
-  readonly themes = this.themeService.availableThemes.filter((theme) => theme !== 'poa');
-  readonly sidebarCollapsed = signal(this.breakpointObserver.isMatched('(max-width: 1023px)'));
-  readonly mobileMenuOpen = signal(false);
+  protected readonly themes = this.themeService.availableThemes.filter((theme) => theme !== 'poa');
+  protected readonly sidebarCollapsed = signal(inject(BreakpointObserver).isMatched('(max-width: 1023px)'));
+  protected readonly mobileMenuOpen = signal(false);
 
-  private readonly pageContent = viewChild<ElementRef<HTMLElement>>('pageContent');
+  private readonly breakpointObserver = inject(BreakpointObserver);
   private readonly router = inject(Router);
+  private readonly pageContent = viewChild<ElementRef<HTMLElement>>('pageContent');
   private readonly openGroups = signal<ReadonlySet<string>>(new Set());
 
   constructor() {
@@ -65,7 +64,7 @@ export class DemoShellComponent {
       });
   }
 
-  toggleGroup(name: string): void {
+  protected toggleGroup(name: string): void {
     this.openGroups.update((groups) => {
       const updated = new Set(groups);
       if (updated.has(name)) {
@@ -77,7 +76,7 @@ export class DemoShellComponent {
     });
   }
 
-  isGroupOpen(name: string): boolean {
+  protected isGroupOpen(name: string): boolean {
     return this.openGroups().has(name);
   }
 }

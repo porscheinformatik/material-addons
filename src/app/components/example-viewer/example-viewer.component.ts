@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, inject, input, signal } from '@angular/core';
 import { ComponentPortal, PortalModule } from '@angular/cdk/portal';
 import { HttpClient } from '@angular/common/http';
 import { Example } from './example.class';
@@ -6,23 +6,28 @@ import { ButtonModule } from '@porscheinformatik/material-addons';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatButtonModule } from '@angular/material/button';
 
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { Highlight } from 'ngx-highlightjs';
 
 @Component({
   selector: 'example-viewer',
-  imports: [ButtonModule, MatTooltipModule, MatIconModule, MatTabsModule, PortalModule, ClipboardModule, Highlight],
+  imports: [ButtonModule, MatButtonModule, MatTooltipModule, MatIconModule, MatTabsModule, PortalModule, ClipboardModule, Highlight],
   templateUrl: './example-viewer.component.html',
   styleUrls: ['./example-viewer.component.scss'],
+  host: { '[class]': "documentationLayout() ? '!py-0' : ''" },
 })
 export class ExampleViewerComponent {
+  readonly documentationLayout = input(false);
   /** String key of the currently displayed example. */
-  selectedPortal: ComponentPortal<any>;
-  showSource = false;
+  selectedPortal: ComponentPortal<unknown>;
+  readonly showSource = signal(false);
   tabNames = ['html', 'ts', 'scss'];
   private givenExample: Example;
   private exampleBaseURL = 'app/example-components';
+  private readonly http = inject(HttpClient);
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
   @Input()
   get example(): Example {
@@ -37,13 +42,8 @@ export class ExampleViewerComponent {
     }
   }
 
-  constructor(
-    private http: HttpClient,
-    private changeDetectorRef: ChangeDetectorRef,
-  ) {}
-
   toggleSourceView(): void {
-    this.showSource = !this.showSource;
+    this.showSource.update((visible) => !visible);
   }
 
   private fetchDocument(url: string, ending: string): void {
