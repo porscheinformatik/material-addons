@@ -84,6 +84,7 @@ const routes: Routes = [
             component: ActionButtonDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.action-button'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'card',

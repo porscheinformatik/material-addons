@@ -1,47 +1,64 @@
-<p>Use to display a floating Material action button that stays fixed in the lower-right area of the page and navigates to another route.</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.action-button' | translate }}</h1>
 
-<h2>Use When</h2>
-<ul>
-  <li>Providing a prominent primary page action</li>
-  <li>Navigating quickly to create, edit, or secondary action pages</li>
-  <li>Keeping an always-visible floating action available on the screen</li>
-</ul>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-material-action-button--showcase"></app-storybook-link>
+  </app-content-navigation>
 
-<h2>Behavior</h2>
-<ul>
-  <li>Renders as a floating action button fixed to the lower-right corner</li>
-  <li>Supports a default fab and a mini-fab variant</li>
-  <li>Supports custom icon, tooltip text, id, and router link</li>
-  <li>
-    The <app-text-code>liftHigher</app-text-code> and <app-text-code>liftHigher2</app-text-code> inputs can be used to move the button
-    higher when additional bottom spacing is needed
-  </li>
-</ul>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <div>
+          <p class="m-0">Use a floating Material action button to navigate to another route.</p>
+          <ul class="m-0 list-disc pl-6">
+            <li>Provide a prominent primary page action</li>
+            <li>Navigate quickly to create, edit, or secondary action pages</li>
+            <li>Keep an always-visible floating action available on the screen</li>
+          </ul>
+        </div>
+      </app-page-section>
+    </div>
 
-<p>
-  Import the
-  <app-text-code>MaterialActionButtonComponent</app-text-code>
-  in your app.module.ts and use it via
-  <app-text-code>&lt;mad-material-action-button&gt;</app-text-code>
-  .
-</p>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Renders as a floating action button fixed to the lower-right corner</li>
+          <li>Supports a default fab and a mini-fab variant</li>
+          <li>Supports a custom icon, tooltip text, id, and router link</li>
+          <li>Uses <code>liftHigher</code> and <code>liftHigher2</code> to adjust the floating position</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<p>Basic usage with optional values</p>
-<example-viewer [example]="actionButtonComponent"></example-viewer>
+    <div #demo>
+      <app-page-section title="Action Button">
+        <p class="m-0">
+          The example below is positioned inside the card. The button in the lower-right corner demonstrates its normal fixed position.
+        </p>
+        <example-viewer [example]="actionButtonComponent" [documentationLayout]="true"></example-viewer>
+      </app-page-section>
+    </div>
 
-<p>
-  The action button normally appears in the lower-right corner. In this demo page it is rendered as part of the example below, and it is
-  also visible on this site so you can see how it behaves in a real page layout.
-</p>
+    <app-action-button-demo-api-spec #api></app-action-button-demo-api-spec>
+  </div>
+</div>
 
 <mad-material-action-button
-  [actionName]="'Back to getting started'"
-  [icon]="'home'"
+  actionName="Back to getting started"
+  icon="home"
   [liftHigher]="false"
-  [routerLink]="'/documentation/intro'"
-  [id]="'home'"
->
-</mad-material-action-button>
-
-<h2>API Specification</h2>
-<app-action-button-demo-api-spec></app-action-button-demo-api-spec>
+  routerLink="/documentation/intro"
+  id="home"
+></mad-material-action-button>
