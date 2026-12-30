@@ -1,84 +1,39 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ContentNavigationComponent } from '../../components/content-navigation/content-navigation.component';
+import { CopyableCodeComponent } from '../../components/copyable-code/copyable-code.component';
 import { ExampleViewerComponent } from '../../components/example-viewer/example-viewer.component';
 import { Example } from '../../components/example-viewer/example.class';
+import { PageSectionComponent } from '../../components/page-section/page-section.component';
+import { SectionScrollService } from '../../components/page-section/section-scroll.service';
+import { StorybookLinkComponent } from '../../components/storybook-link/storybook-link.component';
 import { CarouselBasicComponent } from '../../example-components/carousel-basic/carousel-basic.component';
-import { TextCodeComponent } from '../../components/text-code/text-code.component';
-import {
-  DataTableColumn,
-  DataTableComponent,
-  DataTableTemplateCellDefinition,
-  DataTableTemplateColumnDefinition,
-} from '@porscheinformatik/material-addons';
+import { CarouselDemoApiSpecComponent } from './carousel-demo-api-spec/carousel-demo-api-spec.component';
 
 @Component({
   selector: 'app-carousel-demo',
   imports: [
+    CarouselDemoApiSpecComponent,
+    ContentNavigationComponent,
+    CopyableCodeComponent,
     ExampleViewerComponent,
-    TextCodeComponent,
-    DataTableComponent,
-    DataTableTemplateColumnDefinition,
-    DataTableTemplateCellDefinition,
+    PageSectionComponent,
+    StorybookLinkComponent,
+    TranslatePipe,
   ],
   templateUrl: './carousel-demo.component.html',
-  styleUrl: './carousel-demo.component.scss',
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
 })
 export class CarouselDemoComponent {
-  carouselComponent = new Example(CarouselBasicComponent, 'carousel-basic', 'Carousel');
-
-  protected readonly carouselProperties = [
+  readonly carouselComponent = new Example(CarouselBasicComponent, 'carousel-basic', 'Carousel');
+  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly usageSnippets = [
     {
-      property: 'options',
-      description: 'The options to display in the carousel. Each option should have a title, description, and image.',
-      type: 'EmblaOptionsType',
-      defaultValue: 'undefined',
+      code: "import { CarouselComponent, CarouselSlideDirective, CarouselShortTextDirective } from '@porscheinformatik/material-addons';",
+      copyTitle: 'Copy import',
     },
-    {
-      property: 'width',
-      description: "The width of the carousel. Can be set to any valid CSS width value (e.g., '100%', '500px').",
-      type: 'string',
-      defaultValue: "'50%'",
-    },
-    {
-      property: 'slideHeight',
-      description: "The height of each slide in the carousel. Can be set to any valid CSS height value (e.g., '300px', '50vh').",
-      type: 'string',
-      defaultValue: "'12rem'",
-    },
-    {
-      property: 'slideBorderRadius',
-      description:
-        "The border radius of each slide in the carousel. Can be set to any valid CSS border-radius value (e.g., '10px', '50%').",
-      type: 'string',
-      defaultValue: "'5px'",
-    },
-    {
-      property: 'useSlideBorder',
-      description: 'A boolean flag that determines whether to apply a border to each slide in the carousel.',
-      type: 'boolean',
-      defaultValue: 'true',
-    },
-  ];
-
-  protected readonly displayedColumns: DataTableColumn[] = [
-    {
-      id: 'property',
-      label: 'Property',
-      dataPropertyName: 'property',
-    },
-    {
-      id: 'description',
-      label: 'Description',
-      dataPropertyName: 'description',
-    },
-    {
-      id: 'type',
-      label: 'Type',
-      dataPropertyName: 'type',
-    },
-    {
-      id: 'defaultValue',
-      label: 'Default value',
-      dataPropertyName: 'defaultValue',
-    },
+    { code: '<mad-carousel>', copyTitle: 'Copy selector' },
+    { code: '<div madCarouselSlide>', copyTitle: 'Copy slide directive' },
+    { code: '<div madCarouselSlide madCarouselShortText="Short text">', copyTitle: 'Copy short text directive' },
   ];
 }

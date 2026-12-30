@@ -1,0 +1,102 @@
+<div
+  class="flex flex-col gap-10 [&_code]:whitespace-nowrap [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:leading-5 [&_td]:border [&_td]:border-[#dfe2e6] [&_td]:p-2 [&_td]:text-left [&_th]:border [&_th]:border-[#dfe2e6] [&_th]:bg-[#f2f2f2] [&_th]:p-2 [&_th]:text-left [&_th]:whitespace-nowrap"
+>
+  <div #properties>
+    <app-page-section title="Properties">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Default Value</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>options</code></td>
+              <td><code>EmblaOptionsType | undefined</code></td>
+              <td><code>undefined</code></td>
+              <td>Embla configuration options, such as loop and alignment.</td>
+            </tr>
+            <tr>
+              <td><code>width</code></td>
+              <td><code>string</code></td>
+              <td><code>'50%'</code></td>
+              <td>CSS width of the carousel.</td>
+            </tr>
+            <tr>
+              <td><code>slideHeight</code></td>
+              <td><code>string</code></td>
+              <td><code>'12rem'</code></td>
+              <td>CSS height applied to each slide.</td>
+            </tr>
+            <tr>
+              <td><code>slideBorderRadius</code></td>
+              <td><code>string</code></td>
+              <td><code>'5px'</code></td>
+              <td>CSS border radius applied to each slide.</td>
+            </tr>
+            <tr>
+              <td><code>useSlideBorder</code></td>
+              <td><code>boolean</code></td>
+              <td><code>true</code></td>
+              <td>Controls whether slides have a border.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
+  </div>
+
+  <div #events>
+    <app-page-section title="Events">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>-</code></td>
+              <td>The carousel does not expose custom output events.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
+  </div>
+
+  <div #cssProperties>
+    <app-page-section title="CSS Custom Properties">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>CSS Custom Property</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--carousel-button-background-color</code></td>
+              <td>Background color of the navigation buttons.</td>
+            </tr>
+            <tr>
+              <td><code>--carousel-button-border-color</code></td>
+              <td>Hover border color of the navigation buttons.</td>
+            </tr>
+            <tr>
+              <td><code>--carousel-dots-border-color</code></td>
+              <td>Border color of the navigation dots.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
+  </div>
+</div>

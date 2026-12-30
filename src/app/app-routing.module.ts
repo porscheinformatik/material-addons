@@ -98,6 +98,7 @@ const routes: Routes = [
             component: CarouselDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.carousel'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'quick-list',

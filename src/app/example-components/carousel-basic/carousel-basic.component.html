@@ -1,12 +1,12 @@
 <div class="flex flex-col gap-4 items-center justify-center bg-gray-50">
-  <div class="w-full grid gap-x-4 grid-cols-5 w-1/2">
+  <div class="grid w-full max-w-[640px] grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,3fr)_minmax(96px,1fr)] md:items-center">
     <span>
       Carousel Width: <b>{{ carouselWidth }}{{ widthUnit }}</b>
     </span>
-    <mat-slider class="col-span-3" [min]="0" [max]="100" [step]="1">
+    <mat-slider class="!w-auto" [min]="0" [max]="100" [step]="1">
       <input matSliderThumb [(ngModel)]="carouselWidth" (ngModelChange)="refresh()" />
     </mat-slider>
-    <mat-form-field>
+    <mat-form-field class="w-full min-w-0">
       <mat-label>Unit</mat-label>
       <input matInput type="text" placeholder="Unit" (ngModelChange)="refresh()" [(ngModel)]="widthUnit" />
     </mat-form-field>
@@ -14,10 +14,10 @@
     <span>
       Slide Height: <b>{{ slideHeight }}{{ heightUnit }}</b>
     </span>
-    <mat-slider class="col-span-3" [min]="1" [max]="40" [step]="1">
+    <mat-slider class="!w-auto" [min]="1" [max]="40" [step]="1">
       <input matSliderThumb [(ngModel)]="slideHeight" (ngModelChange)="refresh()" />
     </mat-slider>
-    <mat-form-field>
+    <mat-form-field class="w-full min-w-0">
       <mat-label>Unit</mat-label>
       <input matInput type="text" placeholder="Unit" (ngModelChange)="refresh()" [(ngModel)]="heightUnit" />
     </mat-form-field>
@@ -25,19 +25,21 @@
     <span>
       Slide Border Radius: <b>{{ slideBorderRadius }}{{ borderRadiusUnit }}</b>
     </span>
-    <mat-slider class="col-span-3" [min]="0" [max]="100" [step]="1">
+    <mat-slider class="!w-auto" [min]="0" [max]="100" [step]="1">
       <input matSliderThumb [(ngModel)]="slideBorderRadius" (ngModelChange)="refresh()" />
     </mat-slider>
-    <mat-form-field>
+    <mat-form-field class="w-full min-w-0">
       <mat-label>Unit</mat-label>
       <input matInput type="text" placeholder="Unit" (ngModelChange)="refresh()" [(ngModel)]="borderRadiusUnit" />
     </mat-form-field>
 
-    <mat-checkbox [(ngModel)]="useSlideBorder" (ngModelChange)="refresh()"> Show slide border?</mat-checkbox>
+    <mat-checkbox class="md:col-span-3" [(ngModel)]="useSlideBorder" (ngModelChange)="refresh()"> Show slide border?</mat-checkbox>
 
-    <mat-checkbox [(ngModel)]="useCardsAsSlides" (ngModelChange)="refresh()"> Use Material Addon Cards as slides? </mat-checkbox>
+    <mat-checkbox class="md:col-span-3" [(ngModel)]="useCardsAsSlides" (ngModelChange)="refresh()">
+      Use Material Addon Cards as slides?
+    </mat-checkbox>
 
-    <mat-checkbox [(ngModel)]="loop" (ngModelChange)="refresh()"> Loop carousel?</mat-checkbox>
+    <mat-checkbox class="md:col-span-3" [(ngModel)]="loop" (ngModelChange)="refresh()"> Loop carousel?</mat-checkbox>
   </div>
 
   @if (carouselVisible) {

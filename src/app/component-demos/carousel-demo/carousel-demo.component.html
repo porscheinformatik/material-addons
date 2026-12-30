@@ -1,48 +1,53 @@
-<p>
-  Import the
-  <app-text-code>CarouselComponent</app-text-code>
-  in your app.module.ts or component and use it via
-  <app-text-code>&lt;mad-carousel&gt;</app-text-code>
-</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.carousel' | translate }}</h1>
 
-<p>
-  Each slide must apply the <code>CarouselSlideDirective</code>, this is necessary to apply all needed styles. Import
-  <app-text-code>CarouselSlideDirective</app-text-code>
-  in your app.module.ts or component and use it via
-  <app-text-code>&lt;div madCarouselSlide&gt;</app-text-code>
-</p>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.properties().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.events().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssProperties().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-carousel--showcase"></app-storybook-link>
+  </app-content-navigation>
 
-<span class="text-xl font-medium">Properties</span>
-<mad-data-table [displayedColumns]="displayedColumns" [tableData]="carouselProperties">
-  <ng-container madColumnDef="property">
-    <div *madCellDef="let element">
-      <code>{{ element.property }}</code>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <div>
+          <p class="m-0">Use a carousel to present a sequence of slides in a shared space.</p>
+          <p class="m-0">
+            Apply <code>madCarouselSlide</code> to each slide. To label navigation dots, add <code>madCarouselShortText</code> to every
+            slide.
+          </p>
+        </div>
+      </app-page-section>
     </div>
-  </ng-container>
-  <ng-container madColumnDef="type">
-    <div *madCellDef="let element">
-      <code>{{ element.type }}</code>
-    </div>
-  </ng-container>
-  <ng-container madColumnDef="defaultValue">
-    <div *madCellDef="let element">
-      <code>{{ element.defaultValue }}</code>
-    </div>
-  </ng-container>
-</mad-data-table>
 
-<p>Note: The default values do not reflect the values in the demo.</p>
-<br />
-<p>
-  Using the <code>CarouselShortTextDirective</code> the user can provide a short text that will be displayed inside the navigation dots of
-  the carousel. If one of the slides provides a value for this directive, then all slides need to provide a value.
-</p>
-<p>
-  To use the directive, import
-  <app-text-code>CarouselShortTextDirective</app-text-code>
-  in your app.module.ts or component and use it via
-  <app-text-code>&lt;div madCarouselShortText="short text"&gt;</app-text-code>
-  or
-  <app-text-code>&lt;div [madCarouselShortText]="shortTextVariable"&gt;</app-text-code>
-</p>
-<example-viewer [example]="carouselComponent"></example-viewer>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Navigates between projected slides using arrows and navigation dots</li>
+          <li>Supports optional short text labels on the navigation dots</li>
+          <li>Configures slide size, border, and carousel width through inputs</li>
+          <li>Accepts Embla options such as looping and alignment</li>
+        </ul>
+      </app-page-section>
+    </div>
+
+    <div #demo>
+      <app-page-section title="Carousel">
+        <example-viewer [example]="carouselComponent" [documentationLayout]="true"></example-viewer>
+      </app-page-section>
+    </div>
+
+    <app-carousel-demo-api-spec #api></app-carousel-demo-api-spec>
+  </div>
+</div>
