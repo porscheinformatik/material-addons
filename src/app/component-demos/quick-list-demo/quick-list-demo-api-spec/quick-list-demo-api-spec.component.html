@@ -1,0 +1,138 @@
+<div class="api-specification">
+  <h3>Variants</h3>
+  <div class="table-container">
+    <table aria-label="Quick List variants">
+      <thead>
+        <tr>
+          <th scope="col">Selector</th>
+          <th scope="col">Data source</th>
+          <th scope="col">Add action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (variant of variants; track variant.selector) {
+          <tr>
+            <th scope="row">
+              <code>{{ variant.selector }}</code>
+            </th>
+            <td>
+              <code>{{ variant.source }}</code>
+            </td>
+            <td>{{ variant.action }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Inputs</h3>
+  <p>
+    All inputs are inherited from BaseQuickListComponent. Template bindings use ordinary values; TypeScript component references read them
+    by calling the input signal, for example <code>list.allItems()</code>.
+  </p>
+  <div class="table-container">
+    <table aria-label="Quick List inputs">
+      <thead>
+        <tr>
+          <th scope="col">Input</th>
+          <th scope="col">Value type</th>
+          <th scope="col">Default</th>
+          <th scope="col">Primary use</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (property of properties; track property.name) {
+          <tr>
+            <th scope="row">
+              <code>{{ property.name }}</code>
+            </th>
+            <td>
+              <code>{{ property.type }}</code>
+            </td>
+            <td>
+              <code>{{ property.defaultValue }}</code>
+            </td>
+            <td>{{ property.appliesTo }}</td>
+            <td>{{ property.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Zero and unset limits retain their existing truthiness behavior. Changing minItems after initialization does not add rows. A FormArray
+    input is optional at the type level, but reactive templates require an actual array to render.
+  </p>
+
+  <h3>Outputs</h3>
+  <div class="table-container">
+    <table aria-label="Quick List outputs">
+      <thead>
+        <tr>
+          <th scope="col">Output</th>
+          <th scope="col">Array payload</th>
+          <th scope="col">Reactive payload</th>
+          <th scope="col">Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (event of events; track event.name) {
+          <tr>
+            <th scope="row">
+              <code>{{ event.name }}</code>
+            </th>
+            <td>{{ event.array }}</td>
+            <td>
+              <code>{{ event.reactive }}</code>
+            </td>
+            <td>{{ event.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Both shared outputs are declared as <code>OutputEmitterRef&lt;T | null&gt;</code>. Array methods emit the item; reactive methods emit
+    <code>null</code>. Strict handlers must accept the union, including on array variants, or ignore the event argument when it is unused.
+    Array removal uses object identity. Items outside the supplied array are ignored without mutation or a removed event.
+  </p>
+
+  <h3>Projected content and item shape</h3>
+  <ul>
+    <li>A projected <code>&lt;label&gt;</code> supplies the heading.</li>
+    <li>
+      A projected <code>&lt;ng-template let-item&gt;</code> supplies each row. Its implicit value is the array item or reactive
+      AbstractControl.
+    </li>
+    <li><code>QuickListItem</code> contains a string <code>id</code>. Extend it with the fields needed by your row template.</li>
+    <li>Projected fields, labels, validators, readonly state, and disabled state remain the consumer's responsibility.</li>
+    <li>In reactive lists, keep one outer form and bind each row's FormGroup to a non-form container.</li>
+  </ul>
+
+  <h3>Action alignment</h3>
+  <div class="table-container">
+    <table aria-label="Quick List styling">
+      <thead>
+        <tr>
+          <th scope="col">CSS property</th>
+          <th scope="col">Default</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>--mad-quick-list-action-offset</code></th>
+          <td>8px; 16px for direct actions in outlined rows</td>
+          <td>The full top margin of row actions. Set it on an individual Quick List host to align custom-sized controls.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    For a custom-sized field, use: field top offset + (visible control height - action button height) / 2. With the existing 8px outlined
+    field margin, a 36px control and 40px action need 6px. Set <code>--mad-quick-list-action-offset: 6px</code> on that list's host class.
+    This replaces the entire action offset. Hints and errors are excluded from the control height; arbitrary projected layouts are not
+    measured automatically. The property is supplied by the library theme.
+  </p>
+</div>
