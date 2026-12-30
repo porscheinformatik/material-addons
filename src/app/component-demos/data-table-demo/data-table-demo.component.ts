@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ContentNavigationComponent } from '../../components/content-navigation/content-navigation.component';
+import { CopyableCodeComponent } from '../../components/copyable-code/copyable-code.component';
 import { Example } from '../../components/example-viewer/example.class';
 import { DataTableBasicComponent } from '../../example-components/data-table-basic/data-table-basic.component';
 import { DataTableCustomColumnsComponent } from '../../example-components/data-table-custom-columns/data-table-custom-columns.component';
@@ -9,21 +12,32 @@ import { DataTableIdGeneratorComponent } from '../../example-components/data-tab
 import { DataTableColumnConfigurationComponent } from '../../example-components/data-table-column-configuration/data-table-column-configuration.component';
 import { DataTableParentHeightComponent } from '../../example-components/data-table-parent-height/data-table-parent-height.component';
 import { DataTableChildRowsComponent } from '../../example-components/data-table-child-rows/data-table-child-rows.component';
-import { DataTableColumnFilterComponent } from 'src/app/example-components/data-table-column-filter/data-table-column-filter.component';
-import { DataTableCellTemplatesComponent } from 'src/app/example-components/data-table-cell-templates/data-table-cell-templates.component';
-import { DataTableExpandableTemplateComponent } from 'src/app/example-components/data-table-expandable-template/data-table-expandable-template.component';
-import { DataTableStatefulComponent } from 'src/app/example-components/data-table-stateful/data-table-stateful.component';
+import { DataTableColumnFilterComponent } from '../../example-components/data-table-column-filter/data-table-column-filter.component';
+import { DataTableCellTemplatesComponent } from '../../example-components/data-table-cell-templates/data-table-cell-templates.component';
+import { DataTableExpandableTemplateComponent } from '../../example-components/data-table-expandable-template/data-table-expandable-template.component';
+import { DataTableStatefulComponent } from '../../example-components/data-table-stateful/data-table-stateful.component';
 import { ExampleViewerComponent } from '../../components/example-viewer/example-viewer.component';
-import { TextCodeComponent } from '../../components/text-code/text-code.component';
+import { PageSectionComponent } from '../../components/page-section/page-section.component';
+import { SectionScrollService } from '../../components/page-section/section-scroll.service';
+import { StorybookLinkComponent } from '../../components/storybook-link/storybook-link.component';
 import { DataTableDemoApiSpecComponent } from './data-table-demo-api-spec/data-table-demo-api-spec.component';
 
 @Component({
   selector: 'app-data-table-demo',
   templateUrl: './data-table-demo.component.html',
-  styleUrls: ['./data-table-demo.component.scss'],
-  imports: [TextCodeComponent, ExampleViewerComponent, DataTableDemoApiSpecComponent],
+  imports: [
+    ContentNavigationComponent,
+    CopyableCodeComponent,
+    DataTableDemoApiSpecComponent,
+    ExampleViewerComponent,
+    PageSectionComponent,
+    StorybookLinkComponent,
+    TranslatePipe,
+  ],
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
 })
 export class DataTableDemoComponent {
+  readonly sectionScroll = inject(SectionScrollService);
   basicDataTable = new Example(DataTableBasicComponent, 'data-table-basic', 'Standard table with no actions');
   transformerDataTable = new Example(DataTableCustomColumnsComponent, 'data-table-custom-columns', 'Table with transformed data');
   singleModeTable = new Example(DataTableSingleComponent, 'data-table-single', 'Single mode');
@@ -45,5 +59,8 @@ export class DataTableDemoComponent {
     'data-table-expandable-template',
     'Table using an expandable template',
   );
-  pageUrl = location.origin + location.pathname;
+  protected readonly usageSnippets = [
+    { code: "import { DataTableComponent } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
+    { code: '<mad-data-table>', copyTitle: 'Copy selector' },
+  ];
 }

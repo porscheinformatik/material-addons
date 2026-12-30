@@ -1,248 +1,338 @@
-<p>Use to organize large datasets that users can scan, compare, filter, sort, paginate, and act on.</p>
-<h2>Use When</h2>
-<ul>
-  <li>Displaying structured row-and-column data</li>
-  <li>Supporting filtering, sorting, pagination, row actions, configurable columns, or custom row templates</li>
-  <li>Handling local datasets or externally paged server-side data</li>
-</ul>
-<h2>Behavior</h2>
-<ul>
-  <li>Supports synchronous and asynchronous data loading</li>
-  <li>Supports table-level and column-level filtering</li>
-  <li>Supports pagination, sorting, row actions, batch selection, child rows, expandable rows, and column configuration</li>
-  <li>
-    Supports custom cell templates through <app-text-code>madColumnDef</app-text-code> and expandable templates through
-    <app-text-code>madExpandableColumnDef</app-text-code>
-  </li>
-</ul>
-<p>
-  Import the
-  <app-text-code>DataTableComponent</app-text-code>
-  and use it via
-  <app-text-code>&lt;mad-data-table&gt;</app-text-code>
-  .
-</p>
+<div class="grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6">
+  <h1 class="!m-0 !text-[28px] !leading-9 !font-normal">{{ 'components.demos.data-table' | translate }}</h1>
 
-<section id="OVERVIEW">
-  <h2>Examples</h2>
-  <ul>
-    <li><a href="{{ pageUrl + '#BASIC' }}">Basic Table</a>: Basic table with pagination and filter</li>
-    <li><a href="{{ pageUrl + '#DATA_TRANSFORMATION' }}">Data transformation</a>: Custom transformation of column data</li>
-    <li><a href="{{ pageUrl + '#SINGLE_MODE' }}">Single Mode</a>: Table with single mode actions</li>
-    <li><a href="{{ pageUrl + '#BATCH_MODE' }}">Batch Mode</a>: Table with batch mode actions</li>
-    <li>
-      <a href="{{ pageUrl + '#ASYNC_LOADING' }}">Async Loading</a>: Table with asynchronous loading where sorting, filtering, and paging are
-      handled server-side
-    </li>
-    <li><a href="{{ pageUrl + '#ROW_ID' }}">Row ID</a>: Return IDs instead of full rows on events</li>
-    <li><a href="{{ pageUrl + '#CHILD_ROWS' }}">Child rows</a>: Use child rows with limited support</li>
-    <li>
-      <a href="{{ pageUrl + '#COLUMN_CONFIGURATION' }}">Column configuration</a>: Allow users to view and edit different column
-      configurations
-    </li>
-    <li><a href="{{ pageUrl + '#TABLE_HEIGHT' }}">Table height</a>: Stretch the table to its parent height</li>
-    <li><a href="{{ pageUrl + '#COLUMN_FILTER' }}">Column filter</a>: Filter table data from filterable column headers</li>
-    <li><a href="{{ pageUrl + '#STATEFUL' }}">Stateful datatable</a>: Persist sort, filter, and page-size state</li>
-    <li><a href="{{ pageUrl + '#CELL_TEMPLATES' }}">Cell templates</a>: Render custom cell content</li>
-    <li><a href="{{ pageUrl + '#EXPANDABLE_TEMPLATE' }}">Expandable rows</a>: Render expandable row detail content</li>
-  </ul>
-  <p>At the <a href="{{ pageUrl + '#SUMMARY' }}">end of the page</a> you will find the API specification.</p>
-</section>
+  <app-content-navigation>
+    <li><button type="button" (click)="sectionScroll.scrollTo(usage)">Usage</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(behaviour)">Behaviour</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(demo)">Component Demo</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.propertiesSection().nativeElement)">Properties</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.eventsSection().nativeElement)">Events</button></li>
+    <li><button type="button" (click)="sectionScroll.scrollTo(api.cssPropertiesSection().nativeElement)">CSS Custom Properties</button></li>
+    <app-storybook-link class="mt-2" href="storybook/?path=/story/components-data-table--playground"></app-storybook-link>
+  </app-content-navigation>
 
-<section id="BASIC">
-  <h2>Basic table</h2>
-  <p>The data table expects the following input:</p>
-  <ul>
-    <li>
-      displayedColumns: definitions of columns of type
-      <app-text-code>DataTableColumn</app-text-code>
-      with the following properties
-      <ul>
-        <li><strong>label</strong> (required): label displayed in the table and translated when possible</li>
-        <li><strong>dataPropertyName</strong> (required): property name of the column in the row data</li>
-        <li><strong>isSortable</strong> (optional): enables sorting for the column</li>
-        <li><strong>isRightAligned</strong> (optional): aligns column text to the right</li>
-        <li>
-          <strong>transformer</strong> (optional): transforms data before display. See
-          <a href="{{ pageUrl + '#DATA_TRANSFORMATION' }}">Data Transformation</a>.
-        </li>
-        <li><strong>transformerParams</strong> (optional): params for the transformer function</li>
-      </ul>
-    </li>
-  </ul>
-  <example-viewer [example]="basicDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+  <div
+    class="mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] [overflow-wrap:anywhere] lg:col-start-1"
+  >
+    <div #usage>
+      <app-page-section title="Usage">
+        <div class="flex flex-col gap-3">
+          @for (snippet of usageSnippets; track snippet.code) {
+            <app-copyable-code [code]="snippet.code" [copyTitle]="snippet.copyTitle"></app-copyable-code>
+          }
+        </div>
+        <p class="m-0">Use to organize large datasets that users can scan, compare, filter, sort, paginate, and act on.</p>
+        <ul class="m-0 list-disc pl-6">
+          <li>Display structured row-and-column data</li>
+          <li>Support filtering, sorting, pagination, row actions, configurable columns, or custom row templates</li>
+          <li>Handle local datasets or externally paged server-side data</li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<section id="DATA_TRANSFORMATION">
-  <h2>Data transformation</h2>
-  <p>
-    To transform displayed data, set the optional <strong>transformer</strong> and <strong>transformerParams</strong> properties in the
-    column definition. You can supply any function as transformer.
-  </p>
-  <ul>
-    <li>
-      Example: custom transformations for <em>Title</em> translation, <em>Gender</em> symbol display, and <em>Email</em> uppercase display
-    </li>
-    <li>
-      Internal <strong>sort</strong> and <strong>filter</strong> use the <strong>displayed data</strong>, not the original data. For
-      example, after translating titles, the filter will match translated values instead of the original values.
-    </li>
-    <li><strong>events</strong>, like row actions, still return the original row data</li>
-  </ul>
-  <example-viewer [example]="transformerDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #behaviour>
+      <app-page-section title="Behaviour">
+        <ul class="m-0 list-disc pl-6">
+          <li>Supports synchronous and asynchronous data loading</li>
+          <li>Supports table-level and column-level filtering</li>
+          <li>Supports pagination, sorting, row actions, batch selection, child rows, expandable rows, and column configuration</li>
+          <li>
+            Supports custom cell templates through <code>madColumnDef</code> and expandable templates through
+            <code>madExpandableColumnDef</code>
+          </li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<section id="SINGLE_MODE">
-  <h2>Single mode</h2>
-  <p>
-    If at least one row action exists with type <strong>SINGLE</strong> and no batch action exists, the table is displayed in single mode.
-  </p>
-  <ul>
-    <li>All row actions are available in the action menu of the leftmost column</li>
-    <li>Clicking any row triggers the default action, which is the first action</li>
-    <li>Actions with type <strong>NONE</strong> are independent of rows and are displayed above the table, for example a create action</li>
-  </ul>
-  <example-viewer [example]="singleModeTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #demo id="OVERVIEW">
+      <app-page-section title="Examples">
+        <ul class="m-0 list-disc pl-6 [&_button]:cursor-pointer [&_button]:text-left [&_button]:text-[#0072a3] [&_button]:underline">
+          <li>
+            <button type="button" (click)="sectionScroll.scrollTo(basic)">Basic Table</button>: Basic table with pagination and filter
+          </li>
+          <li>
+            <button type="button" (click)="sectionScroll.scrollTo(transformation)">Data transformation</button>: Custom transformation of
+            column data
+          </li>
+          <li><button type="button" (click)="sectionScroll.scrollTo(single)">Single Mode</button>: Table with single mode actions</li>
+          <li><button type="button" (click)="sectionScroll.scrollTo(batch)">Batch Mode</button>: Table with batch mode actions</li>
+          <li>
+            <button type="button" (click)="sectionScroll.scrollTo(asyncLoading)">Async Loading</button>: Table with asynchronous loading
+            where sorting, filtering, and paging are handled server-side
+          </li>
+          <li><button type="button" (click)="sectionScroll.scrollTo(rowId)">Row ID</button>: Return IDs instead of full rows on events</li>
+          <li>
+            <button type="button" (click)="sectionScroll.scrollTo(childRows)">Child rows</button>: Use child rows with limited support
+          </li>
+          <li>
+            <button type="button" (click)="sectionScroll.scrollTo(columnConfiguration)">Column configuration</button>: Allow users to view
+            and edit different column configurations
+          </li>
+          <li>
+            <button type="button" (click)="sectionScroll.scrollTo(tableHeight)">Table height</button>: Stretch the table to its parent
+            height
+          </li>
+          <li>
+            <button type="button" (click)="sectionScroll.scrollTo(columnFilter)">Column filter</button>: Filter table data from filterable
+            column headers
+          </li>
+          <li>
+            <button type="button" (click)="sectionScroll.scrollTo(stateful)">Stateful datatable</button>: Persist sort, filter, and
+            page-size state
+          </li>
+          <li><button type="button" (click)="sectionScroll.scrollTo(cellTemplates)">Cell templates</button>: Render custom cell content</li>
+          <li>
+            <button type="button" (click)="sectionScroll.scrollTo(expandable)">Expandable rows</button>: Render expandable row detail
+            content
+          </li>
+        </ul>
+      </app-page-section>
+    </div>
 
-<section id="BATCH_MODE">
-  <h2>Batch mode (multiselect)</h2>
-  <p>
-    If at least one row action exists with type <strong>BATCH</strong>, the table is displayed in batch mode. You can force the display
-    mode; the example below uses the batch selection button to switch between batch and single modes.
-  </p>
-  <ul>
-    <li>Clicking a row selects or deselects the row</li>
-    <li>All row actions are displayed above the table</li>
-    <li>Action buttons are disabled when the amount of selected rows does not match the action type</li>
-    <li>Batch actions show an indicator with the number of selected rows</li>
-    <li>Clicking the checkbox in the header selects all rows of the current page</li>
-  </ul>
-  <example-viewer [example]="batchModeTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #basic id="BASIC">
+      <app-page-section title="Basic table">
+        <p class="m-0">The data table expects the following input:</p>
+        <ul class="m-0 list-disc pl-6">
+          <li>
+            displayedColumns: definitions of columns of type
+            <code>DataTableColumn</code>
+            with the following properties
+            <ul class="m-0 list-disc pl-6">
+              <li><strong>id</strong> (required): unique identifier for the column</li>
+              <li><strong>label</strong> (required): label displayed in the table and translated when possible</li>
+              <li><strong>dataPropertyName</strong> (required): property name of the column in the row data</li>
+              <li><strong>isSortable</strong> (optional): enables sorting for the column</li>
+              <li><strong>isRightAligned</strong> (optional): aligns column text to the right</li>
+              <li>
+                <strong>transformer</strong> (optional): transforms data before display. See
+                <button type="button" class="cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(transformation)">
+                  Data Transformation</button
+                >.
+              </li>
+              <li><strong>transformerParams</strong> (optional): params for the transformer function</li>
+            </ul>
+          </li>
+        </ul>
+        <example-viewer [example]="basicDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="ASYNC_LOADING">
-  <h2>Asynchronous loading</h2>
-  <p>Use asynchronous loading for large datasets when only one page of data should be loaded at a time.</p>
-  <ul>
-    <li>Because the table only has one page of data, filtering, sorting, and paging must be handled externally</li>
-    <li>
-      <strong>filtering</strong>: the internal filter is deactivated; create your own filter and update <strong>[page]</strong> and
-      <strong>[tableData]</strong>
-    </li>
-    <li>
-      <strong>sorting</strong>: subscribe to <strong>(sortEvent)</strong>, load the new page from the server, then update
-      <strong>[page]</strong> and <strong>[tableData]</strong>
-    </li>
-    <li>
-      <strong>paging</strong>: set the current page with <strong>[page]</strong> and subscribe to <strong>(pageEvent)</strong>, then load
-      the requested page and update <strong>[page]</strong> and <strong>[tableData]</strong>
-    </li>
-    <li>Set <strong>[loading]</strong> to true while loading data to display a spinner</li>
-  </ul>
-  <example-viewer [example]="asyncDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #transformation id="DATA_TRANSFORMATION">
+      <app-page-section title="Data transformation">
+        <p class="m-0">
+          To transform displayed data, set the optional <strong>transformer</strong> and <strong>transformerParams</strong> properties in
+          the column definition. You can supply any function as transformer.
+        </p>
+        <ul class="m-0 list-disc pl-6">
+          <li>
+            Example: custom transformations for <em>Title</em> translation, <em>Gender</em> symbol display, and <em>Email</em> uppercase
+            display
+          </li>
+          <li>
+            Internal <strong>sort</strong> and <strong>filter</strong> use the <strong>displayed data</strong>, not the original data. For
+            example, after translating titles, the filter will match translated values instead of the original values.
+          </li>
+          <li><strong>events</strong>, like row actions, still return the original row data</li>
+        </ul>
+        <example-viewer [example]="transformerDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="ROW_ID">
-  <h2>IDs instead of rows</h2>
-  <p>
-    By default, row actions return the complete selected rows in the event. If events should return IDs instead of full row objects, provide
-    an ID generator function to <strong>[idGenerator]</strong>.
-  </p>
-  <example-viewer [example]="idGeneratorDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #single id="SINGLE_MODE">
+      <app-page-section title="Single mode">
+        <p class="m-0">
+          If at least one row action exists with type <strong>SINGLE</strong> and no batch action exists, the table is displayed in single
+          mode.
+        </p>
+        <ul class="m-0 list-disc pl-6">
+          <li>All row actions are available in the action menu of the leftmost column</li>
+          <li>Clicking any row triggers the default action, which is the first action</li>
+          <li>
+            Actions with type <strong>NONE</strong> are independent of rows and are displayed above the table, for example a create action
+          </li>
+        </ul>
+        <example-viewer [example]="singleModeTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="CHILD_ROWS">
-  <h2>Child rows (limited support)</h2>
-  <p>Rows can be marked as child rows. Child rows currently have limited support:</p>
-  <ul>
-    <li>Table actions for child rows are ignored in batch and single actions</li>
-    <li>Automatic sorting does not work reliably for child rows; implement sorting logic externally when needed</li>
-    <li>
-      Provide <strong>[idGenerator]</strong> and <strong>[parentIdGenerator]</strong>. Rows with a generated parent ID are treated as child
-      rows.
-    </li>
-  </ul>
-  <example-viewer [example]="childRowsDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #batch id="BATCH_MODE">
+      <app-page-section title="Batch mode (multiselect)">
+        <p class="m-0">
+          If at least one row action exists with type <strong>BATCH</strong>, the table is displayed in batch mode. You can force the
+          display mode; the example below uses the batch selection button to switch between batch and single modes.
+        </p>
+        <ul class="m-0 list-disc pl-6">
+          <li>Clicking a row selects or deselects the row</li>
+          <li>All row actions are displayed above the table</li>
+          <li>Action buttons are disabled when the amount of selected rows does not match the action type</li>
+          <li>Batch actions show an indicator with the number of selected rows</li>
+          <li>Clicking the checkbox in the header selects all rows of the current page</li>
+        </ul>
+        <example-viewer [example]="batchModeTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="COLUMN_CONFIGURATION">
-  <h2>Custom column configuration</h2>
-  <p>
-    If you provide at least one definition for <strong>[columnDefinitions]</strong>, the table displays a button for users to configure
-    columns. The definition can have a name, defaults to USER if omitted, and must define all available and selected columns.
-  </p>
-  <p>
-    The data table emits <strong>(columnDefinitionChangeEvent)</strong> when a column definition is saved or deleted. Subscribe to this
-    event when the user's column configuration should be persisted.
-  </p>
-  <p>If you provide more than one column definition template, users can choose which template they want to edit.</p>
-  <example-viewer [example]="columnConfigurationDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #asyncLoading id="ASYNC_LOADING">
+      <app-page-section title="Asynchronous loading">
+        <p class="m-0">Use asynchronous loading for large datasets when only one page of data should be loaded at a time.</p>
+        <ul class="m-0 list-disc pl-6">
+          <li>Because the table only has one page of data, filtering, sorting, and paging must be handled externally</li>
+          <li>
+            <strong>filtering</strong>: table-based filtering is disabled in async mode. Use an external filter or subscribe to
+            <strong>(filterEvent)</strong> for column-based filtering, then update <strong>[page]</strong> and
+            <strong>[tableData]</strong>
+          </li>
+          <li>
+            <strong>sorting</strong>: subscribe to <strong>(sortEvent)</strong>, load the new page from the server, then update
+            <strong>[page]</strong> and <strong>[tableData]</strong>
+          </li>
+          <li>
+            <strong>paging</strong>: set the current page with <strong>[page]</strong> and subscribe to <strong>(pageEvent)</strong>, then
+            load the requested page and update <strong>[page]</strong> and <strong>[tableData]</strong>
+          </li>
+          <li>Set <strong>[loading]</strong> to true while loading data to display a spinner</li>
+        </ul>
+        <example-viewer [example]="asyncDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="TABLE_HEIGHT">
-  <h2>Stretch table to parent height</h2>
-  <p>
-    Set <strong>[tableClass]</strong> to <em>datatable-vertical-stretch-to-parent</em> to stretch the table to its parent height. The table
-    has a minimum height and shows a scrollbar if it cannot display all rows while keeping pagination visible.
-  </p>
-  <example-viewer [example]="parentHeightDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #rowId id="ROW_ID">
+      <app-page-section title="IDs instead of rows">
+        <p class="m-0">
+          By default, row actions return the complete selected rows in the event. If events should return IDs instead of full row objects,
+          provide an ID generator function to <strong>[idGenerator]</strong>.
+        </p>
+        <example-viewer [example]="idGeneratorDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="COLUMN_FILTER">
-  <h2>Filter table based on columns</h2>
-  <p>
-    Use <strong>[filterMode]</strong> set to <em>COLUMN_BASED</em> to filter a table from its columns. Add <strong>isFilterable</strong> to
-    each filterable column. The <strong>filterParams.filterOptions</strong> property can pass key-value options for predefined filters.
-  </p>
-  <example-viewer [example]="columnFilterDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #childRows id="CHILD_ROWS">
+      <app-page-section title="Child rows (limited support)">
+        <p class="m-0">Rows can be marked as child rows. Child rows currently have limited support:</p>
+        <ul class="m-0 list-disc pl-6">
+          <li>Table actions for child rows are ignored in batch and single actions</li>
+          <li>Automatic sorting does not work reliably for child rows; implement sorting logic externally when needed</li>
+          <li>
+            Provide <strong>[idGenerator]</strong> and <strong>[parentIdGenerator]</strong>. Rows with a generated parent ID are treated as
+            child rows.
+          </li>
+        </ul>
+        <example-viewer [example]="childRowsDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="STATEFUL">
-  <h2>Stateful datatable</h2>
-  <p>
-    Set <strong>[persistenceConfig]</strong> with <em>persistSort</em>, <em>persistFilter</em>, and <em>persistPageSize</em> to persist the
-    table's sort, filter, and page-size state. Override <strong>DataTablePersistenceService</strong> and provide it through
-    <strong>DATA_TABLE_PERSISTENCE_SERVICE_PROVIDER</strong> to use a custom implementation.
-  </p>
-  <example-viewer [example]="statefulDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #columnConfiguration id="COLUMN_CONFIGURATION">
+      <app-page-section title="Custom column configuration">
+        <p class="m-0">
+          Provide <strong>[columnDefinitions]</strong> to offer column views. Mark a definition as <strong>editable</strong> to let users
+          configure it. Each definition has an <strong>id</strong>, a <strong>label</strong>, and <strong>displayedColumns</strong>. Provide
+          <strong>[allColumns]</strong> or load them when <strong>(allColumnsEvent)</strong> is emitted.
+        </p>
+        <p class="m-0">
+          The data table emits <strong>(columnDefinitionChangeEvent)</strong> when a column definition is saved or deleted. Subscribe to
+          this event when the user's column configuration should be persisted.
+        </p>
+        <p class="m-0">If you provide more than one editable column definition, users can choose which one they want to edit.</p>
+        <example-viewer [example]="columnConfigurationDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="CELL_TEMPLATES">
-  <h2>Cell templates for custom cell definitions</h2>
-  <p>
-    Use <strong>madColumnDef</strong> to define a column definition using the <strong>id</strong> of the DataTableColumn. Use
-    <strong>madCellDef</strong> to define the matching cell definition. Use the <em>let element</em> syntax inside
-    <strong>madCellDef</strong> to access the current row data.
-  </p>
-  <example-viewer [example]="cellTemplatesDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #tableHeight id="TABLE_HEIGHT">
+      <app-page-section title="Stretch table to parent height">
+        <p class="m-0">
+          Set <strong>[tableClass]</strong> to <em>datatable-vertical-stretch-to-parent</em> to stretch the table to its parent height. The
+          table has a minimum height and shows a scrollbar if it cannot display all rows while keeping pagination visible.
+        </p>
+        <example-viewer [example]="parentHeightDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="EXPANDABLE_TEMPLATE">
-  <h2>Template to make a row expandable</h2>
-  <p>
-    Use <strong>madExpandableColumnDef</strong> to define an expandable definition. Use <strong>madExpandableCellDef</strong> to define the
-    matching expandable cell definition. Use the <em>let element</em> syntax inside <strong>madExpandableCellDef</strong> to access the
-    current row data. Use <strong>[rowExpandable]</strong> to define which rows are expandable.
-  </p>
-  <example-viewer [example]="expandableTemplateDataTable"></example-viewer>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #columnFilter id="COLUMN_FILTER">
+      <app-page-section title="Filter table based on columns">
+        <p class="m-0">
+          Use <strong>[filterMode]</strong> set to <em>COLUMN_BASED</em> to filter a table from its columns. Add
+          <strong>isFilterable</strong> to each filterable column. The <strong>filterParams.filterOptions</strong> property can pass
+          key-value options for predefined filters.
+        </p>
+        <example-viewer [example]="columnFilterDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
 
-<section id="SUMMARY">
-  <h2>API Specification</h2>
-  <app-data-table-demo-api-spec></app-data-table-demo-api-spec>
-  <a href="{{ pageUrl + '#OVERVIEW' }}">Back to overview</a>
-</section>
+    <div #stateful id="STATEFUL">
+      <app-page-section title="Stateful datatable">
+        <p class="m-0">
+          Set <strong>[persistenceConfig]</strong> with <em>persistSort</em>, <em>persistFilter</em>, and <em>persistPageSize</em> to
+          persist the table's sort, filter, and page-size state. Override <strong>DataTablePersistenceService</strong> and provide it
+          through <strong>DATA_TABLE_PERSISTENCE_SERVICE_PROVIDER</strong> to use a custom implementation.
+        </p>
+        <example-viewer [example]="statefulDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
+
+    <div #cellTemplates id="CELL_TEMPLATES">
+      <app-page-section title="Cell templates for custom cell definitions">
+        <p class="m-0">
+          Use <strong>madColumnDef</strong> to define a column definition using the <strong>id</strong> of the DataTableColumn. Use
+          <strong>madCellDef</strong> to define the matching cell definition. Use the <em>let element</em> syntax inside
+          <strong>madCellDef</strong> to access the current row data.
+        </p>
+        <example-viewer [example]="cellTemplatesDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
+
+    <div #expandable id="EXPANDABLE_TEMPLATE">
+      <app-page-section title="Template to make a row expandable">
+        <p class="m-0">
+          Use <strong>madExpandableColumnDef</strong> to define an expandable definition. Use <strong>madExpandableCellDef</strong> to
+          define the matching expandable cell definition. Use the <em>let element</em> syntax inside
+          <strong>madExpandableCellDef</strong> to access the current row data. Use <strong>[rowExpandable]</strong> to define which rows
+          are expandable.
+        </p>
+        <example-viewer [example]="expandableTemplateDataTable" [documentationLayout]="true"></example-viewer>
+        <button type="button" class="self-start cursor-pointer text-[#0072a3] underline" (click)="sectionScroll.scrollTo(demo)">
+          Back to overview
+        </button>
+      </app-page-section>
+    </div>
+
+    <div id="SUMMARY">
+      <app-data-table-demo-api-spec #api></app-data-table-demo-api-spec>
+    </div>
+  </div>
+</div>

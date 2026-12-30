@@ -138,6 +138,7 @@ const routes: Routes = [
             component: DataTableDemoComponent,
             pathMatch: 'full',
             title: translatedTitle('components.demos.data-table'),
+            data: { pageOwnsTitle: true },
           },
           {
             path: 'stepper',

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, viewChild } from '@angular/core';
+import { PageSectionComponent } from '../../../components/page-section/page-section.component';
 
 interface ApiSpecRow {
   name: string;
@@ -402,11 +403,13 @@ const apiSpecRows: ApiSpecRow[] = [
 
 @Component({
   selector: 'app-data-table-demo-api-spec',
-  imports: [],
+  imports: [PageSectionComponent],
   templateUrl: './data-table-demo-api-spec.component.html',
-  styleUrl: './data-table-demo-api-spec.component.scss',
 })
 export class DataTableDemoApiSpecComponent {
+  readonly propertiesSection = viewChild.required<ElementRef<HTMLElement>>('propertiesAnchor');
+  readonly eventsSection = viewChild.required<ElementRef<HTMLElement>>('eventsAnchor');
+  readonly cssPropertiesSection = viewChild.required<ElementRef<HTMLElement>>('cssPropertiesAnchor');
   readonly properties = apiSpecRows.filter((row) => row.inOut === 'input');
   readonly events = apiSpecRows.filter((row) => row.inOut === 'output');
   readonly cssCustomProperties: CssCustomPropertyRow[] = [

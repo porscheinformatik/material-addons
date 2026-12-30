@@ -1,91 +1,102 @@
-<div class="api-specification">
-  <h2>Properties</h2>
-  <div class="api-table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Property</th>
-          <th>Type</th>
-          <th>Default Value</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (property of properties; track property.name) {
-          <tr>
-            <td>
-              <code>{{ property.name }}</code>
-            </td>
-            <td>
-              <code>{{ property.type }}</code>
-            </td>
-            <td>
-              <code>{{ property.defaultValue || '-' }}</code>
-            </td>
-            <td>
-              @if (property.syncAsync) {
-                <code>{{ property.syncAsync }}</code>
-                :
-              }
-              {{ property.description || '-' }}
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+<div
+  class="flex flex-col gap-10 [&_code]:whitespace-nowrap [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_table]:leading-5 [&_td]:border [&_td]:border-[#dfe2e6] [&_td]:p-2 [&_td]:text-left [&_th]:border [&_th]:border-[#dfe2e6] [&_th]:bg-[#f2f2f2] [&_th]:p-2 [&_th]:text-left [&_th]:whitespace-nowrap"
+>
+  <div #propertiesAnchor>
+    <app-page-section title="Properties">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Default Value</th>
+              <th class="min-w-80">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (property of properties; track property.name) {
+              <tr>
+                <td>
+                  <code>{{ property.name }}</code>
+                </td>
+                <td>
+                  <code>{{ property.type }}</code>
+                </td>
+                <td>
+                  <code>{{ property.defaultValue || '-' }}</code>
+                </td>
+                <td>
+                  @if (property.syncAsync) {
+                    <code>{{ property.syncAsync }}</code>
+                    :
+                  }
+                  {{ property.description || '-' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
   </div>
 
-  <h2>Events</h2>
-  <div class="api-table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Event</th>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (event of events; track event.name) {
-          <tr>
-            <td>
-              <code>{{ event.name }}</code>
-            </td>
-            <td>
-              <code>{{ event.type }}</code>
-            </td>
-            <td>
-              @if (event.syncAsync) {
-                <code>{{ event.syncAsync }}</code>
-                :
-              }
-              {{ event.description || '-' }}
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+  <div #eventsAnchor>
+    <app-page-section title="Events">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (event of events; track event.name) {
+              <tr>
+                <td>
+                  <code>{{ event.name }}</code>
+                </td>
+                <td>
+                  <code>{{ event.type }}</code>
+                </td>
+                <td>
+                  @if (event.syncAsync) {
+                    <code>{{ event.syncAsync }}</code>
+                    :
+                  }
+                  {{ event.description || '-' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
   </div>
 
-  <h2>CSS Custom Properties</h2>
-  <div class="api-table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Css Custom Property</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (customProperty of cssCustomProperties; track customProperty.property) {
-          <tr>
-            <td>
-              <code>{{ customProperty.property }}</code>
-            </td>
-            <td>{{ customProperty.description }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
+  <div #cssPropertiesAnchor>
+    <app-page-section title="CSS Custom Properties">
+      <div class="max-w-full overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>CSS Custom Property</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (customProperty of cssCustomProperties; track customProperty.property) {
+              <tr>
+                <td>
+                  <code>{{ customProperty.property }}</code>
+                </td>
+                <td>{{ customProperty.description }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-page-section>
   </div>
 </div>
