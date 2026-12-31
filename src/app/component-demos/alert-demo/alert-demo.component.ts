@@ -22,11 +22,11 @@ import { AlertDemoApiSpecComponent } from './alert-demo-api-spec/alert-demo-api-
     TranslatePipe,
   ],
   templateUrl: './alert-demo.component.html',
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class AlertDemoComponent {
-  readonly alertsComponent = new Example(AlertsComponent, 'alerts', 'Alerts');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly alertsComponent = new Example(AlertsComponent, 'alerts', 'Alerts');
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { AlertComponent } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<mad-alert>', copyTitle: 'Copy selector' },

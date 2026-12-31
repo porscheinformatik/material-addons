@@ -22,11 +22,11 @@ import { FilePreviewDemoApiSpecComponent } from './file-preview-demo-api-spec/fi
     StorybookLinkComponent,
     TranslatePipe,
   ],
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class FilePreviewDemoComponent {
-  readonly filePreviewBasicExample = new Example(FilePreviewBasicComponent, 'file-preview-basic', 'File Preview');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly filePreviewBasicExample = new Example(FilePreviewBasicComponent, 'file-preview-basic', 'File Preview');
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { FilePreviewComponent } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<mad-file-preview>', copyTitle: 'Copy selector' },

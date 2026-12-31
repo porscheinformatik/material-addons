@@ -410,9 +410,9 @@ export class DataTableDemoApiSpecComponent {
   readonly propertiesSection = viewChild.required<ElementRef<HTMLElement>>('propertiesAnchor');
   readonly eventsSection = viewChild.required<ElementRef<HTMLElement>>('eventsAnchor');
   readonly cssPropertiesSection = viewChild.required<ElementRef<HTMLElement>>('cssPropertiesAnchor');
-  readonly properties = apiSpecRows.filter((row) => row.inOut === 'input');
-  readonly events = apiSpecRows.filter((row) => row.inOut === 'output');
-  readonly cssCustomProperties: CssCustomPropertyRow[] = [
+  protected readonly properties = apiSpecRows.filter((row) => row.inOut === 'input');
+  protected readonly events = apiSpecRows.filter((row) => row.inOut === 'output');
+  protected readonly cssCustomProperties: CssCustomPropertyRow[] = [
     {
       property: '--datatable-background',
       description: 'Table, sticky header, and loading overlay background color',

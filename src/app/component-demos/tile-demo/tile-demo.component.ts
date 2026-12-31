@@ -22,11 +22,11 @@ import { TilesComponent } from '../../example-components/tiles/tiles.component';
     TranslatePipe,
   ],
   templateUrl: './tile-demo.component.html',
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class TileDemoComponent {
-  readonly tilesComponent = new Example(TilesComponent, 'tiles', 'Tiles');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly tilesComponent = new Example(TilesComponent, 'tiles', 'Tiles');
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { TileComponent } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<mad-tile label="Tile label" />', copyTitle: 'Copy selector' },

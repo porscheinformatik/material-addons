@@ -13,10 +13,10 @@ import { SectionScrollService } from '../components/page-section/section-scroll.
   imports: [ContentNavigationComponent, MatButtonModule, MatIconModule, PageSectionComponent, TranslatePipe],
 })
 export class IntroComponent {
-  readonly currentYear = new Date().getFullYear();
+  protected readonly currentYear = new Date().getFullYear();
   private readonly sectionScroll = inject(SectionScrollService);
 
-  scrollToSection(section: HTMLElement): void {
+  protected scrollToSection(section: HTMLElement): void {
     this.sectionScroll.scrollTo(section);
   }
 }

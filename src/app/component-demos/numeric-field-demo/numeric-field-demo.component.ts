@@ -22,11 +22,15 @@ import { NumericFieldDemoApiSpecComponent } from './numeric-field-demo-api-spec/
     StorybookLinkComponent,
     TranslatePipe,
   ],
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class NumericFieldDemoComponent {
-  readonly numericFieldWrapperComponent = new Example(NumericFieldWrapperComponent, 'numeric-field-wrapper', 'Numeric form field wrapper');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly numericFieldWrapperComponent = new Example(
+    NumericFieldWrapperComponent,
+    'numeric-field-wrapper',
+    'Numeric form field wrapper',
+  );
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { NumericFieldDirective } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<input type="text" madNumericField />', copyTitle: 'Copy directive usage' },

@@ -8,13 +8,18 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
   selector: 'app-copyable-code',
   imports: [ClipboardModule, MatButtonModule, MatIconModule, MatSnackBarModule],
   host: { class: 'block min-w-0' },
+  styles: `
+    :host {
+      --mat-icon-button-icon-color: var(--demo-accent);
+    }
+  `,
   template: `
-    <div class="flex min-w-0 items-center gap-2 rounded-xl border border-[#dfe2e6] bg-[#f7f7f7] pl-4">
+    <div class="flex min-w-0 items-center gap-2 rounded-xl border border-(--demo-border) bg-(--demo-surface) pl-4">
       <code class="min-w-0 flex-1 overflow-x-auto text-sm whitespace-nowrap">{{ code() }}</code>
       <button
         mat-icon-button
         type="button"
-        class="shrink-0 !text-[#0072a3]"
+        class="shrink-0"
         [title]="copyTitle()"
         [cdkCopyToClipboard]="code()"
         (cdkCopyToClipboardCopied)="reportCopy($event)"

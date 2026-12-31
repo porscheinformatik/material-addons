@@ -26,10 +26,10 @@ import { CardDemoApiSpecComponent } from './card-demo-api-spec/card-demo-api-spe
     StorybookLinkComponent,
     TranslatePipe,
   ],
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class CardDemoComponent {
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { CardComponent } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<mad-card>', copyTitle: 'Copy selector' },

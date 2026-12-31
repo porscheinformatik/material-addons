@@ -22,11 +22,11 @@ import { CarouselDemoApiSpecComponent } from './carousel-demo-api-spec/carousel-
     TranslatePipe,
   ],
   templateUrl: './carousel-demo.component.html',
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class CarouselDemoComponent {
-  readonly carouselComponent = new Example(CarouselBasicComponent, 'carousel-basic', 'Carousel');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly carouselComponent = new Example(CarouselBasicComponent, 'carousel-basic', 'Carousel');
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     {
       code: "import { CarouselComponent, CarouselSlideDirective, CarouselShortTextDirective } from '@porscheinformatik/material-addons';",

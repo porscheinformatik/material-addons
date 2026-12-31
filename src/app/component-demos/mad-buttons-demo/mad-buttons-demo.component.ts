@@ -25,12 +25,12 @@ import { MadButtonsDemoColorSpecComponent } from './mad-buttons-demo-color-spec/
     StorybookLinkComponent,
     TranslatePipe,
   ],
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class MadButtonsDemoComponent {
-  readonly madButtonsComponent = new Example(MadButtonsComponent, 'mad-buttons', 'Material Addons Buttons');
-  readonly madButtonGroupComponent = new Example(MadButtonGroupComponent, 'mad-button-group', 'Material Button Group');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly madButtonsComponent = new Example(MadButtonsComponent, 'mad-buttons', 'Material Addons Buttons');
+  protected readonly madButtonGroupComponent = new Example(MadButtonGroupComponent, 'mad-button-group', 'Material Button Group');
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { ButtonModule } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<mad-primary-button>', copyTitle: 'Copy selector' },

@@ -12,7 +12,7 @@ import { VERSION as AddonsVersion } from '@porscheinformatik/material-addons';
   imports: [MatButtonModule, MatIconModule, TranslatePipe],
 })
 export class HomeComponent {
-  readonly angularVersion = AngularVersion.full;
-  readonly materialVersion = MaterialVersion.full;
-  readonly addonsVersion = AddonsVersion;
+  protected readonly angularVersion = AngularVersion.full;
+  protected readonly materialVersion = MaterialVersion.full;
+  protected readonly addonsVersion = AddonsVersion;
 }

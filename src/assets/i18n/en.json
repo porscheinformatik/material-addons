@@ -30,9 +30,6 @@
   "intro": {
     "title": "Getting started"
   },
-  "internationalization": {
-    "title": "Internationalization"
-  },
   "components": {
     "demos": {
       "alert": "Alert",

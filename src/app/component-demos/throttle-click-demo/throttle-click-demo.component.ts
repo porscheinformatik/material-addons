@@ -22,11 +22,11 @@ import { ThrottleClickDemoApiSpecComponent } from './throttle-click-demo-api-spe
     ThrottleClickDemoApiSpecComponent,
     TranslatePipe,
   ],
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class ThrottleClickDemoComponent {
-  readonly throttleClickComponent = new Example(ThrottleClickComponent, 'throttle-click', 'Throttle Click - Directive');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly throttleClickComponent = new Example(ThrottleClickComponent, 'throttle-click', 'Throttle Click - Directive');
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     {
       code: "import { ThrottleClickDirective } from '@porscheinformatik/material-addons';",

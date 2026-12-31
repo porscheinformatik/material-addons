@@ -24,11 +24,11 @@ import { ActionButtonDemoApiSpecComponent } from './action-button-demo-api-spec/
     StorybookLinkComponent,
     TranslatePipe,
   ],
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class ActionButtonDemoComponent {
-  readonly actionButtonComponent = new Example(ActionButtonComponent, 'action-button', 'Action button - Position is unset');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly actionButtonComponent = new Example(ActionButtonComponent, 'action-button', 'Action button - Position is unset');
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { MaterialActionButtonComponent } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<mad-material-action-button>', copyTitle: 'Copy selector' },

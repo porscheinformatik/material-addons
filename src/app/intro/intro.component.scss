@@ -1,7 +1,11 @@
 :host {
   display: block;
-  color: var(--mat-sys-on-surface, #181c1f);
+  color: var(--mat-sys-on-surface, var(--demo-text));
   font-family: Roboto, sans-serif;
+}
+
+.migration-link {
+  --mat-button-text-label-text-color: var(--demo-accent);
 }
 
 .section-content {

@@ -11,10 +11,10 @@
   height: 64px;
   padding: 0 24px;
   background: var(--background-color, #fcfcfc);
-  border-bottom: 1px solid #dfe2e6;
+  border-bottom: 1px solid var(--demo-border);
 
   .header-nav-list {
-    --mat-list-list-item-label-text-color: var(--main-primary, #0072a3);
+    --mat-list-list-item-label-text-color: var(--main-primary, var(--demo-accent));
   }
 
   .header-nav-list a {
@@ -24,7 +24,7 @@
 
   .header-nav-list a.selected-nav,
   .header-nav-list a.landing-selected {
-    border-bottom: 3px solid var(--main-primary, #0072a3);
+    border-bottom: 3px solid var(--main-primary, var(--demo-accent));
     background: transparent;
   }
 }

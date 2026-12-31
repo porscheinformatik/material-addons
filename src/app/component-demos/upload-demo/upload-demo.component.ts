@@ -22,11 +22,11 @@ import { UploadDemoApiSpecComponent } from './upload-demo-api-spec/upload-demo-a
     TranslatePipe,
     UploadDemoApiSpecComponent,
   ],
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class UploadDemoComponent {
-  readonly uploadComponent = new Example(UploadFileComponent, 'upload-file', 'File Upload');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly uploadComponent = new Example(UploadFileComponent, 'upload-file', 'File Upload');
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { FileUploadComponent } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<mad-file-upload>', copyTitle: 'Copy selector' },

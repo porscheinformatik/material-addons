@@ -32,36 +32,26 @@ import { VersionService } from '../../services/version.service';
 export class DemoShellComponent {
   protected readonly themeService = inject(ThemeService);
   protected readonly versionService = inject(VersionService);
-  protected readonly navigationGroups = NavigationEntries.NAVIGATION_ENTRIES.filter(
-    (entry) => entry.name === 'layout' || entry.name === 'components' || entry.name === 'directives',
-  );
+  protected readonly navigationEntries = NavigationEntries.NAVIGATION_ENTRIES;
   protected readonly themes = this.themeService.availableThemes.filter((theme) => theme !== 'poa');
   protected readonly sidebarCollapsed = signal(inject(BreakpointObserver).isMatched('(max-width: 1023px)'));
   protected readonly mobileMenuOpen = signal(false);
   protected readonly searchQuery = signal('');
 
-  protected readonly filteredNavigationGroups = computed(() =>
-    this.navigationGroups.map((entry) => ({
-      ...entry,
-      children: entry.children?.filter(
-        (child) => child.name !== 'colors' && child.route && (this.matchesSearch(entry.i18n) || this.matchesSearch(child.i18n)),
-      ),
-    })),
-  );
-  protected readonly hasSearchResults = computed(
-    () =>
-      this.matchesSearch('intro.title') ||
-      this.matchesSearch('layouts.demos.colors') ||
-      this.filteredNavigationGroups().some((entry) => entry.children?.length),
+  protected readonly filteredNavigationEntries = computed(() =>
+    this.navigationEntries
+      .map((entry) => ({
+        ...entry,
+        children: entry.children?.filter((child) => child.route && (this.matchesSearch(entry.i18n) || this.matchesSearch(child.i18n))),
+      }))
+      .filter((entry) => (entry.children ? entry.children.length > 0 : entry.route && this.matchesSearch(entry.i18n))),
   );
 
   private readonly translate = inject(TranslateService);
   private readonly searchLabels = new Map(
-    [
-      'intro.title',
-      'layouts.demos.colors',
-      ...this.navigationGroups.flatMap((entry) => [entry.i18n, ...(entry.children?.map((child) => child.i18n) ?? [])]),
-    ].map((key) => [key, this.translate.translate(key)]),
+    this.navigationEntries
+      .flatMap((entry) => [entry.i18n, ...(entry.children?.map((child) => child.i18n) ?? [])])
+      .map((key) => [key, this.translate.translate(key)]),
   );
   private readonly normalizedSearch = computed(() => this.searchQuery().trim().toLocaleLowerCase());
   private readonly breakpointObserver = inject(BreakpointObserver);
@@ -93,7 +83,7 @@ export class DemoShellComponent {
         const path = event.urlAfterRedirects.split(/[?#]/)[0];
         this.openGroups.update((groups) => {
           const updated = new Set(groups);
-          for (const group of this.navigationGroups) {
+          for (const group of this.navigationEntries) {
             if (group.children?.some((child) => child.route === path)) {
               updated.add(group.name);
             }
@@ -123,10 +113,10 @@ export class DemoShellComponent {
 
   protected updateSearch(query: string): void {
     this.searchQuery.set(query);
-    this.searchOpenGroups.set(new Set(this.navigationGroups.map((entry) => entry.name)));
+    this.searchOpenGroups.set(new Set(this.navigationEntries.filter((entry) => entry.children?.length).map((entry) => entry.name)));
   }
 
-  protected matchesSearch(key: string): boolean {
+  private matchesSearch(key: string): boolean {
     const label: unknown = this.searchLabels.get(key)?.();
     return !this.normalizedSearch() || (typeof label === 'string' && label.toLocaleLowerCase().includes(this.normalizedSearch()));
   }

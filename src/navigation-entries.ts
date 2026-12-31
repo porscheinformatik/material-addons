@@ -5,21 +5,16 @@ export class NavigationEntries {
     {
       name: 'intro',
       i18n: 'intro.title',
-      matIcon: 'info',
+      matIcon: 'import_contacts',
+      fontSet: 'material-icons-outlined',
       route: '/documentation/intro',
-      roles: ['TEST', 'TEST2'],
-    },
-    {
-      name: 'internationalization',
-      i18n: 'internationalization.title',
-      matIcon: 'language',
-      route: '/documentation/internationalization',
       roles: ['TEST', 'TEST2'],
     },
     {
       name: 'layout',
       i18n: 'layouts.title',
-      matIcon: 'dashboard',
+      matIcon: 'grid_layout_side',
+      fontSet: 'material-symbols-outlined',
       roles: ['TEST', 'TEST2'],
       showChildren: true,
       children: [
@@ -44,19 +39,13 @@ export class NavigationEntries {
           route: '/documentation/sidebar-page-layout',
           roles: ['TEST3'],
         },
-        {
-          name: 'colors',
-          i18n: 'layouts.demos.colors',
-          matIcon: 'palette',
-          route: '/documentation/colors',
-          roles: ['TEST3'],
-        },
       ],
     },
     {
       name: 'components',
       i18n: 'components.title',
-      matIcon: 'flip_to_front',
+      matIcon: 'code_blocks',
+      fontSet: 'material-symbols-outlined',
       roles: ['TEST', 'TEST2'],
       showChildren: true,
       children: [
@@ -168,9 +157,18 @@ export class NavigationEntries {
       ],
     },
     {
+      name: 'colors',
+      i18n: 'layouts.demos.colors',
+      matIcon: 'color_lens',
+      fontSet: 'material-icons',
+      route: '/documentation/colors',
+      roles: ['TEST3'],
+    },
+    {
       name: 'directives',
       i18n: 'directives.title',
-      matIcon: 'extension',
+      matIcon: 'instant_mix',
+      fontSet: 'material-symbols-outlined',
       roles: ['TEST', 'TEST2'],
       showChildren: true,
       children: [

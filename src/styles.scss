@@ -1,6 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
 @use './styles/layout-utils' as layout;
 @use 'tailwindcss';
+@use './styles/demo-tokens';
+@use './styles/documentation';
 
 a {
   color: var(--main-primary);

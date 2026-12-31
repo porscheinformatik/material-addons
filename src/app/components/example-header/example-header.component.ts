@@ -15,8 +15,8 @@ export class ExampleHeaderComponent {
   readonly mobileMenuOpen = input(false);
   readonly mobileMenuToggle = output<void>();
 
-  readonly router = inject(Router);
-  readonly navLinks = [
+  protected readonly router = inject(Router);
+  protected readonly navLinks = [
     { path: '/documentation', label: 'header.navigation.documentation' },
     { path: '/news', label: 'header.navigation.news' },
   ];

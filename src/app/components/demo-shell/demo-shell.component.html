@@ -7,28 +7,28 @@
 
   <div class="landing-body flex min-h-0 flex-1 overflow-hidden">
     <aside
-      class="landing-sidebar flex flex-col overflow-x-hidden border-r border-[#dfe2e6] bg-[#f7f7f7]"
+      class="landing-sidebar flex flex-col overflow-x-hidden border-r border-(--demo-border) bg-(--demo-surface)"
       [class.collapsed]="sidebarCollapsed()"
     >
-      <div class="sidebar-header flex h-12 shrink-0 justify-end border-b border-[#dfe2e6]">
+      <div class="sidebar-header flex h-12 shrink-0 justify-end border-b border-(--demo-border)">
         <button
           type="button"
           class="sidebar-toggle grid h-[47px] w-12 cursor-pointer place-items-center border-none bg-transparent p-0"
           (click)="sidebarCollapsed.set(!sidebarCollapsed())"
         >
-          <mat-icon class="!text-[#0072a3]">{{
+          <mat-icon class="!text-(--demo-accent)">{{
             sidebarCollapsed() ? 'keyboard_double_arrow_right' : 'keyboard_double_arrow_left'
           }}</mat-icon>
         </button>
       </div>
 
       <div
-        class="sidebar-search flex h-[91px] w-[279px] shrink-0 items-center border-b border-[#dfe2e6] px-6"
+        class="sidebar-search flex h-[91px] w-[279px] shrink-0 items-center border-b border-(--demo-border) px-6"
         [attr.inert]="sidebarCollapsed() ? '' : null"
       >
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full">
           <mat-label>{{ 'sidebar.search' | translate }}</mat-label>
-          <mat-icon matIconPrefix class="!text-[#0072a3]">search</mat-icon>
+          <mat-icon matIconPrefix class="!text-(--demo-accent)">search</mat-icon>
           <input #searchInput matInput type="search" [value]="searchQuery()" (input)="updateSearch(searchInput.value)" />
           @if (searchQuery()) {
             <mad-icon-button
@@ -44,30 +44,17 @@
       </div>
 
       <nav class="sidebar-links min-h-0 w-[279px] flex-1 overflow-y-auto" [attr.inert]="sidebarCollapsed() ? '' : null">
-        @if (matchesSearch('intro.title')) {
-          <a class="sidebar-item" routerLink="/documentation/intro" routerLinkActive="active">
-            <mat-icon fontSet="material-icons-outlined" class="shrink-0 !text-[#7a8084]">import_contacts</mat-icon>
-            <span>{{ 'intro.title' | translate }}</span>
-          </a>
-        }
-        @for (entry of filteredNavigationGroups(); track entry.name) {
-          @if (entry.name === 'directives' && matchesSearch('layouts.demos.colors')) {
-            <a class="sidebar-item" routerLink="/documentation/colors" routerLinkActive="active">
-              <mat-icon class="shrink-0 !text-[#7a8084]">color_lens</mat-icon>
-              <span>{{ 'layouts.demos.colors' | translate }}</span>
-            </a>
-          }
-          @if (entry.children?.length) {
-            <button type="button" class="sidebar-item" (click)="toggleGroup(entry.name)">
-              @if (entry.name === 'layout') {
-                <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">grid_layout_side</mat-icon>
-              } @else if (entry.name === 'directives') {
-                <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">instant_mix</mat-icon>
-              } @else {
-                <mat-icon fontSet="material-symbols-outlined" class="shrink-0 !text-[#7a8084]">code_blocks</mat-icon>
-              }
+        @for (entry of filteredNavigationEntries(); track entry.name) {
+          @if (entry.route) {
+            <a class="sidebar-item" [routerLink]="entry.route" routerLinkActive="active">
+              <mat-icon [fontSet]="entry.fontSet" class="shrink-0 !text-(--demo-icon-muted)">{{ entry.matIcon }}</mat-icon>
               <span>{{ entry.i18n | translate }}</span>
-              <mat-icon class="shrink-0 !text-[#1b1e1f]">{{ isGroupOpen(entry.name) ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </a>
+          } @else {
+            <button type="button" class="sidebar-item" (click)="toggleGroup(entry.name)">
+              <mat-icon [fontSet]="entry.fontSet" class="shrink-0 !text-(--demo-icon-muted)">{{ entry.matIcon }}</mat-icon>
+              <span>{{ entry.i18n | translate }}</span>
+              <mat-icon class="shrink-0 !text-(--demo-icon)">{{ isGroupOpen(entry.name) ? 'expand_less' : 'expand_more' }}</mat-icon>
             </button>
             @if (isGroupOpen(entry.name)) {
               <div class="submenu">
@@ -77,14 +64,13 @@
               </div>
             }
           }
-        }
-        @if (!hasSearchResults()) {
+        } @empty {
           <p class="m-0 px-6 py-4 text-sm">{{ 'sidebar.noResults' | translate }}</p>
         }
         <button type="button" class="sidebar-item" (click)="toggleGroup('settings')">
-          <mat-icon fontSet="material-icons-outlined" class="shrink-0 !text-[#7a8084]">settings</mat-icon>
+          <mat-icon fontSet="material-icons-outlined" class="shrink-0 !text-(--demo-icon-muted)">settings</mat-icon>
           <span>{{ 'home.settings' | translate }}</span>
-          <mat-icon class="shrink-0 !text-[#1b1e1f]">{{ isGroupOpen('settings') ? 'expand_less' : 'expand_more' }}</mat-icon>
+          <mat-icon class="shrink-0 !text-(--demo-icon)">{{ isGroupOpen('settings') ? 'expand_less' : 'expand_more' }}</mat-icon>
         </button>
         @if (isGroupOpen('settings')) {
           <div class="settings-options flex w-[206px] flex-col gap-4 px-6">

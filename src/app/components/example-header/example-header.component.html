@@ -5,15 +5,15 @@
     (click)="mobileMenuToggle.emit()"
   >
     @if (mobileMenuOpen()) {
-      <mat-icon class="!text-[#0072a3]">close</mat-icon>
+      <mat-icon class="!text-(--demo-accent)">close</mat-icon>
     } @else {
-      <mat-icon class="!text-[#0072a3]">menu</mat-icon>
+      <mat-icon class="!text-(--demo-accent)">menu</mat-icon>
     }
   </button>
   <div class="logo flex-1 lg:flex-[0_0_256px]">
     <a
       routerLink="/"
-      class="inline-flex items-center gap-2 font-[Roboto,sans-serif] text-xl font-normal whitespace-nowrap !text-[#0072a3] no-underline"
+      class="inline-flex items-center gap-2 font-[Roboto,sans-serif] text-xl font-normal whitespace-nowrap !text-(--demo-accent) no-underline"
     >
       <img class="h-5 w-5 object-contain" alt="" src="assets/Angular_logo.svg" />
       <span>{{ 'appTitle' | translate }}</span>

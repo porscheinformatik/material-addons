@@ -34,27 +34,47 @@ import { DataTableDemoApiSpecComponent } from './data-table-demo-api-spec/data-t
     StorybookLinkComponent,
     TranslatePipe,
   ],
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class DataTableDemoComponent {
-  readonly sectionScroll = inject(SectionScrollService);
-  basicDataTable = new Example(DataTableBasicComponent, 'data-table-basic', 'Standard table with no actions');
-  transformerDataTable = new Example(DataTableCustomColumnsComponent, 'data-table-custom-columns', 'Table with transformed data');
-  singleModeTable = new Example(DataTableSingleComponent, 'data-table-single', 'Single mode');
-  batchModeTable = new Example(DataTableBatchModeComponent, 'data-table-batch-mode', 'Batch mode');
-  asyncDataTable = new Example(DataTableAsyncComponent, 'data-table-async', 'Asynchronous (paged) loading');
-  idGeneratorDataTable = new Example(DataTableIdGeneratorComponent, 'data-table-id-generator', 'Return IDs instead of rows');
-  childRowsDataTable = new Example(DataTableChildRowsComponent, 'data-table-child-rows', 'Child rows');
-  columnConfigurationDataTable = new Example(
+  protected readonly sectionScroll = inject(SectionScrollService);
+  protected readonly basicDataTable = new Example(DataTableBasicComponent, 'data-table-basic', 'Standard table with no actions');
+  protected readonly transformerDataTable = new Example(
+    DataTableCustomColumnsComponent,
+    'data-table-custom-columns',
+    'Table with transformed data',
+  );
+  protected readonly singleModeTable = new Example(DataTableSingleComponent, 'data-table-single', 'Single mode');
+  protected readonly batchModeTable = new Example(DataTableBatchModeComponent, 'data-table-batch-mode', 'Batch mode');
+  protected readonly asyncDataTable = new Example(DataTableAsyncComponent, 'data-table-async', 'Asynchronous (paged) loading');
+  protected readonly idGeneratorDataTable = new Example(
+    DataTableIdGeneratorComponent,
+    'data-table-id-generator',
+    'Return IDs instead of rows',
+  );
+  protected readonly childRowsDataTable = new Example(DataTableChildRowsComponent, 'data-table-child-rows', 'Child rows');
+  protected readonly columnConfigurationDataTable = new Example(
     DataTableColumnConfigurationComponent,
     'data-table-column-configuration',
     'Custom column configuration',
   );
-  parentHeightDataTable = new Example(DataTableParentHeightComponent, 'data-table-parent-height', 'Use full height of the tables parent');
-  columnFilterDataTable = new Example(DataTableColumnFilterComponent, 'data-table-column-filter', 'Table with column based filtering');
-  statefulDataTable = new Example(DataTableStatefulComponent, 'data-table-stateful', 'Stateful table');
-  cellTemplatesDataTable = new Example(DataTableCellTemplatesComponent, 'data-table-cell-templates', 'Table using cell templates');
-  expandableTemplateDataTable = new Example(
+  protected readonly parentHeightDataTable = new Example(
+    DataTableParentHeightComponent,
+    'data-table-parent-height',
+    'Use full height of the tables parent',
+  );
+  protected readonly columnFilterDataTable = new Example(
+    DataTableColumnFilterComponent,
+    'data-table-column-filter',
+    'Table with column based filtering',
+  );
+  protected readonly statefulDataTable = new Example(DataTableStatefulComponent, 'data-table-stateful', 'Stateful table');
+  protected readonly cellTemplatesDataTable = new Example(
+    DataTableCellTemplatesComponent,
+    'data-table-cell-templates',
+    'Table using cell templates',
+  );
+  protected readonly expandableTemplateDataTable = new Example(
     DataTableExpandableTemplateComponent,
     'data-table-expandable-template',
     'Table using an expandable template',

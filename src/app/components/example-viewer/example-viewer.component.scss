@@ -18,6 +18,24 @@
     max-width: 100%;
     box-sizing: border-box;
     margin: 4px;
+
+    &.documentation-layout {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin: 0;
+      border-color: var(--demo-border);
+      border-radius: 12px;
+      box-shadow: none;
+
+      .docs-example-viewer-body {
+        padding: 24px;
+      }
+    }
+  }
+
+  .docs-example-viewer-footer {
+    --mat-button-text-label-text-color: var(--demo-accent);
   }
 
   .docs-example-viewer-title {

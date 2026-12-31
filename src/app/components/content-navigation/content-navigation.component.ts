@@ -6,7 +6,7 @@ import { Component } from '@angular/core';
   template: `
     <nav>
       <h2 class="!m-0 !text-xl !leading-6 !font-normal">Content</h2>
-      <ul class="mt-2 list-disc pl-5 text-sm text-[#0072a3] [&_button]:cursor-pointer [&_button]:py-2 [&_button]:text-left">
+      <ul class="mt-2 list-disc pl-5 text-sm text-(--demo-accent) [&_button]:cursor-pointer [&_button]:py-2 [&_button]:text-left">
         <ng-content select="li"></ng-content>
       </ul>
       <ng-content></ng-content>

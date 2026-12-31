@@ -6,8 +6,14 @@ import { MatIconModule } from '@angular/material/icon';
   selector: 'app-storybook-link',
   imports: [MatButtonModule, MatIconModule],
   host: { class: 'block' },
+  styles: `
+    :host {
+      --mat-button-outlined-label-text-color: var(--demo-accent);
+      --mat-button-outlined-outline-color: var(--demo-accent);
+    }
+  `,
   template: `
-    <a mat-stroked-button class="w-full !border-[#0072a3] !text-[#0072a3]" [href]="href()" target="_blank" rel="noopener noreferrer">
+    <a mat-stroked-button class="w-full" [href]="href()" target="_blank" rel="noopener noreferrer">
       Storybook
       <mat-icon iconPositionEnd>open_in_new</mat-icon>
     </a>

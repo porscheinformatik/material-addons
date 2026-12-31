@@ -1,6 +1,6 @@
 .landing-intro h1 {
   margin: 0;
-  color: var(--mat-sys-on-surface, #181c1f);
+  color: var(--mat-sys-on-surface, var(--demo-text));
   font-size: 36px !important;
   font-weight: 400 !important;
   line-height: 44px !important;
@@ -8,7 +8,7 @@
 
 .source-link {
   min-height: 48px;
-  color: var(--main-primary, #0072a3);
+  color: var(--main-primary, var(--demo-accent));
   font-size: 14px;
   text-transform: uppercase;
 }

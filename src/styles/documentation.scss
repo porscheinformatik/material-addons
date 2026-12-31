@@ -1,0 +1,40 @@
+@layer components {
+  .docs-page {
+    @apply grid gap-x-12 lg:grid-cols-[minmax(0,960px)_240px] lg:pr-6;
+  }
+
+  .docs-page-content {
+    @apply mt-10 flex min-w-0 max-w-[960px] flex-col gap-10 text-base leading-6 tracking-[0.5px] lg:col-start-1;
+    overflow-wrap: anywhere;
+  }
+
+  .docs-api {
+    @apply flex flex-col gap-10;
+
+    table {
+      @apply w-full border-collapse text-sm leading-5;
+
+      code {
+        @apply whitespace-nowrap;
+      }
+    }
+
+    th,
+    td {
+      @apply border p-2 text-left;
+      border-color: var(--demo-border);
+    }
+
+    th {
+      @apply bg-[#f2f2f2] whitespace-nowrap;
+    }
+  }
+
+  .docs-api--wide-last-column th:last-child {
+    @apply min-w-80;
+  }
+
+  .docs-api--top-aligned td {
+    @apply align-top;
+  }
+}

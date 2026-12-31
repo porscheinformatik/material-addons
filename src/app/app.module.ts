@@ -37,7 +37,6 @@ import localeDe from '@angular/common/locales/de';
 import { PortalModule } from '@angular/cdk/portal';
 import { ReadOnlyFieldComponent } from './example-components/read-only-field/read-only-field.component';
 import { ReadOnlyFieldWrapperComponent } from './example-components/read-only-field-wrapper/read-only-field-wrapper.component';
-import { InternationalizationComponent } from './internationalization/internationalization.component';
 import { ToolbarDemoComponent } from './component-demos/toolbar-demo/toolbar-demo.component';
 import { ActionButtonDemoComponent } from './component-demos/action-button-demo/action-button-demo.component';
 import { ActionButtonComponent } from './example-components/action-button/action-button.component';
@@ -195,7 +194,6 @@ registerLocaleData(localeDe, 'de-DE');
     ReadOnlyDemoComponent,
     ReadOnlyFieldComponent,
     ReadOnlyFieldWrapperComponent,
-    InternationalizationComponent,
     ToolbarDemoComponent,
     ActionButtonDemoComponent,
     ActionButtonComponent,

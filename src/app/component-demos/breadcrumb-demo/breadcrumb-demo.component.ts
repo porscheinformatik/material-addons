@@ -22,11 +22,11 @@ import { StorybookLinkComponent } from '../../components/storybook-link/storyboo
     TranslatePipe,
   ],
   templateUrl: './breadcrumb-demo.component.html',
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
 })
 export class BreadcrumbDemoComponent {
-  readonly breadcrumbsComponent = new Example(BreadcrumbsComponent, 'breadcrumbs', 'Breadcrumbs');
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly breadcrumbsComponent = new Example(BreadcrumbsComponent, 'breadcrumbs', 'Breadcrumbs');
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { BreadcrumbComponent } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<mad-breadcrumb>', copyTitle: 'Copy selector' },

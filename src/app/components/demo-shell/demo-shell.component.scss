@@ -57,7 +57,7 @@
   padding: 16px 24px;
   border: 0;
   background: transparent;
-  color: var(--mat-sys-on-surface, #181c1f);
+  color: var(--mat-sys-on-surface, var(--demo-text));
   font:
     400 16px/24px Roboto,
     sans-serif;
@@ -94,7 +94,7 @@
     padding: 0 24px 0 56px;
     border: 0;
     background: transparent;
-    color: var(--mat-sys-on-surface, #181c1f);
+    color: var(--mat-sys-on-surface, var(--demo-text));
     font:
       400 16px/24px Roboto,
       sans-serif;
@@ -112,7 +112,7 @@
 }
 
 .settings-group {
-  color: var(--mat-sys-on-surface, #181c1f);
+  color: var(--mat-sys-on-surface, var(--demo-text));
   font:
     400 14px/21px Roboto,
     sans-serif;
@@ -125,10 +125,10 @@
     min-width: 0;
     height: 32px;
     padding: 0 4px;
-    border: 1px solid var(--main-primary, #0072a3);
+    border: 1px solid var(--main-primary, var(--demo-accent));
     border-radius: 4px;
     background: transparent;
-    color: var(--main-primary, #0072a3);
+    color: var(--main-primary, var(--demo-accent));
     font:
       400 14px/15.75px Roboto,
       sans-serif;
@@ -136,7 +136,7 @@
     cursor: pointer;
 
     &.selected {
-      background: color-mix(in srgb, var(--main-primary, #0072a3) 10%, transparent);
+      background: color-mix(in srgb, var(--main-primary, var(--demo-accent)) 10%, transparent);
     }
   }
 }
@@ -146,7 +146,7 @@
   align-items: center;
   min-height: 70px;
   padding: 0 24px;
-  color: var(--main-primary, #0072a3);
+  color: var(--main-primary, var(--demo-accent));
   text-decoration: none;
 }
 

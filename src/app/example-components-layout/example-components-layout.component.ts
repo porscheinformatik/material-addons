@@ -8,11 +8,11 @@ import { DemoTitleStrategy } from '../services/demo-title.strategy';
   imports: [RouterOutlet],
 })
 export class ExampleComponentsLayoutComponent {
-  readonly pageTitle = inject(DemoTitleStrategy).title;
-  readonly showPageTitle = signal(true);
+  protected readonly pageTitle = inject(DemoTitleStrategy).title;
+  protected readonly showPageTitle = signal(true);
   private readonly route = inject(ActivatedRoute);
 
-  onActivate(): void {
+  protected onActivate(): void {
     this.showPageTitle.set(!this.route.firstChild?.snapshot.data.pageOwnsTitle);
   }
 }

@@ -26,11 +26,11 @@ import { StepperDemoApiSpecComponent } from './stepper-demo-api-spec/stepper-dem
     StorybookLinkComponent,
     TranslatePipe,
   ],
-  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,#181c1f)]' },
+  host: { class: 'block font-[Roboto,sans-serif] text-[color:var(--mat-sys-on-surface,var(--demo-text))]' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepperDemoComponent {
-  readonly sectionScroll = inject(SectionScrollService);
+  protected readonly sectionScroll = inject(SectionScrollService);
   protected readonly usageSnippets = [
     { code: "import { StepperComponent, StepComponent } from '@porscheinformatik/material-addons';", copyTitle: 'Copy import' },
     { code: '<mad-stepper nextButtonLabel="Next" doneButtonLabel="Done">', copyTitle: 'Copy stepper selector' },

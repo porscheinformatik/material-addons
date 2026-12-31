@@ -20,12 +20,11 @@ import { Highlight } from 'ngx-highlightjs';
 })
 export class ExampleViewerComponent {
   readonly documentationLayout = input(false);
-  /** String key of the currently displayed example. */
-  selectedPortal: ComponentPortal<unknown>;
-  readonly showSource = signal(false);
-  tabNames = ['html', 'ts', 'scss'];
+  protected selectedPortal: ComponentPortal<unknown>;
+  protected readonly showSource = signal(false);
+  protected readonly tabNames = ['html', 'ts', 'scss'];
   private givenExample: Example;
-  private exampleBaseURL = 'app/example-components';
+  private readonly exampleBaseURL = 'app/example-components';
   private readonly http = inject(HttpClient);
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
@@ -42,7 +41,7 @@ export class ExampleViewerComponent {
     }
   }
 
-  toggleSourceView(): void {
+  protected toggleSourceView(): void {
     this.showSource.update((visible) => !visible);
   }
 

@@ -3,7 +3,6 @@ import { RouterModule, Routes, TitleStrategy } from '@angular/router';
 import { IntroComponent } from './intro/intro.component';
 import { HomeComponent } from './home/home.component';
 import { ReadOnlyDemoComponent } from './component-demos/read-only-demo/read-only-demo.component';
-import { InternationalizationComponent } from './internationalization/internationalization.component';
 import { ToolbarDemoComponent } from './component-demos/toolbar-demo/toolbar-demo.component';
 import { ActionButtonDemoComponent } from './component-demos/action-button-demo/action-button-demo.component';
 import { NumericFieldDemoComponent } from './component-demos/numeric-field-demo/numeric-field-demo.component';
@@ -54,12 +53,6 @@ const routes: Routes = [
             pathMatch: 'full',
             title: translatedTitle('intro.title'),
             data: { pageOwnsTitle: true },
-          },
-          {
-            path: 'internationalization',
-            component: InternationalizationComponent,
-            pathMatch: 'full',
-            title: translatedTitle('internationalization.title'),
           },
           {
             path: 'readonly',

@@ -1,7 +1,4 @@
-<div
-  class="docs-example-viewer-wrapper"
-  [class]="documentationLayout() ? 'flex flex-col !m-0 overflow-hidden !rounded-xl !border-[#dfe2e6] !shadow-none' : ''"
->
+<div class="docs-example-viewer-wrapper" [class.documentation-layout]="documentationLayout()">
   @if (!documentationLayout()) {
     <div class="docs-example-viewer-title">
       <div class="docs-example-viewer-title-spacer">{{ example?.title }}</div>
@@ -28,7 +25,7 @@
   @if (showSource()) {
     <div
       class="docs-example-viewer-source"
-      [class]="documentationLayout() ? 'order-2 min-w-0 overflow-x-auto border-t border-[#dfe2e6]' : ''"
+      [class]="documentationLayout() ? 'order-2 min-w-0 overflow-x-auto border-t border-(--demo-border)' : ''"
     >
       <mat-tab-group>
         @for (tabName of tabNames; track tabName) {
@@ -51,13 +48,13 @@
     </div>
   }
 
-  <div class="docs-example-viewer-body" [class]="documentationLayout() ? 'order-0 !p-6' : ''">
+  <div class="docs-example-viewer-body">
     <ng-template [cdkPortalOutlet]="selectedPortal"></ng-template>
   </div>
 
   @if (documentationLayout()) {
-    <div class="docs-example-viewer-footer order-1 border-t border-[#dfe2e6] px-3 py-0.5">
-      <button mat-button type="button" class="!text-[#0072a3]" (click)="toggleSourceView()">
+    <div class="docs-example-viewer-footer order-1 border-t border-(--demo-border) px-3 py-0.5">
+      <button mat-button type="button" (click)="toggleSourceView()">
         <mat-icon>code</mat-icon>
         {{ showSource() ? 'Hide code' : 'Show code' }}
       </button>

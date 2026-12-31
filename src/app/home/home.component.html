@@ -8,15 +8,17 @@
   />
   <div class="landing-intro flex w-full flex-col items-center gap-4 pb-10 text-center">
     <h1>{{ 'appTitle' | translate }}</h1>
-    <p class="description !m-0 max-w-[520px] font-[Roboto,sans-serif] text-base leading-6 font-normal tracking-[0.5px] text-[#737373]">
+    <p
+      class="description !m-0 max-w-[520px] font-[Roboto,sans-serif] text-base leading-6 font-normal tracking-[0.5px] text-(--demo-text-muted)"
+    >
       {{ 'home.description' | translate }}
     </p>
     <a mat-button class="source-link" href="https://github.com/porscheinformatik/material-addons" target="_blank" rel="noopener noreferrer">
       {{ 'home.sourceLink' | translate }}
-      <mat-icon class="!ml-2 !mr-0 !inline-block !size-5 !align-middle !text-[20px] !leading-5 !text-[#0072a3]">open_in_new</mat-icon>
+      <mat-icon class="!ml-2 !mr-0 !inline-block !size-5 !align-middle !text-[20px] !leading-5 !text-(--demo-accent)">open_in_new</mat-icon>
     </a>
     <div
-      class="versions flex flex-col gap-2 rounded-lg bg-[#f0f1f280] px-6 py-3 text-left font-[Roboto,sans-serif] text-[14px] leading-[15.75px] font-normal text-[#737373]"
+      class="versions flex flex-col gap-2 rounded-lg bg-[#f0f1f280] px-6 py-3 text-left font-[Roboto,sans-serif] text-[14px] leading-[15.75px] font-normal text-(--demo-text-muted)"
     >
       <p>Addons version {{ addonsVersion }}</p>
       <p>Material version {{ materialVersion }}</p>
