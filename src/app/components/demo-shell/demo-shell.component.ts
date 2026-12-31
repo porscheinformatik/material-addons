@@ -1,9 +1,12 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { ButtonModule } from '@porscheinformatik/material-addons';
 import { filter } from 'rxjs';
 import { NavigationEntries } from '../../../navigation-entries';
 import { ExampleHeaderComponent } from '../example-header/example-header.component';
@@ -14,7 +17,17 @@ import { VersionService } from '../../services/version.service';
   selector: 'app-demo-shell',
   templateUrl: './demo-shell.component.html',
   styleUrls: ['./demo-shell.component.scss'],
-  imports: [ExampleHeaderComponent, MatIconModule, RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe],
+  imports: [
+    ExampleHeaderComponent,
+    ButtonModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    TranslatePipe,
+  ],
 })
 export class DemoShellComponent {
   protected readonly themeService = inject(ThemeService);
@@ -25,11 +38,37 @@ export class DemoShellComponent {
   protected readonly themes = this.themeService.availableThemes.filter((theme) => theme !== 'poa');
   protected readonly sidebarCollapsed = signal(inject(BreakpointObserver).isMatched('(max-width: 1023px)'));
   protected readonly mobileMenuOpen = signal(false);
+  protected readonly searchQuery = signal('');
 
+  protected readonly filteredNavigationGroups = computed(() =>
+    this.navigationGroups.map((entry) => ({
+      ...entry,
+      children: entry.children?.filter(
+        (child) => child.name !== 'colors' && child.route && (this.matchesSearch(entry.i18n) || this.matchesSearch(child.i18n)),
+      ),
+    })),
+  );
+  protected readonly hasSearchResults = computed(
+    () =>
+      this.matchesSearch('intro.title') ||
+      this.matchesSearch('layouts.demos.colors') ||
+      this.filteredNavigationGroups().some((entry) => entry.children?.length),
+  );
+
+  private readonly translate = inject(TranslateService);
+  private readonly searchLabels = new Map(
+    [
+      'intro.title',
+      'layouts.demos.colors',
+      ...this.navigationGroups.flatMap((entry) => [entry.i18n, ...(entry.children?.map((child) => child.i18n) ?? [])]),
+    ].map((key) => [key, this.translate.translate(key)]),
+  );
+  private readonly normalizedSearch = computed(() => this.searchQuery().trim().toLocaleLowerCase());
   private readonly breakpointObserver = inject(BreakpointObserver);
   private readonly router = inject(Router);
   private readonly pageContent = viewChild<ElementRef<HTMLElement>>('pageContent');
   private readonly openGroups = signal<ReadonlySet<string>>(new Set());
+  private readonly searchOpenGroups = signal<ReadonlySet<string>>(new Set());
 
   constructor() {
     this.breakpointObserver
@@ -65,7 +104,8 @@ export class DemoShellComponent {
   }
 
   protected toggleGroup(name: string): void {
-    this.openGroups.update((groups) => {
+    const openGroups = this.normalizedSearch() && name !== 'settings' ? this.searchOpenGroups : this.openGroups;
+    openGroups.update((groups) => {
       const updated = new Set(groups);
       if (updated.has(name)) {
         updated.delete(name);
@@ -77,6 +117,17 @@ export class DemoShellComponent {
   }
 
   protected isGroupOpen(name: string): boolean {
-    return this.openGroups().has(name);
+    const groups = this.normalizedSearch() && name !== 'settings' ? this.searchOpenGroups() : this.openGroups();
+    return groups.has(name);
+  }
+
+  protected updateSearch(query: string): void {
+    this.searchQuery.set(query);
+    this.searchOpenGroups.set(new Set(this.navigationGroups.map((entry) => entry.name)));
+  }
+
+  protected matchesSearch(key: string): boolean {
+    const label: unknown = this.searchLabels.get(key)?.();
+    return !this.normalizedSearch() || (typeof label === 'string' && label.toLocaleLowerCase().includes(this.normalizedSearch()));
   }
 }

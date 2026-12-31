@@ -18,6 +18,7 @@
     flex-basis: 72px;
     width: 72px;
 
+    .sidebar-search,
     .sidebar-links {
       visibility: hidden;
       opacity: 0;
@@ -36,10 +37,15 @@
   padding-right: 12px;
 }
 
+.sidebar-search,
 .sidebar-links {
   visibility: visible;
   opacity: 1;
   transition: opacity 160ms ease;
+}
+
+.sidebar-search input::-webkit-search-cancel-button {
+  display: none;
 }
 
 .sidebar-item {
@@ -164,7 +170,9 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-sidebar,
   .sidebar-header,
+  .sidebar-search,
   .sidebar-links,
+  .landing-sidebar.collapsed .sidebar-search,
   .landing-sidebar.collapsed .sidebar-links {
     transition: none;
   }
